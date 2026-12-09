@@ -96,83 +96,158 @@ button:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
 
 main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 
-/* ---- EPIC MANGA LOCKER CHARACTER SELECT ---- */
+/* ---- FORTNITE LOCKER CHARACTER SELECT (v4.0) ---- */
 .setup {
   flex: 1; min-height: 0; overflow: hidden;
   padding: 0;
   display: flex; flex-direction: column;
-  background: #0d1a2c;
+  background: #0b1628;
 }
 
 .hero-stage {
-  position: relative; flex: 0 0 248px;
-  padding: 10px 13px 12px;
-  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; flex: 0 0 auto;
+  padding: 8px 12px 9px;
+  display: flex; flex-direction: column; gap: 4px;
   overflow: hidden;
   border-bottom: 3px solid var(--ink);
   --stage-c1: #f5c344; --stage-c2: #1c3a63;
-  background: radial-gradient(circle at 74% 58%, color-mix(in srgb, var(--stage-c1) 42%, transparent), transparent 62%),
-              linear-gradient(160deg, var(--stage-c2) 0%, #0d1b30 100%);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--stage-c1) 42%, transparent), transparent 62%),
+    linear-gradient(175deg, var(--stage-c2) 0%, #0c192d 76%, #091322 100%);
   transition: background 0.25s ease;
 }
-.hero-stage[data-elem="lampo"] { --stage-c1: #ffe05c; --stage-c2: #243b6b; }
-.hero-stage[data-elem="braci"] { --stage-c1: #ff7a48; --stage-c2: #521f2c; }
-.hero-stage[data-elem="rovo"]  { --stage-c1: #5be07e; --stage-c2: #174435; }
-.hero-stage[data-elem="brina"] { --stage-c1: #7ce4ff; --stage-c2: #163d5c; }
-.hero-stage[data-elem="onda"]  { --stage-c1: #3fd8eb; --stage-c2: #123e54; }
+.hero-stage[data-elem="lampo"] { --stage-c1: #ffe05c; --stage-c2: #243e72; }
+.hero-stage[data-elem="braci"] { --stage-c1: #ff7a48; --stage-c2: #55202e; }
+.hero-stage[data-elem="rovo"]  { --stage-c1: #5be07e; --stage-c2: #164836; }
+.hero-stage[data-elem="brina"] { --stage-c1: #7ce4ff; --stage-c2: #164164; }
+.hero-stage[data-elem="onda"]  { --stage-c1: #3fd8eb; --stage-c2: #10415a; }
 
 .stage-bg-art {
-  position: absolute; inset: 0; opacity: 0.24; pointer-events: none;
-  background: url('assets/arenas/title_banner.png') center 45% / cover no-repeat;
+  position: absolute; inset: 0; opacity: 0.20; pointer-events: none;
+  background: url('assets/arenas/title_banner.png') center 44% / cover no-repeat;
   mix-blend-mode: luminosity;
 }
 .stage-speedlines {
   position: absolute; inset: -30%; pointer-events: none; opacity: 0.14;
-  background: repeating-conic-gradient(from 0deg at 72% 56%, #fff 0deg 2deg, transparent 2deg 11deg);
-  mask-image: radial-gradient(circle at 72% 56%, transparent 18%, black 66%);
-  -webkit-mask-image: radial-gradient(circle at 72% 56%, transparent 18%, black 66%);
+  background: repeating-conic-gradient(from 0deg at 50% 44%, #fff 0deg 2deg, transparent 2deg 11deg);
+  mask-image: radial-gradient(circle at 50% 44%, transparent 16%, black 66%);
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent 16%, black 66%);
 }
 .stage-kanji {
-  position: absolute; right: 12px; top: 22px; pointer-events: none;
-  font-size: 132px; font-weight: 900; line-height: 1;
-  color: color-mix(in srgb, var(--stage-c1) 24%, transparent);
-  text-shadow: 0 0 28px color-mix(in srgb, var(--stage-c1) 35%, transparent);
+  position: absolute; left: 50%; top: 10px; transform: translateX(-50%); pointer-events: none;
+  font-size: 148px; font-weight: 900; line-height: 1;
+  color: color-mix(in srgb, var(--stage-c1) 18%, transparent);
+  text-shadow: 0 0 34px color-mix(in srgb, var(--stage-c1) 30%, transparent);
   user-select: none;
 }
 
 .stage-top-badges {
-  position: relative; z-index: 2;
+  position: relative; z-index: 3;
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
 }
+.stage-top-right { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
 .stage-mode-pill {
-  padding: 3px 8px; border-radius: 8px;
-  background: rgba(12, 24, 42, 0.78); border: 1.5px solid rgba(255, 242, 186, 0.36);
-  color: #ffe896; font-size: 8.5px; font-weight: 900; letter-spacing: 0.08em;
+  padding: 3px 7px; border-radius: 7px;
+  background: rgba(12, 24, 42, 0.80); border: 1.5px solid rgba(255, 242, 186, 0.34);
+  color: #ffe896; font-size: 8px; font-weight: 900; letter-spacing: 0.08em;
 }
-.hero-stage .manga-stamp { position: static; transform: rotate(1.5deg); }
+.hero-stage .manga-stamp { position: static; transform: rotate(1.5deg); padding: 2.5px 7px; }
 
-.stage-center {
+/* Giant Centered Fortnite Locker Podium */
+.stage-showcase {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: end; gap: 8px;
-  flex: 1;
+  height: 150px;
+  display: flex; align-items: flex-end; justify-content: center;
 }
-.stage-identity { display: flex; flex-direction: column; gap: 3px; padding-bottom: 4px; }
-.stage-class-kicker {
-  font-size: 8.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--stage-c1);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+.stage-aura-ring {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%);
+  width: 146px; height: 146px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--stage-c1) 38%, transparent) 0%, transparent 70%);
+  border: 1.5px dashed color-mix(in srgb, var(--stage-c1) 42%, transparent);
+  animation: auraSpin 18s linear infinite;
+}
+.stage-hero-back {
+  position: absolute; left: 10px; bottom: 8px;
+  width: 82px; height: 102px; object-fit: contain;
+  opacity: 0.24; pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5)) saturate(0.8);
+  transition: transform 0.25s ease;
+}
+.stage-pedestal {
+  position: relative; z-index: 2;
+  width: 158px; height: 148px;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 10px;
+}
+.stage-floor-pad {
+  position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+  width: 138px; height: 30px; border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--stage-c1) 66%, #fff) 0%, color-mix(in srgb, var(--stage-c1) 28%, #10243e) 58%, transparent 76%);
+  border: 2px solid color-mix(in srgb, var(--stage-c1) 80%, #fffdf4);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    0 0 22px color-mix(in srgb, var(--stage-c1) 52%, transparent),
+    inset 0 0 12px rgba(255, 255, 255, 0.45);
+}
+.stage-floor-pad::after {
+  content: ""; position: absolute; inset: -6px -14px; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--stage-c1) 42%, transparent);
+  pointer-events: none;
+}
+.stage-ow-hero {
+  position: relative; z-index: 2;
+  height: 134px; width: auto; max-width: 148px; object-fit: contain;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 10px 14px rgba(6, 14, 28, 0.65)) drop-shadow(0 0 12px color-mix(in srgb, var(--stage-c1) 44%, transparent));
+  animation: heroStageBob 2.1s ease-in-out infinite;
+}
+.stage-elem-orb {
+  position: absolute; left: calc(50% - 88px); bottom: 16px; z-index: 3;
+  width: 34px; height: 34px; object-fit: contain; padding: 3px; border-radius: 50%;
+  background: rgba(12, 24, 42, 0.84);
+  border: 2px solid color-mix(in srgb, var(--stage-c1) 80%, #fffdf4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), 0 0 12px color-mix(in srgb, var(--stage-c1) 45%, transparent);
+}
+.stage-dragon-img {
+  position: absolute; right: 6px; top: 10px; z-index: 2;
+  width: 82px; height: 82px; object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.52));
+  animation: stageFloat 2.8s ease-in-out infinite;
+}
+
+/* Characteristics Bar Directly Below the Giant Hero */
+.stage-specs-bar {
+  position: relative; z-index: 3;
+  padding: 6px 9px 7px; border-radius: 13px;
+  background: rgba(9, 19, 36, 0.78);
+  border: 1.5px solid rgba(255, 248, 214, 0.22);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.10), 0 4px 12px rgba(0, 0, 0, 0.34);
+}
+.stage-specs-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-bottom: 5px;
 }
 .stage-hero-name {
-  margin: 0 0 6px; font-size: 21px; line-height: 1.02; font-weight: 900;
+  margin: 0; font-size: 15.5px; line-height: 1.08; font-weight: 900;
   color: var(--cream); letter-spacing: -0.02em;
-  text-shadow: 0 2px 0 rgba(16, 26, 44, 0.85), 0 4px 14px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1.5px 0 rgba(14, 24, 40, 0.85);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.stage-stats { display: flex; flex-direction: column; gap: 4.5px; }
-.stat-bar-row { display: grid; grid-template-columns: 52px 1fr 22px; align-items: center; gap: 5px; }
-.stat-bar-row span { font-size: 8px; font-weight: 900; letter-spacing: 0.06em; color: #c7dcf0; }
-.stat-bar-row b { font-size: 9px; font-weight: 900; color: #fff8dc; text-align: right; }
+.stage-class-kicker {
+  flex: 0 0 auto;
+  padding: 2px 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--stage-c1) 18%, rgba(10, 20, 38, 0.85));
+  border: 1.5px solid color-mix(in srgb, var(--stage-c1) 62%, transparent);
+  font-size: 8px; font-weight: 900; letter-spacing: 0.08em; color: var(--stage-c1);
+}
+.stage-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 10px; }
+.stat-bar-row { display: grid; grid-template-columns: 46px 1fr 20px; align-items: center; gap: 4px; }
+.stat-bar-row span { font-size: 7.5px; font-weight: 900; letter-spacing: 0.06em; color: #c7dcf0; }
+.stat-bar-row b { font-size: 9px; font-weight: 900; color: #fff8dc; text-align: right; font-variant-numeric: tabular-nums; }
 .stat-bar-track {
-  height: 7px; border-radius: 999px; background: rgba(10, 20, 36, 0.72);
-  border: 1.5px solid rgba(255, 253, 244, 0.22); overflow: hidden;
+  height: 7px; border-radius: 999px; background: rgba(10, 20, 36, 0.85);
+  border: 1.5px solid rgba(255, 253, 244, 0.20); overflow: hidden;
 }
 .stat-bar-fill {
   display: block; height: 100%; border-radius: inherit;
@@ -180,73 +255,65 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.stage-podium-wrap {
-  position: relative; height: 186px; display: flex; align-items: flex-end; justify-content: center;
-}
-.stage-dragon-img {
-  position: absolute; right: -4px; top: 4px; width: 78px; height: 78px; object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
-  animation: stageFloat 2.8s ease-in-out infinite;
-}
-.stage-hero-back {
-  position: absolute; left: -6px; bottom: 16px; width: 118px; height: 140px; object-fit: contain;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
-  transition: transform 0.25s ease;
-}
-.stage-pedestal {
-  position: relative; z-index: 2; right: -22px; bottom: 4px;
-  width: 74px; height: 74px; border-radius: 20px;
-  border: 2.5px solid var(--cream);
-  background:
-    radial-gradient(ellipse 68% 22% at 50% 86%, rgba(16, 36, 48, 0.36), transparent 72%),
-    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--stage-c1) 46%, #fffdf4), #1d3554 96%);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 18px color-mix(in srgb, var(--stage-c1) 45%, transparent);
-  display: grid; place-items: center; padding: 4px;
-}
-.stage-ow-hero { width: 100%; height: 100%; object-fit: contain; animation: stageBob 1.6s ease-in-out infinite; }
-.stage-elem-orb {
-  position: absolute; right: -8px; bottom: -8px; width: 28px; height: 28px; object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
-}
 @keyframes stageFloat { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
 @keyframes stageBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+@keyframes heroStageBob {
+  0%, 100% { transform: translateY(0px) scale(var(--hero-scale, 1)); }
+  50% { transform: translateY(-4px) scale(var(--hero-scale, 1)); }
+}
+@keyframes auraSpin { to { transform: translate(-50%, -52%) rotate(360deg); } }
 
-/* Sleek 3-Tab Locker Deck */
+/* Sleek Fortnite-Style 3-Tab Locker Deck */
 .locker-deck {
   flex: 1; min-height: 0; display: flex; flex-direction: column;
   background: var(--cream-grad); color: var(--ink);
 }
 .locker-tabs {
   flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-  padding: 8px 10px 6px;
-  background: linear-gradient(180deg, #1b2f4b 0%, #14243b 100%);
+  padding: 7px 10px 6px;
+  background: linear-gradient(180deg, #172b47 0%, #101f36 100%);
   border-bottom: 2.5px solid var(--ink);
 }
 .locker-tab {
   display: flex; align-items: center; justify-content: center; gap: 5px;
-  height: 34px; border-radius: 11px;
-  border: 2px solid rgba(255, 253, 244, 0.18);
+  height: 34px; border-radius: 10px;
+  border: 2px solid rgba(255, 253, 244, 0.16);
   background: rgba(255, 253, 244, 0.08); color: #cde0f4;
-  font-size: 10.5px; font-weight: 900; letter-spacing: 0.04em; cursor: pointer;
-  transition: transform 0.08s ease, background 0.12s ease;
+  font-size: 10px; font-weight: 900; letter-spacing: 0.05em; cursor: pointer;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
 }
 .locker-tab[aria-selected="true"] {
-  background: linear-gradient(180deg, #fffdf4 0%, #ffe686 100%);
+  background: linear-gradient(180deg, #fffdf4 0%, #ffe478 100%);
   color: var(--ink); border-color: var(--ink);
-  box-shadow: 0 2.5px 0 rgba(10, 18, 32, 0.5); transform: translateY(-1px);
+  box-shadow: inset 0 1.5px rgba(255, 255, 255, 0.85), 0 2.5px 0 rgba(10, 18, 32, 0.55);
+  transform: translateY(-1px);
 }
 .locker-body {
   flex: 1; min-height: 0; overflow-y: auto;
-  padding: 8px 12px 10px;
+  padding: 6px 12px 8px;
 }
+.locker-body .choice-heading:first-child { margin-top: 4px; }
 .locker-footer {
-  flex: 0 0 auto; padding: 8px 12px 12px;
-  background: linear-gradient(180deg, rgba(248, 243, 223, 0.6), #efe7cb);
-  border-top: 2px solid #dfd7bc;
+  flex: 0 0 auto; padding: 8px 12px 11px;
+  background: linear-gradient(180deg, rgba(248, 243, 223, 0.85), #ece2c0);
+  border-top: 2px solid #dcd3b4;
 }
 .locker-footer .primary-button { margin-top: 0; }
+.fortnite-play-btn {
+  position: relative; overflow: hidden;
+  min-height: 50px;
+  background: linear-gradient(180deg, #fff078 0%, #f7c531 54%, #e99f18 100%);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 2.5px rgba(255, 255, 255, 0.78), 0 4px 0 var(--ink), 0 8px 20px rgba(245, 195, 68, 0.34);
+  letter-spacing: 0.04em;
+}
+.fortnite-play-btn::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.42) 48%, transparent 66%);
+}
 
-.skin-portrait { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(24,36,52,0.22)); }
+.skin-portrait { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(24,36,52,0.28)); }
 .island-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .island-option {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -1161,12 +1228,12 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .hud-pause-btn { background: rgba(255, 224, 102, 0.22); border-color: rgba(255, 232, 150, 0.55); }
 .battle-pause-btn { padding: 6px 9px; font-size: 12px; min-width: 34px; justify-content: center; }
 
-/* ---- Lobby profile pill (XP & Mage Rank) ---- */
+/* ---- Lobby profile pill (XP & Mage Rank — inline in stage topbar!) ---- */
 .profile-pill {
-  position: absolute; z-index: 3; left: 13px; top: 36px;
-  padding: 3px 9px; border-radius: 999px;
-  background: rgba(12, 24, 42, 0.82); border: 1.5px solid rgba(255, 232, 150, 0.5);
-  color: #ffe896; font-size: 10px; font-weight: 900; letter-spacing: 0.05em;
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(10, 20, 38, 0.84); border: 1.5px solid rgba(255, 232, 150, 0.48);
+  color: #ffe896; font-size: 9.5px; font-weight: 900; letter-spacing: 0.04em;
   white-space: nowrap; pointer-events: none;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 }
@@ -1333,6 +1400,107 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 }
 .luma-dialog:not([hidden]) {
   animation: lumaSlideUp 0.20s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =====================================================================
+   v4.0 · FORTNITE TACTICAL DROP-IN MAP OVERLAY & RESPONSIVE LOCKER TUNING
+   ===================================================================== */
+.skin-option[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: linear-gradient(180deg, #fffdf6 0%, #fff0b8 100%);
+  box-shadow: inset 0 1.5px #fff, 0 3px 0 var(--ink);
+  transform: translateY(-2px);
+}
+@media (min-height: 800px) and (max-width: 560px) {
+  .stage-showcase { height: 168px; }
+  .stage-ow-hero { height: 148px; }
+  .stage-pedestal { height: 162px; }
+}
+
+.drop-overlay {
+  z-index: 24;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(34, 96, 150, 0.44), rgba(6, 13, 25, 0.90) 74%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.drop-panel {
+  width: min(352px, 95%);
+  padding: 13px 13px 14px;
+  display: flex; flex-direction: column; gap: 9px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #172e4d 0%, #0e1e36 100%);
+  border: 3px solid #ffe67a;
+  color: var(--cream);
+  box-shadow:
+    0 0 0 2.5px var(--ink),
+    inset 0 1.5px rgba(255, 255, 255, 0.18),
+    0 20px 46px rgba(0, 0, 0, 0.68);
+}
+.drop-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.drop-head-meta { min-width: 0; }
+.drop-kicker {
+  display: block; font-size: 9px; font-weight: 900; letter-spacing: 0.10em;
+  color: #7ee4ff; text-transform: uppercase;
+}
+.drop-head h3 {
+  margin: 2px 0 0; font-size: 16px; font-weight: 900; letter-spacing: 0.02em;
+  color: var(--cream); text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.drop-timer-pill {
+  flex: 0 0 auto; min-width: 48px; text-align: center;
+  padding: 5px 10px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 900; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff08c, #f2b729);
+  color: var(--ink); border: 2px solid var(--ink);
+  box-shadow: 0 0 14px rgba(255, 224, 102, 0.45), 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.drop-timer-pill.urgent {
+  background: linear-gradient(180deg, #ff8b78, #e63946);
+  color: #fffdf4; border-color: #fffdf4;
+  box-shadow: 0 0 16px rgba(255, 92, 82, 0.72);
+  animation: pulse 0.55s ease-in-out infinite;
+}
+.drop-map-wrap {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  border-radius: 14px; overflow: hidden;
+  border: 2.5px solid #ffe67a;
+  background: #144d6e;
+  box-shadow: 0 0 0 2px #091322, inset 0 0 16px rgba(0, 0, 0, 0.4);
+}
+.drop-map-wrap::before, .drop-map-wrap::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 2;
+  width: 14px; height: 14px; border: 2.5px solid rgba(255, 248, 198, 0.85);
+}
+.drop-map-wrap::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; border-radius: 3px 0 0 0; }
+.drop-map-wrap::after { bottom: 6px; right: 6px; border-left: 0; border-top: 0; border-radius: 0 0 3px 0; }
+#dropMapCanvas {
+  display: block; width: 100%; height: 100%;
+  cursor: crosshair; touch-action: none;
+}
+.drop-zone-info {
+  padding: 7px 10px; border-radius: 11px;
+  background: rgba(8, 18, 34, 0.82);
+  border: 1.5px solid rgba(126, 228, 255, 0.36);
+  color: #fff6cf; font-size: 11px; font-weight: 800; text-align: center;
+  line-height: 1.3;
+}
+.drop-actions {
+  display: grid; grid-template-columns: 0.9fr 1.35fr; gap: 8px;
+}
+.drop-random-btn {
+  min-height: 44px; padding: 8px 9px; font-size: 11.5px;
+  background: linear-gradient(180deg, #274469, #1b314f);
+  color: #e6f2ff; border: 2.5px solid rgba(255, 253, 244, 0.42);
+  box-shadow: 0 3px 0 #091322;
+}
+.drop-confirm-btn {
+  margin-top: 0; min-height: 44px; padding: 8px 12px; font-size: 13px;
+  background: linear-gradient(180deg, #fff078 0%, #f7c531 54%, #e99f18 100%);
+  color: var(--ink); border: 2.5px solid var(--ink);
+  box-shadow: inset 0 2px rgba(255, 255, 255, 0.72), 0 3px 0 var(--ink), 0 0 14px rgba(255, 224, 102, 0.32);
 }
 
 /* ---- Reduced motion (OS setting or in-game toggle) ---- */

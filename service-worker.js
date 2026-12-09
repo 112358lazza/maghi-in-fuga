@@ -1,8 +1,8 @@
-/* Maghi in Fuga — Synergy v3.2 Service Worker
+/* Maghi in Fuga — Synergy v4.0 Service Worker
    - App shell (HTML/JS/CSS/manifest): NETWORK-FIRST, cache fallback (ignoreSearch) → updates arrive immediately, works offline.
    - /assets/: CACHE-FIRST with runtime fill → instant reloads, full offline play after the first session.
    Bump CACHE on every release that changes assets. */
-const CACHE = 'maghi-synergy-v3.2';
+const CACHE = 'maghi-synergy-v4.0';
 const SHELL = [
   './',
   './index.html',

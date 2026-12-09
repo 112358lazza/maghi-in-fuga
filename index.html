@@ -12,8 +12,8 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/ui/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="assets/ui/apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=3.2" />
-    <title>Maghi in Fuga — Synergy v3.2</title>
+    <link rel="stylesheet" href="styles.css?v=4.0" />
+    <title>Maghi in Fuga — Synergy v4.0</title>
   </head>
   <body>
     <div class="app-shell">
@@ -22,7 +22,7 @@
           <img class="brand-badge" src="assets/ui/badge_lampo.png" alt="" />
           <div>
             <span class="brand-title">MAGHI <b>IN FUGA</b></span>
-            <small class="brand-sub">魔法ロワイヤル · SYNERGY v3.2</small>
+            <small class="brand-sub">魔法ロワイヤル · SYNERGY v4.0</small>
           </div>
         </div>
         <div class="topbar-actions">
@@ -33,51 +33,57 @@
       </header>
 
       <main>
-        <!-- ============ EPIC MANGA LOCKER CHARACTER SELECT ============ -->
+        <!-- ============ FORTNITE LOCKER CHARACTER SELECT (v4.0) ============ -->
         <section class="setup" id="setup">
-          <!-- Interactive Full-Bleed Anime Character Showcase Stage -->
+          <!-- Centered Hero Pedestal Showcase + Characteristics Directly Below -->
           <div class="hero-stage" id="heroStage" data-elem="lampo">
             <div class="stage-bg-art"></div>
             <div class="stage-speedlines" aria-hidden="true"></div>
-            <div class="stage-kanji" id="stageKanji" aria-hidden="true">雷</div>
+            <div class="stage-kanji" id="stageKanji" aria-hidden="true">空</div>
 
             <div class="stage-top-badges">
-              <span class="stage-mode-pill">✦ 100 MAGHI · MAGIC ROYALE</span>
-              <span class="manga-stamp">魔法大戦 · v3.2</span>
+              <div class="profile-pill" id="profilePill" aria-live="polite">APPRENDISTA · 0 XP</div>
+              <div class="stage-top-right">
+                <span class="stage-mode-pill">100 MAGHI</span>
+                <span class="manga-stamp">魔法大戦 · v4.0</span>
+              </div>
             </div>
-            <div class="profile-pill" id="profilePill" aria-live="polite">🎓 APPRENDISTA · 0 XP</div>
 
-            <div class="stage-center">
-              <div class="stage-identity">
-                <span class="stage-class-kicker" id="stageRoleKicker">ASSALTO RAPIDO · 雷</span>
-                <h1 class="stage-hero-name" id="stageRoleTitle">Mago del Lampo</h1>
-                <div class="stage-stats" id="stageStats"></div>
+            <!-- Giant Centered Character Pedestal (Fortnite Locker Style) -->
+            <div class="stage-showcase">
+              <div class="stage-aura-ring" aria-hidden="true"></div>
+              <img class="stage-hero-back" id="stageHeroBack" src="assets/characters/hero_back_maschile.png" alt="" />
+              <div class="stage-pedestal">
+                <div class="stage-floor-pad" aria-hidden="true"></div>
+                <img class="stage-ow-hero" id="heroPreviewImg" src="assets/characters/hero_ow_down.png" alt="Anteprima Mago" />
               </div>
+              <img class="stage-elem-orb" id="heroPreviewBadge" src="assets/ui/badge_lampo.png" alt="" />
+              <img class="stage-dragon-img" id="stageDragonImg" src="assets/characters/dragon_emerald.png" alt="" />
+            </div>
 
-              <div class="stage-podium-wrap">
-                <img class="stage-dragon-img" id="stageDragonImg" src="assets/characters/dragon_emerald.png" alt="" />
-                <img class="stage-hero-back" id="stageHeroBack" src="assets/characters/hero_back_maschile.png" alt="" />
-                <div class="stage-pedestal">
-                  <img class="stage-ow-hero" id="heroPreviewImg" src="assets/characters/hero_ow_down.png" alt="Anteprima Mago" />
-                  <img class="stage-elem-orb" id="heroPreviewBadge" src="assets/ui/badge_lampo.png" alt="" />
-                </div>
+            <!-- Hero Characteristics Directly Underneath the Character -->
+            <div class="stage-specs-bar">
+              <div class="stage-specs-head">
+                <h1 class="stage-hero-name" id="stageRoleTitle">Sora · Mago dell'Etere</h1>
+                <span class="stage-class-kicker" id="stageRoleKicker">ASSALTO ARCANO · 空</span>
               </div>
+              <div class="stage-stats" id="stageStats"></div>
             </div>
           </div>
 
-          <!-- Sleek 3-Tab Manga Locker Deck (Zero Endless Scrolling!) -->
+          <!-- Fortnite-Style 3-Tab Locker & Match Settings Deck -->
           <div class="locker-deck">
             <div class="locker-tabs" id="lockerTabs" role="tablist">
-              <button type="button" class="locker-tab" data-tab="hero" aria-selected="true"><img class="ui-ico" src="assets/ui/hero_portrait.png" alt="" /> <span>MAGO</span></button>
+              <button type="button" class="locker-tab" data-tab="hero" aria-selected="true"><img class="ui-ico" src="assets/ui/hero_portrait.png" alt="" /> <span>ARMADIETTO</span></button>
               <button type="button" class="locker-tab" data-tab="element" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_bolt.png" alt="" /> <span>ELEMENTO</span></button>
-              <button type="button" class="locker-tab" data-tab="match" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_compass.png" alt="" /> <span>ISOLA</span></button>
+              <button type="button" class="locker-tab" data-tab="match" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_compass.png" alt="" /> <span>PARTITA</span></button>
             </div>
 
             <div class="locker-body">
               <!-- TAB 1: CHARACTER CUSTOMIZATION -->
               <div class="locker-pane" data-pane="hero">
-                <div class="choice-heading"><span>01</span> SCEGLI MANTELLO</div>
-                <div class="skin-picker" id="skinPicker" role="group" aria-label="Colore mantello"></div>
+                <div class="choice-heading"><span>01</span> SCEGLI MAGO</div>
+                <div class="skin-picker" id="skinPicker" role="group" aria-label="Scegli mago"></div>
                 <div class="avatar-row">
                   <div>
                     <div class="choice-heading"><span>02</span> ASPETTO</div>
@@ -99,20 +105,20 @@
 
               <!-- TAB 3: ISLAND ARCHETYPE & MATCH SPEED -->
               <div class="locker-pane" data-pane="match" hidden>
-                <div class="choice-heading"><span>05</span> TIPO DI ISOLA (MAPPA GRANDE)</div>
+                <div class="choice-heading"><span>05</span> ISOLA &amp; BIOMA</div>
                 <div class="island-picker" id="islandPicker" role="group" aria-label="Tipo di isola"></div>
-                <div class="choice-heading"><span>06</span> DURATA ANELLO</div>
+                <div class="choice-heading"><span>06</span> MODALITÀ ANELLO</div>
                 <div class="duration-picker" id="durationPicker" role="group" aria-label="Durata partita"></div>
                 <div class="controls-legend">
                   <span><b>PC:</b> WASD · Spazio Salta · Shift Scatto · E Bauli/Rifugi · B Muro · I Zaino · R Drago · G Elementi</span>
-                  <span><b>Alla Pari:</b> Anche i Rivali salgono di livello, prendono Draghi (max 1) e fanno agguati nei cespugli!</span>
+                  <span><b>Drop-In:</b> Scegli il punto di atterraggio sulla mappa prima del lancio!</span>
                 </div>
               </div>
             </div>
 
             <div class="locker-footer">
-              <button class="primary-button" id="startButton" type="button">
-                <span class="btn-label-ico"><img class="ui-ico ui-ico-lg" src="assets/ui/ui_wands.png" alt="" /> SCENDI SULL'ISOLA</span>
+              <button class="primary-button fortnite-play-btn" id="startButton" type="button">
+                <span class="btn-label-ico"><img class="ui-ico ui-ico-lg" src="assets/ui/ui_wands.png" alt="" /> GIOCA · LANCIO SULL'ISOLA</span>
                 <span class="btn-arrow">▶</span>
               </button>
             </div>
@@ -143,7 +149,7 @@
                 <img class="hud-badge-img" id="powerBadgeImg" src="assets/ui/badge_lampo.png" alt="" />
                 <div class="power-meta">
                   <small id="powerSubLabel">ATTIVO</small>
-                  <strong id="powerName">Lampo LV.1</strong>
+                  <strong id="powerName">Etere LV.1</strong>
                 </div>
               </div>
               <div class="health-readout">
@@ -221,7 +227,7 @@
                   <img class="plate-badge" id="enemyBadgeImg" src="assets/ui/badge_braci.png" alt="" />
                   <div class="plate-body">
                     <div class="plate-top">
-                      <strong id="enemyName">MIRA</strong>
+                      <strong id="enemyName">KAEL</strong>
                       <span class="plate-lv" id="enemyLvTag">LV.1</span>
                     </div>
                     <div class="hp-row">
@@ -323,6 +329,35 @@
                   <button class="pause-btn end-lobby-btn" id="endLobbyBtn" type="button">
                     <img class="ui-ico" src="assets/ui/ui_compass.png" alt="" />
                     <span>TORNA ALLA LOBBY</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ FORTNITE DROP-IN OVERLAY ============ -->
+            <div class="bag-overlay drop-overlay" id="dropOverlay" role="dialog" aria-modal="true" aria-labelledby="dropTitle" hidden>
+              <div class="bag-panel drop-panel">
+                <div class="drop-head">
+                  <div class="drop-head-meta">
+                    <span class="drop-kicker" id="dropKicker">降下ポイント · LANCIO SULL'ISOLA</span>
+                    <h3 id="dropTitle">SCEGLI DOVE ATTERRARE</h3>
+                  </div>
+                  <span class="drop-timer-pill" id="dropTimerPill">12s</span>
+                </div>
+                <div class="drop-map-wrap">
+                  <canvas id="dropMapCanvas" width="320" height="240"></canvas>
+                </div>
+                <div class="drop-zone-info" id="dropZoneInfo">
+                  Tocca un punto sull'isola (doppio tap per lanciarti!)
+                </div>
+                <div class="drop-actions">
+                  <button class="pause-btn drop-random-btn" id="dropRandomBtn" type="button">
+                    <img class="ui-ico" src="assets/ui/ui_compass.png" alt="" />
+                    <span>CASUALE</span>
+                  </button>
+                  <button class="primary-button drop-confirm-btn" id="dropConfirmBtn" type="button">
+                    <span>ATTERRA QUI</span>
+                    <span class="btn-arrow">▶</span>
                   </button>
                 </div>
               </div>
@@ -448,7 +483,7 @@
           <div class="loading-card">
             <img class="loading-badge" src="assets/ui/badge_lampo.png" alt="" />
             <strong class="loading-title">MAGHI <b>IN FUGA</b></strong>
-            <small class="loading-sub">魔法ロワイヤル · SYNERGY v3.2</small>
+            <small class="loading-sub">魔法ロワイヤル · SYNERGY v4.0</small>
             <div class="loading-track"><span id="loadingBarFill"></span></div>
             <p class="loading-text" id="loadingText">Preparo l'Arcipelago… 0%</p>
           </div>
@@ -462,7 +497,7 @@
       </main>
     </div>
 
-    <script src="audio.js?v=3.2" defer></script>
-    <script src="game.js?v=3.2" defer></script>
+    <script src="audio.js?v=4.0" defer></script>
+    <script src="game.js?v=4.0" defer></script>
   </body>
 </html>

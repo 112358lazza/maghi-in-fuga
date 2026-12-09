@@ -28,6 +28,7 @@
   };
 
   const VOICE_KEYS = ['jump', 'cast_lampo', 'cast_braci', 'cast_rovo', 'cast_brina', 'cast_onda', 'cast_cura', 'ult', 'dragon', 'hit', 'victory', 'ambush', 'start'];
+  const SPELL_SFX_KEYS = ['lampo', 'braci', 'rovo', 'brina', 'onda', 'cura'];
 
   const AudioEngine = {
     ctx: null,
@@ -41,6 +42,8 @@
     fallbackStep: 0,
     voiceBuffers: {},
     voiceLoading: false,
+    spellBuffers: {},
+    spellLoading: false,
     lastVoiceAt: 0,
     currentVoice: null,
     paused: false,
@@ -70,6 +73,7 @@
       this.voiceBus.connect(this.master);
       this._applyBusVolumes();
       this._preloadVoices();
+      this._preloadSpellSfx();
     },
 
     _applyBusVolumes() {
@@ -134,14 +138,26 @@
       this.voiceLoading = true;
       const loadOne = (k, exts, i = 0) => {
         if (i >= exts.length) return;
-        fetch(`assets/audio/voices/${k}.${exts[i]}`)
+        fetch(`assets/audio/voices/${k}.${exts[i]}?v=4.0`)
           .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
           .then((buf) => (this.ctx ? this.ctx.decodeAudioData(buf) : null))
           .then((decoded) => { if (decoded) this.voiceBuffers[k] = decoded; })
           .catch(() => loadOne(k, exts, i + 1));
       };
-      // Prefer user-dropped .mp3/.wav studio voices (VOICEVOX / ElevenLabs / Gemini TTS), fallback to built-in .m4a!
+      // Prefer user-dropped .mp3/.wav studio voices, fallback to built-in Google Flow .m4a anime voices!
       VOICE_KEYS.forEach((k) => loadOne(k, ['mp3', 'wav', 'm4a']));
+    },
+
+    _preloadSpellSfx() {
+      if (this.spellLoading || !this.ctx) return;
+      this.spellLoading = true;
+      SPELL_SFX_KEYS.forEach((k) => {
+        fetch(`assets/audio/sfx/spell_${k}.m4a?v=4.0`)
+          .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+          .then((buf) => (this.ctx ? this.ctx.decodeAudioData(buf) : null))
+          .then((decoded) => { if (decoded) this.spellBuffers[k] = decoded; })
+          .catch(() => {});
+      });
     },
 
     voice(key, pitch = 1.0, vol = 0.92) {
@@ -450,7 +466,20 @@
       const seq = ambush ? [440, 554, 659, 880, 1109] : [330, 392, 494, 587, 659];
       seq.forEach((n, i) => this.tone(n, 0.1, 'sawtooth', 0.2, i * 0.055));
     },
-    spell(element) {
+    spell(element, vol = 0.92) {
+      if (this.muted || this.paused) return;
+      this.init();
+      const buf = this.spellBuffers[element];
+      if (buf && this.ctx && this.sfxBus) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = 0.96 + Math.random() * 0.08;
+        const g = this.ctx.createGain();
+        g.gain.value = vol;
+        src.connect(g);
+        g.connect(this.sfxBus);
+        try { src.start(0); return; } catch (e) { /* fallback to synth */ }
+      }
       switch (element) {
         case 'lampo':
           this.tone(1100, 0.07, 'sawtooth', 0.28, 0, 380);

@@ -196,7 +196,7 @@
     'La Fontana di Vigore cura +35 HP e ricarica la Super Mossa una volta per rifugio!',
     'Le pozioni luminose sparse per l\'arcipelago ripristinano +25 HP all\'istante.',
     'Nasconditi nei cespugli e aspetta un rivale vicino: l\'imboscata ti regala un turno critico!',
-    'Ricorda gli elementi: Lampo batte Onda e Brina, Braci batte Rovo e Brina, Onda spegne Braci!'
+    'Ricorda gli elementi: Etere batte Acqua e Aria, Fuoco batte Terra e Aria, Acqua spegne Fuoco!'
   ];
 
   // ---- 35s TRUCE, SUDDEN DEATH, MISSIONS & BUILDING MATERIALS ----
@@ -229,56 +229,56 @@
   const MATERIAL_ORDER = ['wood', 'concrete', 'iron'];
   const IMPACT_ATLAS_INDEX = Object.freeze({ lampo: 0, braci: 1, rovo: 2, brina: 3, onda: 4, cura: 5 });
 
-  // ---- ELEMENTS & MOVES ----
+  // ---- ELEMENTS & MOVES (Internal keys preserved for sprites/badges/audio; user-facing names v4.0!) ----
   const POWER_LIST = [
     {
-      id: 'lampo', name: 'Lampo', jp: '雷', roleLabel: 'ASSALTO RAPIDO', trait: '⚡ +2 Carica Super', color: '#f5c344', cardBg: '#ffe36b', badge: 'assets/ui/badge_lampo.png',
+      id: 'lampo', name: 'Etere', jp: '空', roleLabel: 'ASSALTO ARCANO', trait: '✦ +2 Carica Super', color: '#f5c344', cardBg: '#ffe36b', badge: 'assets/ui/badge_lampo.png',
       moves: [
-        { name: 'Scintilla', power: 19, role: 'fast', chargeGain: 1 },
-        { name: 'Arco Vivo', power: 23, role: 'tactic', bonus: 'charge', desc: '+2 Carica' },
-        { name: 'Saetta', power: 33, role: 'heavy' }
+        { name: 'Scintilla d\'Etere', power: 19, role: 'fast', chargeGain: 1 },
+        { name: 'Impulso Astrale', power: 23, role: 'tactic', bonus: 'charge', desc: '+2 Carica' },
+        { name: 'Folgore Eterea', power: 33, role: 'heavy' }
       ]
     },
     {
-      id: 'braci', name: 'Braci', jp: '炎', roleLabel: 'FUOCO DEVASTANTE', trait: '🔥 Brucia (-7 HP/turno)', color: '#f07148', cardBg: '#ffad7d', badge: 'assets/ui/badge_braci.png',
+      id: 'braci', name: 'Fuoco', jp: '火', roleLabel: 'FUOCO DEVASTANTE', trait: '🔥 Brucia (-7 HP/turno)', color: '#f07148', cardBg: '#ffad7d', badge: 'assets/ui/badge_braci.png',
       moves: [
-        { name: 'Favilla', power: 19, role: 'fast', chargeGain: 1 },
-        { name: 'Brace Viva', power: 22, role: 'tactic', bonus: 'burn', desc: 'Brucia' },
-        { name: 'Fiammata', power: 34, role: 'heavy' }
+        { name: 'Dardo di Fuoco', power: 19, role: 'fast', chargeGain: 1 },
+        { name: 'Vampata', power: 22, role: 'tactic', bonus: 'burn', desc: 'Brucia' },
+        { name: 'Meteora Ignis', power: 34, role: 'heavy' }
       ]
     },
     {
-      id: 'rovo', name: 'Rovo', jp: '森', roleLabel: 'ASSORBIMENTO VITALE', trait: '🌿 Drena +10 HP', color: '#58b867', cardBg: '#9ee89e', badge: 'assets/ui/badge_rovo.png',
+      id: 'rovo', name: 'Terra', jp: '土', roleLabel: 'FORZA DELLA TERRA', trait: '🪨 Drena +10 HP', color: '#58b867', cardBg: '#9ee89e', badge: 'assets/ui/badge_rovo.png',
       moves: [
-        { name: 'Laccio Verde', power: 19, role: 'fast', chargeGain: 1 },
-        { name: 'Radice Linfa', power: 21, role: 'tactic', bonus: 'drain', desc: '+10 HP' },
-        { name: 'Tempesta Rovi', power: 33, role: 'heavy' }
+        { name: 'Sasso Runico', power: 19, role: 'fast', chargeGain: 1 },
+        { name: 'Radici di Pietra', power: 21, role: 'tactic', bonus: 'drain', desc: '+10 HP' },
+        { name: 'Sisma Antico', power: 33, role: 'heavy' }
       ]
     },
     {
-      id: 'brina', name: 'Brina', jp: '氷', roleLabel: 'DIFESA GLACIALE', trait: '❄️ Scudo Gelo (-50%)', color: '#6fd3f0', cardBg: '#b8f0ff', badge: 'assets/ui/badge_brina.png',
+      id: 'brina', name: 'Aria', jp: '風', roleLabel: 'DOMINIO DEI VENTI', trait: '🌪 Scudo Vento (-50%)', color: '#6fd3f0', cardBg: '#b8f0ff', badge: 'assets/ui/badge_brina.png',
       moves: [
-        { name: 'Fiocco', power: 19, role: 'fast', chargeGain: 1 },
-        { name: 'Scudo Gelo', power: 21, role: 'tactic', bonus: 'shield', desc: 'Scudo' },
-        { name: 'Grandine', power: 34, role: 'heavy' }
+        { name: 'Lama di Vento', power: 19, role: 'fast', chargeGain: 1 },
+        { name: 'Raffica Gelida', power: 21, role: 'tactic', bonus: 'shield', desc: 'Scudo' },
+        { name: 'Tempesta Celeste', power: 34, role: 'heavy' }
       ]
     },
     {
-      id: 'onda', name: 'Onda', jp: '水', roleLabel: 'CONTROLLO MAREE', trait: '🌊 Muro d\'Acqua (-50%)', color: '#38b5cc', cardBg: '#8ce3f5', badge: 'assets/ui/badge_onda.png',
+      id: 'onda', name: 'Acqua', jp: '水', roleLabel: 'CONTROLLO MAREE', trait: '🌊 Muro d\'Acqua (-50%)', color: '#38b5cc', cardBg: '#8ce3f5', badge: 'assets/ui/badge_onda.png',
       moves: [
-        { name: 'Spruzzo', power: 19, role: 'fast', chargeGain: 1 },
-        { name: 'Muro d\'Acqua', power: 21, role: 'tactic', bonus: 'shield', desc: 'Scudo' },
-        { name: 'Marea', power: 33, role: 'heavy' }
+        { name: 'Getto d\'Acqua', power: 19, role: 'fast', chargeGain: 1 },
+        { name: 'Marea', power: 21, role: 'tactic', bonus: 'shield', desc: 'Scudo' },
+        { name: 'Tidal Wave', power: 33, role: 'heavy' }
       ]
     }
   ];
 
   const SKINS = [
-    { id: 'laguna', name: 'Laguna', color: '#4d98d4', owDown: 'hero_ow_down' },
-    { id: 'papavero', name: 'Papavero', color: '#e66c5c', owDown: 'hero_ow_papavero_down' },
-    { id: 'salvia', name: 'Salvia', color: '#6fb368', owDown: 'hero_ow_salvia_down' },
-    { id: 'miele', name: 'Miele', color: '#ebb646', owDown: 'hero_ow_miele_down' },
-    { id: 'lilla', name: 'Lilla', color: '#a87ad4', owDown: 'hero_ow_lilla_down' }
+    { id: 'laguna',   name: 'Sora',  title: 'Mago Blu Tempesta', color: '#4d98d4', owDown: 'hero_ow_down' },
+    { id: 'papavero', name: 'Kael',  title: 'Mago Rosso Fiamma', color: '#e66c5c', owDown: 'hero_ow_papavero_down' },
+    { id: 'salvia',   name: 'Riku',  title: 'Mago Verde Giada',  color: '#6fb368', owDown: 'hero_ow_salvia_down' },
+    { id: 'miele',    name: 'Yuki',  title: 'Mago Oro Solare',   color: '#ebb646', owDown: 'hero_ow_miele_down' },
+    { id: 'lilla',    name: 'Akira', title: 'Mago Viola Etere',  color: '#a87ad4', owDown: 'hero_ow_lilla_down' }
   ];
   const PRESENTATIONS = [
     { id: 'maschile', name: 'Maschile' },
@@ -296,10 +296,10 @@
     { seconds: 300, label: '5 MIN', detail: 'LUNGA' }
   ];
   const BOT_NAMES = [
-    'Mira', 'Lupo', 'Sole', 'Teo', 'Nina', 'Nico', 'Ari', 'Luce', 'Noa', 'Elia', 'Dado', 'Milo',
-    'Tessa', 'Rami', 'Iris', 'Alba', 'Kiro', 'Menta', 'Zeno', 'Ada', 'Pietro', 'Timo', 'Rosa',
-    'Edo', 'Vale', 'Omar', 'Dora', 'Mavi', 'Lina', 'Gio', 'Nori', 'Cora', 'Bruno', 'Runa', 'Vera',
-    'Simo', 'Lele', 'Ivo', 'Dina', 'Paco', 'Mina', 'Otto', 'Nilo', 'Tecla', 'Fede', 'Gaya', 'Rocco'
+    'Sora', 'Kael', 'Riku', 'Yuki', 'Akira', 'Mira', 'Zeno', 'Kiro', 'Runa', 'Ren', 'Haru', 'Nyx',
+    'Tessa', 'Iris', 'Alba', 'Lupo', 'Sole', 'Noa', 'Elia', 'Milo', 'Kira', 'Soren', 'Lyra', 'Vex',
+    'Edo', 'Vale', 'Koji', 'Nori', 'Cora', 'Vera', 'Kai', 'Yuna', 'Jiro', 'Hana', 'Taro', 'Rami',
+    'Simo', 'Aoi', 'Ivo', 'Mina', 'Otto', 'Nilo', 'Fede', 'Gaya', 'Rocco', 'Ares', 'Lina', 'Dax'
   ];
 
   const SUPER_EFFECTIVE = {
@@ -500,10 +500,13 @@
     materialNodes: [],
     structures: [],
     particles: [],
+    botProjectiles: [],
     worldFloats: [],
     worldBursts: [],
     ambientMotes: [],
 
+    mode: 'setup',
+    drop: null,
     player: null,
     interior: null,
     truceRemaining: TRUCE_DURATION,
@@ -661,7 +664,7 @@
       <div class="codex-stat highlight"><small>BONUS RUNE RACCOLTE</small><strong>+3 PT × Elemento extra</strong></div>
       <div class="codex-stat"><small>BONUS PERGAMENE</small><strong>+5 PT × Livello (max +15)</strong></div>
       <div class="codex-stat"><small>VANTAGGIO ELEMENTALE</small><strong>SUPER ×1.4 · MAX ×1.5</strong></div>
-      <div class="codex-stat"><small>ARMI &amp; DRAGHI</small><strong>Fino a +22 PT + Draghi!</strong></div>
+      <div class="codex-stat"><small>ARMI &amp; DRAGHI</small><strong>Fino a +19 PT + Draghi!</strong></div>
     `;
 
     $('#codexList').innerHTML = POWER_LIST.map((pw) => {
@@ -702,15 +705,16 @@
   }
 
   const ELEMENT_STAGE_META = Object.freeze({
-    lampo: { title: 'Mago del Lampo',   dragonDefault: 'emerald',   stats: { atk: 88, mag: 82, def: 64, agi: 94 } },
-    braci: { title: 'Mago delle Braci', dragonDefault: 'amber',     stats: { atk: 94, mag: 90, def: 66, agi: 76 } },
-    rovo:  { title: 'Mago del Rovo',    dragonDefault: 'emerald',   stats: { atk: 78, mag: 86, def: 84, agi: 78 } },
-    brina: { title: 'Mago della Brina', dragonDefault: 'moonfjord', stats: { atk: 80, mag: 88, def: 90, agi: 70 } },
-    onda:  { title: 'Mago dell\'Onda',  dragonDefault: 'sakura',    stats: { atk: 82, mag: 84, def: 86, agi: 82 } }
+    lampo: { title: 'Mago dell\'Etere', dragonDefault: 'emerald',   stats: { atk: 88, mag: 82, def: 64, agi: 94 } },
+    braci: { title: 'Mago del Fuoco',   dragonDefault: 'amber',     stats: { atk: 94, mag: 90, def: 66, agi: 76 } },
+    rovo:  { title: 'Mago della Terra', dragonDefault: 'emerald',   stats: { atk: 78, mag: 86, def: 84, agi: 78 } },
+    brina: { title: 'Mago dell\'Aria',  dragonDefault: 'moonfjord', stats: { atk: 80, mag: 88, def: 90, agi: 70 } },
+    onda:  { title: 'Mago dell\'Acqua', dragonDefault: 'sakura',    stats: { atk: 82, mag: 84, def: 86, agi: 82 } }
   });
 
   function updateHeroPreview() {
     const pw = powerById(game.selectedPower);
+    const sk = skinById(game.selectedSkin);
     const meta = ELEMENT_STAGE_META[pw.id] || ELEMENT_STAGE_META.lampo;
     const hMod = game.selectedHeight === 'basso'
       ? { atk: -2, mag: 2, def: -4, agi: 10, scale: 0.94 }
@@ -721,16 +725,21 @@
     const stage = $('#heroStage');
     if (stage) stage.dataset.elem = pw.id;
     const kanji = $('#stageKanji');
-    if (kanji) kanji.textContent = pw.jp || '雷';
+    if (kanji) kanji.textContent = pw.jp || '空';
     const kicker = $('#stageRoleKicker');
     if (kicker) kicker.textContent = `${pw.roleLabel} · ${pw.jp}`;
     const title = $('#stageRoleTitle');
-    if (title) title.textContent = meta.title;
+    if (title) title.textContent = `${sk.name} · ${meta.title}`;
 
     const backImg = $('#stageHeroBack');
     if (backImg) {
       backImg.src = `assets/characters/hero_back_${game.selectedGender}.png`;
       backImg.style.transform = `scale(${hMod.scale})`;
+    }
+    const previewImg = $('#heroPreviewImg');
+    if (previewImg) {
+      previewImg.src = `assets/characters/${sk.owDown}.png`;
+      previewImg.style.setProperty('--hero-scale', String(hMod.scale));
     }
     const dragonStyle = game.selectedIslandStyle && game.selectedIslandStyle !== 'random'
       ? game.selectedIslandStyle
@@ -754,7 +763,6 @@
         </div>`).join('');
     }
 
-    $('#heroPreviewImg').src = `assets/characters/${skinById(game.selectedSkin).owDown}.png`;
     $('#heroPreviewBadge').src = pw.badge;
     renderElementInfoCard(game.selectedPower);
   }
@@ -775,9 +783,9 @@
       });
     }
 
-    // Real Hero Portrait Cards for Cloak Selection
+    // Real Hero Portrait Cards for Mage Selection (Sora, Kael, Riku, Yuki, Akira)
     $('#skinPicker').innerHTML = SKINS.map((s) => `
-      <button class="skin-option" type="button" data-skin="${s.id}" aria-pressed="${s.id === game.selectedSkin}" style="--skin-color:${s.color}">
+      <button class="skin-option" type="button" data-skin="${s.id}" aria-pressed="${s.id === game.selectedSkin}" style="--skin-color:${s.color}" title="${s.title || s.name}">
         <img class="skin-portrait" src="assets/characters/${s.owDown}.png" alt="${s.name}" />
         <span>${s.name}</span>
       </button>`).join('');
@@ -1962,9 +1970,10 @@
       const lv = 1;
       const maxHp = 84 + randInt(8);
       game.bots.push({
-        id: `bot-${i}`, name, x: pos.x, y: pos.y, hp: maxHp, maxHp, level: lv,
+        id: `bot-${i}`, idx: i, name, x: pos.x, y: pos.y, hp: maxHp, maxHp, level: lv,
         kills: 0, weaponTier: 0, dragon: null,
         hiddenBushId: null, ambushTimer: 0, ambushTelegraph: 0, ambushCooldown: randBetween(2, 11),
+        duelTargetId: null, duelTargetIdx: -1, duelCd: randBetween(0.3, 1.1), combatShowTimer: 0, hitFlash: 0, castGlow: 0,
         power: p.id, alive: true, speed: randBetween(24, 38),
         targetX: pos.x, targetY: pos.y, nextThink: randBetween(0.4, 2.8), wobble: game.rng() * 6,
         escapeImmunity: 0, bumpCooldown: 0,
@@ -2476,8 +2485,8 @@
   }
 
   // ---- PARTICLES & WORLD CELEBRATION BURSTS ----
-  function spawnWorldBurst(x, y, color, accent = '#fffdf4', kind = 'chest_normal', worldSpace = true, dur = 0.85) {
-    game.worldBursts.push({ x, y, color, accent, kind, worldSpace, life: dur, maxLife: dur });
+  function spawnWorldBurst(x, y, color, accent = '#fffdf4', kind = 'chest_normal', worldSpace = true, dur = 0.85, element = null) {
+    game.worldBursts.push({ x, y, color, accent, kind, worldSpace, life: dur, maxLife: dur, element });
   }
 
   function spawnParticles(x, y, color, count = 8, speed = 40, size = 3, worldSpace = true) {
@@ -2498,6 +2507,287 @@
     }
   }
 
+  // ---- FORTNITE-STYLE DROP-IN MAP & 2.5D SKY DESCENT ----
+  function isLandTile(wx, wy) {
+    const c = cellAt(wx, wy);
+    return Boolean(c && c.kind !== 'water' && !c.tree);
+  }
+
+  function snapToReachableLand(wx, wy) {
+    const cx = clamp(wx, TILE * 2, WORLD_W - TILE * 2);
+    const cy = clamp(wy, TILE * 2, WORLD_H - TILE * 2);
+    if (isLandTile(cx, cy) && walkable(cx, cy, 8, false, false) && !insideHouse(cx, cy, 18)) {
+      // Confirm it is near reachableLand (not an isolated rock)
+      if (!game.reachableLand.length || game.reachableLand.some((p) => dist(p, { x: cx, y: cy }) < TILE * 3.5)) {
+        return { x: cx, y: cy };
+      }
+    }
+    // Snap to closest reachable dry land point outside houses!
+    let best = null;
+    let bestD = Infinity;
+    for (const pt of game.reachableLand) {
+      if (insideHouse(pt.x, pt.y, 18)) continue;
+      const c = cellAt(pt.x, pt.y);
+      if (!c || c.kind === 'water' || c.tree) continue;
+      const d = Math.hypot(pt.x - cx, pt.y - cy);
+      if (d < bestD) { bestD = d; best = pt; }
+    }
+    return best ? { x: best.x, y: best.y } : { x: CENTER.x, y: CENTER.y + 42 };
+  }
+
+  function describeDropSpot(x, y) {
+    const pt = { x, y };
+    const cell = cellAt(x, y);
+    let zone = '🌿 Prato delle Rune';
+    if (game.isletCenters.some((isl) => dist(pt, isl) < 110)) zone = '🏝 Isolotto Segreto';
+    else if (cell?.kind === 'plaza' || game.landmarks.some((lm) => dist(pt, lm) < 92)) zone = '✦ Santuario dell\'Obelisco';
+    else if (game.houses.some((h) => dist(pt, h) < 130)) zone = '🏡 Villaggio dei Rifugi';
+    else if (cell?.kind === 'sand' || cell?.kind === 'bridge' || (cell?.landDist || 9) <= 2) zone = '🌊 Baia Costiera';
+    else if (game.trees.reduce((acc, tr) => acc + (dist(pt, tr) < 95 ? 1 : 0), 0) >= 2 || cell?.tallGrass) zone = '🌲 Bosco Antico';
+    const sector = getObeliskSector((x - WORLD_W / 2) / TILE, (y - WORLD_H / 2) / TILE);
+    return `${zone} · ${sector}`;
+  }
+
+  function setDropSelection(wx, wy, playSfx = false) {
+    if (!game.drop) return;
+    const snapped = snapToReachableLand(wx, wy);
+    game.drop.x = snapped.x;
+    game.drop.y = snapped.y;
+    game.drop.zoneName = describeDropSpot(snapped.x, snapped.y);
+    const infoEl = $('#dropZoneInfo');
+    if (infoEl) infoEl.textContent = `📍 ${game.drop.zoneName} · Doppio tap per lanciarti!`;
+    if (playSfx) SFX.uiClick();
+  }
+
+  function openDropOverlay() {
+    const defaultSpot = snapToReachableLand(CENTER.x, CENTER.y + 42);
+    // Generate a dramatic diagonal sky-route crossing the entire island!
+    const ang = randBetween(0.28, Math.PI - 0.28) + (game.rng() < 0.5 ? 0 : Math.PI);
+    const cx = WORLD_W / 2 + randBetween(-260, 260);
+    const cy = WORLD_H / 2 + randBetween(-180, 180);
+    const span = Math.hypot(WORLD_W, WORLD_H) * 0.55;
+    game.drop = {
+      x: defaultSpot.x,
+      y: defaultSpot.y,
+      timer: 12.0,
+      flightStart: { x: cx - Math.cos(ang) * span, y: cy - Math.sin(ang) * span },
+      flightEnd: { x: cx + Math.cos(ang) * span, y: cy + Math.sin(ang) * span },
+      flightT: 0.12,
+      lastTapAt: 0,
+      lastTapX: 0,
+      lastTapY: 0,
+      zoneName: ''
+    };
+    game.state = 'drop';
+    game.mode = 'drop';
+    setDropSelection(defaultSpot.x, defaultSpot.y, false);
+    const kicker = $('#dropKicker');
+    if (kicker) kicker.textContent = `降下ポイント · ${game.islandStyle.name}`;
+    const pill = $('#dropTimerPill');
+    if (pill) {
+      pill.textContent = '12s';
+      pill.classList.remove('urgent');
+    }
+    $('#dropOverlay').hidden = false;
+    drawDropMap(performance.now());
+  }
+
+  function updateDrop(dt) {
+    if (!game.drop || game.state !== 'drop') return;
+    game.drop.timer = Math.max(0, game.drop.timer - dt);
+    game.drop.flightT = (game.drop.flightT + dt * 0.11) % 1;
+    const sec = Math.ceil(game.drop.timer);
+    const pill = $('#dropTimerPill');
+    if (pill) {
+      const txt = `${sec}s`;
+      if (pill.textContent !== txt) pill.textContent = txt;
+      pill.classList.toggle('urgent', sec <= 4);
+    }
+    if (game.drop.timer <= 0) {
+      confirmDrop();
+    }
+  }
+
+  function confirmDrop(customSpot = null) {
+    if (game.state !== 'drop' || !game.player) return;
+    const spot = customSpot ? snapToReachableLand(customSpot.x, customSpot.y) : snapToReachableLand(game.drop?.x || CENTER.x, game.drop?.y || CENTER.y + 42);
+    const pl = game.player;
+    pl.x = spot.x;
+    pl.y = spot.y;
+    pl.dropZ = 240;
+    pl.dropTimer = 1.05;
+    pl.dropDuration = 1.05;
+    pl.encounterImmunity = 2.0;
+    // Gently push any rival bot that spawned right on top of the landing beacon
+    for (const b of game.bots) {
+      if (b.alive && dist(b, pl) < 110) {
+        const alt = findOpenPosition(pl, 165);
+        b.x = alt.x; b.y = alt.y; b.targetX = alt.x; b.targetY = alt.y;
+      }
+    }
+    game.cameraX = clamp(pl.x - VIEW_W / 2, 0, WORLD_W - VIEW_W);
+    game.cameraY = clamp(pl.y - VIEW_H / 2, 0, WORLD_H - VIEW_H);
+    game.drop = null;
+    game.state = 'world';
+    game.mode = 'world';
+    $('#dropOverlay').hidden = true;
+    SFX.dragonWing();
+    updateHUD();
+  }
+
+  function drawDropMap(now) {
+    const c = $('#dropMapCanvas');
+    if (!c || !game.drop) return;
+    const dctx = c.getContext('2d');
+    if (!dctx) return;
+    const w = c.width, h = c.height;
+    const sx = w / WORLD_W, sy = h / WORLD_H;
+
+    // 1. Island map base (full smooth terrainCanvas if ready, else stylized minimapCanvas)
+    dctx.fillStyle = game.islandStyle?.minimap?.waterDeep || '#1c638c';
+    dctx.fillRect(0, 0, w, h);
+    if (!game.terrainCanvas) game.terrainCanvas = buildTerrainCanvas();
+    if (game.terrainCanvas) {
+      dctx.drawImage(game.terrainCanvas, 0, 0, w, h);
+    } else if (game.minimapCanvas) {
+      dctx.drawImage(game.minimapCanvas, 0, 0, w, h);
+    }
+
+    // 2. Highlight bridges subtly
+    dctx.fillStyle = 'rgba(222, 174, 108, 0.88)';
+    for (const wp of game.bridgeWaypoints || []) {
+      dctx.beginPath();
+      dctx.arc(wp.x * sx, wp.y * sy, 3.2, 0, Math.PI * 2);
+      dctx.fill();
+    }
+
+    // 3. Satellite islet reward markers
+    for (const isl of game.isletCenters || []) {
+      const ix = isl.x * sx, iy = isl.y * sy;
+      dctx.fillStyle = '#ffe875';
+      dctx.strokeStyle = '#242c44';
+      dctx.lineWidth = 1.2;
+      dctx.beginPath();
+      dctx.arc(ix, iy, 3.2, 0, Math.PI * 2);
+      dctx.fill(); dctx.stroke();
+    }
+
+    // 4. Four Village Refuge houses
+    for (const hs of game.houses || []) {
+      const hx = hs.x * sx, hy = hs.y * sy;
+      dctx.fillStyle = hs.roof || '#e08b4f';
+      dctx.strokeStyle = '#fffdf4';
+      dctx.lineWidth = 1.2;
+      dctx.beginPath();
+      dctx.rect(hx - 3.2, hy - 3.2, 6.4, 6.4);
+      dctx.fill(); dctx.stroke();
+    }
+
+    // 5. Dynamic Central Obelisk glowing diamond
+    const ox = CENTER.x * sx, oy = CENTER.y * sy;
+    const obPulse = 0.65 + Math.sin(now / 260) * 0.35;
+    dctx.save();
+    dctx.fillStyle = `rgba(130, 252, 240, ${0.26 * obPulse})`;
+    dctx.beginPath(); dctx.arc(ox, oy, 10, 0, Math.PI * 2); dctx.fill();
+    dctx.fillStyle = '#8efbf2';
+    dctx.strokeStyle = '#242c44';
+    dctx.lineWidth = 1.4;
+    dctx.beginPath();
+    dctx.moveTo(ox, oy - 5.5); dctx.lineTo(ox + 4.5, oy); dctx.lineTo(ox, oy + 5.5); dctx.lineTo(ox - 4.5, oy);
+    dctx.closePath();
+    dctx.fill(); dctx.stroke();
+    dctx.restore();
+
+    // 6. Animated Fortnite-style dashed flight route + gliding magic skyship!
+    const fs = game.drop.flightStart, fe = game.drop.flightEnd;
+    dctx.save();
+    dctx.strokeStyle = 'rgba(255, 253, 244, 0.85)';
+    dctx.lineWidth = 2.0;
+    dctx.setLineDash([7, 5]);
+    dctx.lineDashOffset = -(now / 30);
+    dctx.beginPath();
+    dctx.moveTo(fs.x * sx, fs.y * sy);
+    dctx.lineTo(fe.x * sx, fe.y * sy);
+    dctx.stroke();
+    dctx.setLineDash([]);
+
+    const ft = game.drop.flightT;
+    const bx = (fs.x + (fe.x - fs.x) * ft) * sx;
+    const by = (fs.y + (fe.y - fs.y) * ft) * sy;
+    const bang = Math.atan2((fe.y - fs.y) * sy, (fe.x - fs.x) * sx);
+    dctx.translate(bx, by);
+    dctx.rotate(bang);
+    dctx.fillStyle = '#ffe875';
+    dctx.strokeStyle = '#242c44';
+    dctx.lineWidth = 1.6;
+    dctx.beginPath();
+    dctx.moveTo(9, 0); dctx.lineTo(-6, -5.2); dctx.lineTo(-3, 0); dctx.lineTo(-6, 5.2);
+    dctx.closePath();
+    dctx.fill(); dctx.stroke();
+    dctx.restore();
+
+    // 7. Pulsing landing target crosshair!
+    const tx = game.drop.x * sx, ty = game.drop.y * sy;
+    const ringR = 11 + Math.sin(now / 150) * 2.4;
+    dctx.save();
+    dctx.strokeStyle = 'rgba(255, 232, 117, 0.96)';
+    dctx.lineWidth = 2.2;
+    dctx.beginPath(); dctx.arc(tx, ty, ringR, 0, Math.PI * 2); dctx.stroke();
+    dctx.strokeStyle = '#242c44';
+    dctx.lineWidth = 3.2;
+    dctx.beginPath();
+    dctx.moveTo(tx - 15, ty); dctx.lineTo(tx - 5, ty);
+    dctx.moveTo(tx + 5, ty); dctx.lineTo(tx + 15, ty);
+    dctx.moveTo(tx, ty - 15); dctx.lineTo(tx, ty - 5);
+    dctx.moveTo(tx, ty + 5); dctx.lineTo(tx, ty + 15);
+    dctx.stroke();
+    dctx.strokeStyle = '#ff5a4a';
+    dctx.lineWidth = 1.8;
+    dctx.beginPath();
+    dctx.moveTo(tx - 15, ty); dctx.lineTo(tx - 5, ty);
+    dctx.moveTo(tx + 5, ty); dctx.lineTo(tx + 15, ty);
+    dctx.moveTo(tx, ty - 15); dctx.lineTo(tx, ty - 5);
+    dctx.moveTo(tx, ty + 5); dctx.lineTo(tx, ty + 15);
+    dctx.stroke();
+    dctx.fillStyle = '#ffe875';
+    dctx.beginPath(); dctx.arc(tx, ty, 3, 0, Math.PI * 2); dctx.fill();
+    dctx.restore();
+  }
+
+  function initDropControls() {
+    const c = $('#dropMapCanvas');
+    if (c) {
+      c.addEventListener('pointerdown', (e) => {
+        if (game.state !== 'drop' || !game.drop) return;
+        SFX.init();
+        e.preventDefault();
+        const rect = c.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * c.width;
+        const cy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * c.height;
+        const wx = (cx / c.width) * WORLD_W;
+        const wy = (cy / c.height) * WORLD_H;
+        const now = performance.now();
+        const isDoubleTap = (now - game.drop.lastTapAt) < 360 && Math.hypot(cx - game.drop.lastTapX, cy - game.drop.lastTapY) < 22;
+        game.drop.lastTapAt = now;
+        game.drop.lastTapX = cx;
+        game.drop.lastTapY = cy;
+        setDropSelection(wx, wy, true);
+        drawDropMap(now);
+        if (isDoubleTap) confirmDrop();
+      });
+    }
+    const confirmBtn = $('#dropConfirmBtn');
+    if (confirmBtn) confirmBtn.addEventListener('click', () => { SFX.uiClick(); confirmDrop(); });
+    const randomBtn = $('#dropRandomBtn');
+    if (randomBtn) randomBtn.addEventListener('click', () => {
+      if (game.state !== 'drop') return;
+      SFX.uiClick();
+      const randSpot = findOpenPosition(null, 0);
+      setDropSelection(randSpot.x, randSpot.y, false);
+      confirmDrop(randSpot);
+    });
+  }
+
   // ---- START MATCH ----
   function startGame() {
     clearBattleTimers(game.battle);
@@ -2509,9 +2799,9 @@
     SFX.init();
     SFX.uiClick();
     SFX.setMusic('overworld');
-    SFX.voice('start', heroVoicePitch());
     setSeed((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
     buildWorld();
+    game.terrainCanvas = buildTerrainCanvas();
     game.player = {
       x: CENTER.x, y: CENTER.y + 42, hp: 100, maxHp: 100,
       power: game.selectedPower, skin: game.selectedSkin,
@@ -2521,6 +2811,7 @@
       kills: 0, direction: 'down', bob: 0, hidden: false, hiddenBushId: null,
       swimming: false, drinkCooldown: 0, charge: 0, bumpCooldown: 0,
       jumpT: 0, jumpZ: 0, jumpCooldown: 0, jumpBuffer: 0, encounterImmunity: 0, stormGrace: 0,
+      dropZ: 240, dropTimer: 0, dropDuration: 1.05,
       hasBackpack: false, weapons: [], equippedWeapon: null, dragon: null,
       materials: { wood: 0, concrete: 0, iron: 0 }
     };
@@ -2547,6 +2838,7 @@
     game.emote = null;
     game.waterFx = null;
     game.particles = [];
+    game.botProjectiles = [];
     game.worldFloats = [];
     game.worldBursts = [];
     game.stats = { damage: 0, refugesVisited: 0, potionsTaken: 0, defeatedBy: '' };
@@ -2558,7 +2850,6 @@
     game.cameraX = clamp(game.player.x - VIEW_W / 2, 0, WORLD_W - VIEW_W);
     game.cameraY = clamp(game.player.y - VIEW_H / 2, 0, WORLD_H - VIEW_H);
 
-    game.state = 'world';
     $('#setup').hidden = true;
     $('#gameShell').hidden = false;
     $('#endOverlay').hidden = true;
@@ -2570,9 +2861,8 @@
     $('#exploreControls').hidden = false;
     $('#biomeTag').hidden = false;
     $('#zoneHint').hidden = false;
+    openDropOverlay();
     updateHUD();
-    const obSec = game.obelisk?.sector || 'Centro';
-    showNotice(`${game.islandStyle.name} · ✦ Obelisco a ${obSec} · 🕊 Tregua 35s!`, 3400);
     game.lastFrame = performance.now();
   }
 
@@ -2728,7 +3018,7 @@
     const suddenDeath = isSuddenDeath();
     const minAlive = suddenDeath ? 1 : 2;
     if (alive.length > minAlive) {
-      let pool = requireFar ? alive.filter((b) => dist(b, game.player) > 150) : alive;
+      let pool = requireFar ? alive.filter((b) => !b.duelTargetId && dist(b, game.player) > 150) : alive.filter((b) => !b.duelTargetId);
       // In Sudden Death, also resolve the final pair if they are stuck/separated so matches never stall!
       if (suddenDeath && pool.length < 2 && alive.length >= 2) {
         const stuckPair = alive.filter((b) => dist(b, CENTER) > Math.max(40, game.zoneRadius) || dist(b, game.player) > 95);
@@ -3459,12 +3749,123 @@
     }
   }
 
+  function fireBotProjectile(shooter, target) {
+    const pw = powerById(shooter.power);
+    const mod = typeModifier(shooter.power, target.power);
+    const crit = game.rng() < 0.16;
+    const baseDmg = 14 + (shooter.level || 1) * 3 + (shooter.weaponTier || 0) * 4 + (shooter.dragon ? 6 : 0);
+    const dmg = Math.max(8, Math.round(baseDmg * mod.factor * (crit ? 1.35 : 1) * randBetween(0.88, 1.12)));
+    shooter.castGlow = 0.68;
+    game.botProjectiles.push({
+      x: shooter.x, y: shooter.y - 16,
+      startX: shooter.x, startY: shooter.y - 16,
+      targetId: target.id, targetIdx: target.idx,
+      shooterId: shooter.id, shooterIdx: shooter.idx,
+      power: shooter.power, color: pw.color,
+      dmg, crit, superEff: mod.factor > 1.1,
+      speed: 205, life: 1.25, age: 0, phase: game.rng() * 6,
+      trail: [{ x: shooter.x, y: shooter.y - 16 }]
+    });
+    if (dist(shooter, game.player) < 280) {
+      spawnParticles(shooter.x, shooter.y - 16, pw.color, 6, 40, 2.6, true);
+    }
+  }
+
+  function updateBotProjectiles(dt) {
+    const pl = game.player;
+    for (let i = game.botProjectiles.length - 1; i >= 0; i--) {
+      const pr = game.botProjectiles[i];
+      pr.life -= dt;
+      pr.age = (pr.age || 0) + dt;
+      const target = game.bots[pr.targetIdx];
+      const shooter = game.bots[pr.shooterIdx];
+      if (!target || !target.alive || pr.life <= 0) {
+        game.botProjectiles.splice(i, 1);
+        continue;
+      }
+      const tx = target.x, ty = target.y - 16;
+      const dx = tx - pr.x, dy = ty - pr.y;
+      const d = Math.hypot(dx, dy);
+      const step = pr.speed * dt;
+      if (d <= Math.max(14, step)) {
+        game.botProjectiles.splice(i, 1);
+        target.hp -= pr.dmg;
+        target.combatShowTimer = 3.8;
+        target.hitFlash = 0.22;
+        if (shooter && shooter.alive) shooter.combatShowTimer = 3.8;
+        if (target.dragon?.state === 'hatched') {
+          target.dragon.hp -= Math.max(3, Math.round(pr.dmg * 0.3));
+          if (target.dragon.hp <= 0) target.dragon = null;
+        }
+        const nearCam = pl && dist(target, pl) < 340;
+        if (nearCam) {
+          spawnWorldBurst(target.x, target.y - 14, pr.color, '#fffdf4', 'spell_impact', true, 0.44, pr.power);
+          spawnParticles(target.x, target.y - 14, pr.color, pr.crit ? 14 : 9, 62, 3.2, true);
+          spawnWorldFloat(
+            target.x, target.y - 34,
+            pr.crit ? `-${pr.dmg} CRIT!` : `-${pr.dmg}`,
+            pr.crit ? '#ffe875' : (pr.superEff ? '#ff9f68' : '#ffffff'),
+            0.72
+          );
+        }
+        if (target.hp <= 0) {
+          target.alive = false;
+          setEntityBush(target, null);
+          target.duelTargetId = null;
+          target.duelTargetIdx = -1;
+          target.bridgeNav = null;
+          if (nearCam) {
+            spawnWorldBurst(target.x, target.y - 10, pr.color, '#ffe875', 'chest_normal', true, 0.62);
+            spawnParticles(target.x, target.y - 10, pr.color, 16, 70, 3.6, true);
+          }
+          // Drop real collectible loot on the ground (Elemental Scroll or Material Node)!
+          if (walkable(target.x, target.y, 6, false, false)) {
+            if (game.rng() < 0.56) {
+              game.pickups.push({
+                id: `drop-scroll-${target.id}-${Math.floor(game.elapsed * 10)}`,
+                x: target.x, y: target.y, power: target.power, kind: 'scroll', taken: false, phase: game.rng() * 6
+              });
+            } else {
+              const mk = MATERIAL_ORDER[randInt(MATERIAL_ORDER.length)];
+              game.materialNodes.push({
+                id: `drop-mat-${target.id}-${Math.floor(game.elapsed * 10)}`,
+                kind: mk, x: target.x, y: target.y, taken: false, phase: game.rng() * 6
+              });
+            }
+          }
+          // Reward winner bot!
+          if (shooter && shooter.alive) {
+            shooter.duelTargetId = null;
+            shooter.duelTargetIdx = -1;
+            shooter.kills = (shooter.kills || 0) + 1;
+            levelUpBot(shooter, 18);
+            if ((target.weaponTier || 0) > (shooter.weaponTier || 0)) shooter.weaponTier = target.weaponTier;
+            if (!shooter.dragon && target.dragon) {
+              shooter.dragon = createBotDragon(Math.min(5, target.dragon.level || 1));
+              shooter.dragon.riding = game.rng() < 0.5;
+            }
+            if (pl && dist(target, pl) < 320) {
+              showNotice(`⚔ ${shooter.name} ha battuto ${target.name}!`, 2100);
+            }
+          }
+        }
+      } else {
+        pr.x += (dx / d) * step;
+        pr.y += (dy / d) * step;
+        pr.trail.push({ x: pr.x, y: pr.y });
+        if (pr.trail.length > 6) pr.trail.shift();
+      }
+    }
+  }
+
   function updateWorld(dt) {
-    const inTruce = tickTruce(dt);
-    tickDragon(dt);
+    const pl = game.player;
+    const isDropping = Boolean(pl && pl.dropTimer > 0);
+    const inTruce = isDropping ? (game.truceRemaining > 0) : tickTruce(dt);
+    if (!isDropping) tickDragon(dt);
     let prog = 0;
     let sdProg = 0;
-    if (!inTruce) {
+    if (!inTruce && !isDropping) {
       game.elapsed += dt;
       prog = clamp(game.elapsed / Math.max(1, game.matchLength), 0, 1);
       sdProg = game.elapsed > game.matchLength ? clamp((game.elapsed - game.matchLength) / SUDDEN_DEATH_DURATION, 0, 1) : 0;
@@ -3476,18 +3877,58 @@
       }
     }
 
+    // 2.5D Fortnite Sky-Drop descent animation + golden touchdown burst!
+    if (isDropping) {
+      pl.dropTimer = Math.max(0, pl.dropTimer - dt);
+      const t = pl.dropTimer / Math.max(0.01, pl.dropDuration || 1.05);
+      pl.dropZ = 240 * (t * t);
+      if (Math.random() < 0.72) {
+        spawnParticles(pl.x + randBetween(-14, 14), pl.y - pl.dropZ - 8, Math.random() < 0.5 ? '#ffe875' : '#9ffef5', 1, 30, 2.6, true);
+      }
+      if (pl.dropTimer <= 0) {
+        pl.dropZ = 0;
+        SFX.land();
+        SFX.voice('start', heroVoicePitch());
+        spawnWorldBurst(pl.x, pl.y - 2, '#ffe875', '#8efbf2', 'chest_legendary', true, 0.75);
+        spawnParticles(pl.x, pl.y, '#ffe875', 22, 95, 4.0, true);
+        const obSec = game.obelisk?.sector || 'Centro';
+        showNotice(`${game.islandStyle.name} · ✦ Obelisco a ${obSec} · 🕊 Tregua 35s!`, 3400);
+      }
+    }
+
     // Decay wall hit animations
     for (const w of game.structures) {
       if (w.hitShake > 0) w.hitShake = Math.max(0, w.hitShake - dt * 6);
       if (w.flash > 0) w.flash = Math.max(0, w.flash - dt);
     }
 
-    const pl = game.player;
     if (pl.encounterImmunity > 0) pl.encounterImmunity = Math.max(0, pl.encounterImmunity - dt);
     if (pl.stormGrace > 0) pl.stormGrace = Math.max(0, pl.stormGrace - dt);
 
     game.botTick = (game.botTick + 1) & 1023;
     const tickSlot = game.botTick & 3;
+
+    // Live Bot-vs-Bot Combat Pairing (post-truce, visible & nearby bots within 115px!)
+    if (!inTruce && !isDropping && (game.botTick & 1) === 0) {
+      const nearCandidates = [];
+      for (const b of game.bots) {
+        if (!b.alive || b.hiddenBushId) continue;
+        if (dist(b, pl) < 520 && dist(b, CENTER) <= game.zoneRadius + 24) nearCandidates.push(b);
+      }
+      for (let i = 0; i < nearCandidates.length; i++) {
+        const a = nearCandidates[i];
+        if (a.duelTargetId) continue;
+        for (let j = i + 1; j < nearCandidates.length; j++) {
+          const b = nearCandidates[j];
+          if (b.duelTargetId) continue;
+          if (dist(a, b) <= 115) {
+            a.duelTargetId = b.id; a.duelTargetIdx = b.idx; a.duelCd = randBetween(0.25, 0.7); a.combatShowTimer = 3.5;
+            b.duelTargetId = a.id; b.duelTargetIdx = a.idx; b.duelCd = randBetween(0.45, 0.95); b.combatShowTimer = 3.5;
+            break;
+          }
+        }
+      }
+    }
 
     for (let bi = 0; bi < game.bots.length; bi++) {
       const bot = game.bots[bi];
@@ -3496,13 +3937,16 @@
       if (bot.escapeImmunity > 0) bot.escapeImmunity = Math.max(0, bot.escapeImmunity - dt);
       if (bot.wallSteerTimer > 0) bot.wallSteerTimer = Math.max(0, bot.wallSteerTimer - dt);
       if (bot.ambushCooldown > 0) bot.ambushCooldown = Math.max(0, bot.ambushCooldown - dt);
+      if (bot.combatShowTimer > 0) bot.combatShowTimer = Math.max(0, bot.combatShowTimer - dt);
+      if (bot.hitFlash > 0) bot.hitFlash = Math.max(0, bot.hitFlash - dt);
+      if (bot.castGlow > 0) bot.castGlow = Math.max(0, bot.castGlow - dt);
       const dCenter = dist(bot, CENTER);
       const dPlayer = dist(bot, pl);
 
       // 0. Bot Hiding in Bush & Springing Fair Telegraphed Ambush (64px trigger + 0.4s warning)!
       if (bot.hiddenBushId) {
         bot.ambushTimer -= dt;
-        const canAmbushPlayer = !inTruce && !pl.hidden && !pl.dragon?.riding && (pl.encounterImmunity || 0) <= 0 && (bot.escapeImmunity || 0) <= 0;
+        const canAmbushPlayer = !inTruce && !isDropping && !pl.hidden && !pl.dragon?.riding && (pl.encounterImmunity || 0) <= 0 && (bot.escapeImmunity || 0) <= 0;
         if (bot.ambushTelegraph > 0) {
           bot.ambushTelegraph -= dt;
           if (bot.ambushTelegraph <= 0) {
@@ -3546,6 +3990,33 @@
       bot.nextThink -= dt;
       let speedMult = bot.dragon?.riding ? 1.22 : 1.0;
 
+      // 0B. Active Live Bot-vs-Bot Duel!
+      let inLiveDuel = false;
+      if (!inTruce && bot.duelTargetId) {
+        const opp = game.bots[bot.duelTargetIdx];
+        if (!opp || !opp.alive || opp.hiddenBushId || dist(bot, opp) > 165 || dCenter > game.zoneRadius + 10) {
+          bot.duelTargetId = null;
+          bot.duelTargetIdx = -1;
+        } else {
+          inLiveDuel = true;
+          bot.combatShowTimer = Math.max(bot.combatShowTimer, 1.5);
+          const dOpp = dist(bot, opp);
+          const angOpp = Math.atan2(opp.y - bot.y, opp.x - bot.x);
+          // Hold tactical combat distance (~64px) with gentle lateral strafe while exchanging elemental shots!
+          const desiredDist = dOpp < 52 ? -32 : (dOpp > 88 ? 42 : 0);
+          const strafeAng = angOpp + (Math.PI / 2) * bot.wallSteerDir;
+          bot.targetX = clamp(bot.x + Math.cos(angOpp) * desiredDist + Math.cos(strafeAng) * 28, TILE * 2, WORLD_W - TILE * 2);
+          bot.targetY = clamp(bot.y + Math.sin(angOpp) * desiredDist + Math.sin(strafeAng) * 28, TILE * 2, WORLD_H - TILE * 2);
+          bot.nextThink = 0.35;
+          speedMult *= 0.82;
+          bot.duelCd -= dt;
+          if (bot.duelCd <= 0) {
+            bot.duelCd = randBetween(0.95, 1.45);
+            fireBotProjectile(bot, opp);
+          }
+        }
+      }
+
       // 1. Storm Escape & Smart Bridge Waypoint Navigation (Twin Fjords / Atoll Lagoons)!
       const escapingStorm = !inTruce && dCenter > game.zoneRadius - 60;
       if (bot.bridgeNav) {
@@ -3560,7 +4031,9 @@
         bot.bridgeNav = pickBridgeForBot(bot, CENTER);
       }
 
-      if (bot.bridgeNav) {
+      if (inLiveDuel) {
+        // Already steered & firing in Section 0B above
+      } else if (bot.bridgeNav) {
         const nav = bot.bridgeNav;
         const wpTarget = nav.stage === 0 ? nav.entry : (nav.stage === 1 ? nav.wp : nav.exit);
         bot.targetX = wpTarget.x;
@@ -3591,7 +4064,7 @@
       }
 
       // 3. Regular Thinking (staggered every 4 frames for smooth 60fps with 99 bots!): Bush Ambush, Loot/Chest Seeking, or Patrol!
-      if (!bot.bridgeNav && scanFrame && (bot.nextThink <= 0 || dist(bot, { x: bot.targetX, y: bot.targetY }) < 18)) {
+      if (!inLiveDuel && !bot.bridgeNav && scanFrame && (bot.nextThink <= 0 || dist(bot, { x: bot.targetX, y: bot.targetY }) < 18)) {
         let pickedGoal = false;
         // Opportunistic Bush Stealth (post-truce, not riding dragon, safe inside zone)
         if (!inTruce && !bot.dragon?.riding && bot.ambushCooldown <= 0 && dCenter < game.zoneRadius - 115 && game.rng() < 0.19) {
@@ -3634,7 +4107,7 @@
       }
 
       // Check if bot just arrived at a free bush to hide (staggered scan)!
-      if (scanFrame && !bot.bridgeNav && !inTruce && !bot.dragon?.riding && bot.ambushCooldown <= 0 && dCenter < game.zoneRadius - 115) {
+      if (scanFrame && !inLiveDuel && !bot.bridgeNav && !inTruce && !bot.dragon?.riding && bot.ambushCooldown <= 0 && dCenter < game.zoneRadius - 115) {
         const bHere = findFreeBushForBot(bot, 18);
         if (bHere && dist({ x: bot.targetX, y: bot.targetY }, bHere) < 16) {
           bot.x = bHere.x;
@@ -3716,7 +4189,10 @@
       }
     }
 
-    if (!inTruce) stepNpcDuels(dt, true);
+    if (!inTruce && !isDropping) {
+      updateBotProjectiles(dt);
+      stepNpcDuels(dt, true);
+    }
 
     // Update parabolic jump arc & snappy jump buffer
     if (pl.jumpBuffer > 0) pl.jumpBuffer = Math.max(0, pl.jumpBuffer - dt);
@@ -3727,11 +4203,11 @@
       pl.jumpZ = Math.sin(jp * Math.PI) * (pl.dragon?.riding ? 16 : JUMP_HEIGHT);
       if (pl.jumpT <= 0) resolveLanding(pl);
     }
-    if (pl.jumpBuffer > 0 && pl.jumpT <= 0 && pl.jumpCooldown <= 0) {
+    if (!isDropping && pl.jumpBuffer > 0 && pl.jumpT <= 0 && pl.jumpCooldown <= 0) {
       executeWorldJump(pl);
     }
 
-    const modalOpen = !$('#bagOverlay').hidden || anyBlockingOverlay();
+    const modalOpen = isDropping || !$('#bagOverlay').hidden || anyBlockingOverlay();
     let xd = modalOpen ? 0 : (keyInput.right ? 1 : 0) - (keyInput.left ? 1 : 0);
     let yd = modalOpen ? 0 : (keyInput.down ? 1 : 0) - (keyInput.up ? 1 : 0);
     if (!modalOpen && joyInput.active && Math.hypot(joyInput.vx, joyInput.vy) > 0.12) { xd = joyInput.vx; yd = joyInput.vy; }
@@ -3838,7 +4314,7 @@
     }
 
     // Rival duels only start AFTER the 35s Truce ends (hidden bots trigger via 64px telegraphed bush ambush above!)
-    if (!inTruce && !pl.hidden && pl.jumpZ <= 11 && (pl.encounterImmunity || 0) <= 0) {
+    if (!inTruce && !isDropping && !pl.hidden && pl.jumpZ <= 11 && (pl.encounterImmunity || 0) <= 0) {
       const rival = aliveBots().find((b) => !b.hiddenBushId && (b.escapeImmunity || 0) <= 0 && dist(b, pl) < 30);
       if (rival) beginEncounter(rival, false, false);
     }
@@ -4516,6 +4992,7 @@
     if (game.state === 'end') return;
     clearBattleTimers(game.battle);
     game.state = 'end';
+    game.mode = 'end';
     SFX.setMusic('none');
     if (won) SFX.victory(); else SFX.defeat();
 
@@ -4524,6 +5001,7 @@
     game.paused = false;
     $('#pauseOverlay').hidden = true;
     $('#settingsOverlay').hidden = true;
+    $('#dropOverlay').hidden = true;
     $('#battlePanel').hidden = true;
     $('#exploreControls').hidden = true;
     $('#contextAction').hidden = true;
@@ -4839,6 +5317,29 @@
       const p = clamp(1 - wb.life / wb.maxLife, 0, 1);
       const fade = clamp((1 - p) * 1.25, 0, 1);
       ctx.save();
+      if (wb.kind === 'spell_impact') {
+        ctx.globalAlpha = fade;
+        const vfxIm = wb.element ? IMG[`vfx_${wb.element}`] : null;
+        if (ready(vfxIm)) {
+          const sz = 24 + p * 30;
+          ctx.save();
+          ctx.translate(wb.x, wb.y);
+          ctx.rotate(p * 1.4);
+          ctx.drawImage(vfxIm, -sz / 2, -sz / 2, sz, sz);
+          ctx.restore();
+        }
+        ctx.strokeStyle = wb.color;
+        ctx.lineWidth = 3.0 * (1 - p);
+        ctx.beginPath(); ctx.arc(wb.x, wb.y, 7 + p * 26, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = wb.accent;
+        ctx.lineWidth = 1.6 * (1 - p);
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(wb.x, wb.y, 12 + p * 18, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        if (p < 0.55) drawSparkleStar(wb.x, wb.y, 14 * (1 - p / 0.55), wb.accent, fade);
+        ctx.restore();
+        continue;
+      }
       if (wb.kind === 'wall_break') {
         ctx.globalAlpha = fade;
         ctx.strokeStyle = wb.color;
@@ -6023,6 +6524,35 @@
         const botRiding = Boolean(bot.dragon?.state === 'hatched' && bot.dragon.riding);
         const isChamp = (bot.level || 1) >= 4;
 
+        // Glowing Rotating Arcane Runic Magic Circle beneath bots channeling or dueling!
+        if ((bot.castGlow || 0) > 0 || bot.duelTargetId) {
+          const pwCol = powerById(bot.power).color;
+          const cPulse = (bot.castGlow || 0) > 0 ? clamp(bot.castGlow / 0.68, 0.35, 1) : 0.42;
+          const rX = (bot.castGlow || 0) > 0 ? 21 : 16;
+          const rY = (bot.castGlow || 0) > 0 ? 8.5 : 6.4;
+          ctx.save();
+          ctx.globalAlpha = cPulse;
+          drawGlowStamp(`cast_${bot.power}`, `${pwCol}cc`, `${pwCol}38`, bot.x, bot.y + 1, rX * 1.35, rY * 1.45, cPulse * 0.8);
+          ctx.strokeStyle = pwCol;
+          ctx.lineWidth = (bot.castGlow || 0) > 0 ? 2.1 : 1.4;
+          ctx.setLineDash([6, 4]);
+          ctx.lineDashOffset = -(now / 26);
+          ctx.beginPath(); ctx.ellipse(bot.x, bot.y + 1, rX, rY, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#fffdf4';
+          ctx.lineWidth = 1.1;
+          ctx.setLineDash([3, 5]);
+          ctx.lineDashOffset = now / 32;
+          ctx.beginPath(); ctx.ellipse(bot.x, bot.y + 1, rX * 0.68, rY * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+          if ((bot.castGlow || 0) > 0.15) {
+            for (let ri = 0; ri < 3; ri++) {
+              const ra = (now / 220) + ri * ((Math.PI * 2) / 3);
+              drawSparkleStar(bot.x + Math.cos(ra) * rX, bot.y + 1 + Math.sin(ra) * rY, 3.2, '#fffdf4', cPulse);
+            }
+          }
+          ctx.restore();
+        }
+
         // Subtle golden champion aura beneath LV.4-5 elite rivals!
         if (isChamp) {
           const cp = 0.55 + Math.sin(now / 220 + bot.wobble) * 0.35;
@@ -6066,6 +6596,26 @@
           ctx.fillText(`LV.${bot.level}`, bot.x, ly - 0.3);
           ctx.restore();
         }
+        // Crisp mini HP bar above bots actively fighting in a visible Bot-vs-Bot duel!
+        if ((bot.combatShowTimer > 0 || bot.duelTargetId) && !(game.encounter && game.encounter.bot === bot)) {
+          const ratio = clamp(bot.hp / Math.max(1, bot.maxHp), 0, 1);
+          const barW = 30, barH = 4.6;
+          const bx = bot.x - barW / 2;
+          const by = (botRiding ? bot.y - 62 : bot.y - 42) - ((bot.level || 1) >= 2 ? 12 : 2);
+          ctx.save();
+          ctx.fillStyle = '#242c44';
+          ctx.beginPath(); ctx.roundRect(bx - 1.5, by - 1.5, barW + 3, barH + 3, 3); ctx.fill();
+          ctx.fillStyle = ratio > 0.5 ? '#5be07d' : (ratio > 0.25 ? '#f5c344' : '#ff5a4a');
+          ctx.beginPath(); ctx.roundRect(bx, by, barW * ratio, barH, 2); ctx.fill();
+          ctx.restore();
+        }
+        if ((bot.hitFlash || 0) > 0) {
+          ctx.save();
+          ctx.globalAlpha = clamp(bot.hitFlash / 0.22, 0, 1) * 0.55;
+          ctx.fillStyle = '#fffdf4';
+          ctx.beginPath(); ctx.ellipse(bot.x, bot.y - 18, 13, 17, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
         if (game.encounter && game.encounter.bot === bot) {
           ctx.save();
           ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = '#242c44'; ctx.lineWidth = 2.2;
@@ -6077,11 +6627,45 @@
       } else {
         const dr = pl.dragon;
         const riding = Boolean(dr?.state === 'hatched' && dr.riding);
-        const isSwimming = Boolean(pl.swimming && pl.jumpZ <= 0 && !riding);
-        const bob = (pl.jumpZ > 0 || riding) ? 0 : Math.sin(pl.bob) * (isSwimming ? 2.2 : 1.7);
+        const dropZ = pl.dropZ || 0;
+        const isSwimming = Boolean(pl.swimming && pl.jumpZ <= 0 && dropZ <= 0 && !riding);
+        const bob = (pl.jumpZ > 0 || dropZ > 0 || riding) ? 0 : Math.sin(pl.bob) * (isSwimming ? 2.2 : 1.7);
         const heroSet = getHeroSpriteSet(pl.skin, pl.direction, isSwimming);
 
-        if (riding) {
+        if (dropZ > 0) {
+          // 2.5D Fortnite Sky-Drop descent: expanding ground shadow + glowing slipstream speedlines + airborne hero!
+          const dropFrac = clamp(1 - dropZ / 240, 0, 1);
+          ctx.save();
+          // Ground landing ring + expanding shadow
+          ctx.strokeStyle = `rgba(255, 232, 117, ${0.85 * (1 - dropFrac * 0.5)})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.ellipse(pl.x, pl.y, 26 - dropFrac * 12, 10 - dropFrac * 4.5, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = `rgba(18, 36, 48, ${0.14 + dropFrac * 0.26})`;
+          ctx.beginPath(); ctx.ellipse(pl.x, pl.y, 4 + dropFrac * 11, 2 + dropFrac * 4.2, 0, 0, Math.PI * 2); ctx.fill();
+          // Glowing anime descent slipstream & wind streaks
+          const trailH = 54 + (1 - dropFrac) * 44;
+          const sg = ctx.createLinearGradient(pl.x, pl.y - dropZ - 12, pl.x, pl.y - dropZ - 12 - trailH);
+          sg.addColorStop(0, 'rgba(255, 238, 148, 0.72)');
+          sg.addColorStop(0.45, 'rgba(130, 252, 240, 0.38)');
+          sg.addColorStop(1, 'rgba(130, 252, 240, 0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.moveTo(pl.x - 13, pl.y - dropZ - 14);
+          ctx.lineTo(pl.x + 13, pl.y - dropZ - 14);
+          ctx.lineTo(pl.x + 4, pl.y - dropZ - 14 - trailH);
+          ctx.lineTo(pl.x - 4, pl.y - dropZ - 14 - trailH);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 253, 244, 0.75)';
+          ctx.lineWidth = 1.6;
+          for (let li = -1; li <= 1; li++) {
+            const lx = pl.x + li * 11;
+            const ly = pl.y - dropZ - 18 - ((now * 0.25 + li * 17) % 28);
+            ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - 22); ctx.stroke();
+          }
+          ctx.restore();
+          drawAnimSpriteGrounded(heroSet.staticImg, heroSet.walkImg, 1, 4, pl.x, pl.y, 42 * pl.heightFactor, 0, 0, dropZ, false, 0);
+        } else if (riding) {
           // Floating ground shadow + Single Flying Dragon Mount (MAX 1!) + Player seated proudly on top
           ctx.fillStyle = 'rgba(18, 36, 48, 0.22)';
           ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 4, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
@@ -6145,6 +6729,123 @@
           ctx.fillStyle = '#8ef5a8'; ctx.fillText(`+${game.waterFx.recovered} HP`, pl.x, pl.y - 46 - pr * 20);
           ctx.restore();
         }
+      }
+    }
+
+    // Live Bot-vs-Bot Anime Elemental Magic Spells (ZERO bullets — arcane energy arcs, fire waves, earth roots, wind vortices, water crescents + real VFX sprites!)
+    for (const pr of game.botProjectiles) {
+      if (pr.x < game.cameraX - 70 || pr.x > game.cameraX + VIEW_W + 70 || pr.y < game.cameraY - 70 || pr.y > game.cameraY + VIEW_H + 70) continue;
+      const vfxIm = IMG[`vfx_${pr.power}`];
+      const target = game.bots[pr.targetIdx];
+      const ang = target ? Math.atan2((target.y - 16) - pr.y, target.x - pr.x) : 0;
+      ctx.save();
+      if (pr.power === 'lampo') {
+        // ETERE: Crackling zigzag arcane lightning arc from caster to spell head!
+        const sx = pr.startX ?? pr.x, sy = pr.startY ?? pr.y;
+        const steps = 6;
+        ctx.strokeStyle = 'rgba(255, 232, 128, 0.92)';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        for (let s = 1; s < steps; s++) {
+          const t = s / steps;
+          const jx = Math.sin(now / 32 + s * 2.4 + (pr.phase || 0)) * 7;
+          const jy = Math.cos(now / 28 + s * 1.9 + (pr.phase || 0)) * 7;
+          ctx.lineTo(sx + (pr.x - sx) * t + jx, sy + (pr.y - sy) * t + jy);
+        }
+        ctx.lineTo(pr.x, pr.y);
+        ctx.stroke();
+        ctx.strokeStyle = '#fffdf4';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        drawSparkleStar(pr.x, pr.y, 9.5, '#ffe875', 0.95);
+      } else if (pr.power === 'braci') {
+        // FUOCO: Blazing elemental fire wave with dancing flames & ember ribbon
+        if (pr.trail && pr.trail.length > 1) {
+          for (let ti = 0; ti < pr.trail.length; ti++) {
+            const tp = pr.trail[ti];
+            const frac = (ti + 1) / pr.trail.length;
+            ctx.fillStyle = ti % 2 === 0 ? `rgba(255, 118, 56, ${frac * 0.72})` : `rgba(255, 224, 102, ${frac * 0.65})`;
+            ctx.beginPath();
+            ctx.arc(tp.x + Math.sin(now / 55 + ti) * 2.5, tp.y - frac * 3, 4 + frac * 6.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#ff6b3d';
+        ctx.beginPath();
+        ctx.moveTo(13, 0); ctx.quadraticCurveTo(2, -11, -11, -4); ctx.quadraticCurveTo(-5, 0, -11, 4); ctx.quadraticCurveTo(2, 11, 13, 0);
+        ctx.fill();
+        ctx.fillStyle = '#fff4a8';
+        ctx.beginPath(); ctx.arc(2, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+      } else if (pr.power === 'rovo') {
+        // TERRA: Surging earth roots & levitating runic stones skimming the ground!
+        const gy = pr.y + 10;
+        if (pr.trail && pr.trail.length > 1) {
+          ctx.strokeStyle = '#4e9e54';
+          ctx.lineWidth = 4.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          pr.trail.forEach((tp, ti) => {
+            const wy = tp.y + 10 + Math.sin(ti * 1.7 + now / 70) * 3;
+            if (ti === 0) ctx.moveTo(tp.x, wy); else ctx.lineTo(tp.x, wy);
+          });
+          ctx.stroke();
+        }
+        for (let ri = -1; ri <= 1; ri++) {
+          const rx = pr.x + ri * 6;
+          const ry = gy - 4 - Math.abs(Math.sin(now / 80 + ri)) * 6;
+          ctx.fillStyle = ri === 0 ? '#796754' : '#58b867';
+          ctx.strokeStyle = '#242c44';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry - 6); ctx.lineTo(rx + 5, ry); ctx.lineTo(rx, ry + 4); ctx.lineTo(rx - 5, ry);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        }
+      } else if (pr.power === 'brina') {
+        // ARIA: Swirling celestial wind vortex & spiral gale blades!
+        ctx.translate(pr.x, pr.y);
+        const spin = now / 95 + (pr.phase || 0);
+        for (let wi = 0; wi < 3; wi++) {
+          ctx.save();
+          ctx.rotate(spin + (wi * Math.PI * 2) / 3);
+          ctx.strokeStyle = wi % 2 === 0 ? 'rgba(184, 244, 255, 0.92)' : 'rgba(255, 253, 244, 0.85)';
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(0, 0, 8 + wi * 3.5, 0, Math.PI * 0.85);
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else {
+        // ACQUA: Cresting curved tidal wave crescent + foam sparkles!
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(ang);
+        ctx.strokeStyle = 'rgba(56, 181, 204, 0.92)';
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-4, 0, 13, -1.05, 1.05);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(224, 252, 255, 0.95)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(-2, 0, 12.5, -0.85, 0.85);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Layer the real elemental VFX sprite over the traveling magic spell!
+      if (ready(vfxIm)) {
+        ctx.save();
+        ctx.translate(pr.x, pr.y);
+        ctx.rotate(now / 160 + (pr.phase || 0));
+        ctx.globalAlpha = 0.88;
+        ctx.drawImage(vfxIm, -15, -15, 30, 30);
+        ctx.restore();
       }
     }
 
@@ -7190,7 +7891,8 @@
     const dt = Math.min(0.04, Math.max(0, (now - game.lastFrame) / 1000 || 0));
     game.lastFrame = now;
 
-    if (game.state === 'world') updateWorld(dt);
+    if (game.state === 'drop') updateDrop(dt);
+    else if (game.state === 'world') updateWorld(dt);
     else if (game.state === 'interior') updateInterior(dt);
     else if (game.state === 'encounter') updateEncounter(dt);
     else if (game.state === 'battle') {
@@ -7232,7 +7934,8 @@
       }
     }
 
-    if (game.state === 'world' || game.state === 'encounter' || game.state === 'end') drawWorld(now);
+    if (game.state === 'drop') { drawWorld(now); drawDropMap(now); }
+    else if (game.state === 'world' || game.state === 'encounter' || game.state === 'end') drawWorld(now);
     else if (game.state === 'interior') drawInteriorScene(now);
     else if (game.state === 'battle') drawBattleScene(now);
 
@@ -7270,13 +7973,15 @@
     clearBattleTimers(game.battle);
     game.battle = null;
     game.encounter = null;
+    game.drop = null;
     game.paused = false;
     SFX.resumeAll?.();
     SFX.setMusic('none');
     resetInput();
-    ['#pauseOverlay', '#settingsOverlay', '#bagOverlay', '#codexOverlay', '#endOverlay', '#lumaDialog', '#battlePanel'].forEach((s) => { $(s).hidden = true; });
+    ['#pauseOverlay', '#settingsOverlay', '#bagOverlay', '#codexOverlay', '#endOverlay', '#dropOverlay', '#lumaDialog', '#battlePanel'].forEach((s) => { $(s).hidden = true; });
     $('#encounterWipe').classList.remove('flash');
     game.state = 'setup';
+    game.mode = 'setup';
     $('#gameShell').hidden = true;
     $('#setup').hidden = false;
     renderProfilePill();
@@ -7505,11 +8210,15 @@
   });
 
   window.addEventListener('blur', resetInput);
-  const anyBlockingOverlay = () => !$('#codexOverlay').hidden || !$('#settingsOverlay').hidden || !$('#pauseOverlay').hidden;
+  const anyBlockingOverlay = () => !$('#codexOverlay').hidden || !$('#settingsOverlay').hidden || !$('#pauseOverlay').hidden || !$('#dropOverlay').hidden;
   window.addEventListener('keydown', (e) => {
     const lk = (e.key || '').toLowerCase();
     // Ignore OS key-repeat on one-shot actions (build, interact, jump, bag, codex, pause)
     if (e.repeat && (['b', 'e', 'i', 'g', 'p', ' '].includes(lk) || e.code === 'Space')) { e.preventDefault(); return; }
+    if (game.state === 'drop' && !$('#dropOverlay').hidden) {
+      if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); confirmDrop(); }
+      return;
+    }
     if (!$('#settingsOverlay').hidden) {
       if (e.key === 'Escape') { e.preventDefault(); closeSettings(); }
       return;
@@ -7579,5 +8288,6 @@
 
   buildSetupUI();
   initJoystick();
+  initDropControls();
   startLoop();
 })();
