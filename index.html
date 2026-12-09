@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#132236" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Maghi in Fuga" />
+    <meta name="description" content="Maghi in Fuga — Synergy Edition: 4 rifugi visitabili con Luma, 5 arene battaglia contestuali, audio sintetizzato e UI Pokémon ultra-leggibile." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/ui/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/ui/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css?v=3.2" />
+    <title>Maghi in Fuga — Synergy v3.2</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-badge" src="assets/ui/badge_lampo.png" alt="" />
+          <div>
+            <span class="brand-title">MAGHI <b>IN FUGA</b></span>
+            <small class="brand-sub">魔法ロワイヤル · SYNERGY v3.2</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="codex-top-btn" id="setupCodexBtn" type="button" title="Guida Elementi & Bonus Colpi"><img class="ui-ico" src="assets/ui/ui_book.png" alt="" /><span>ELEMENTI</span></button>
+          <button class="mute-btn" id="setupSettingsBtn" type="button" aria-label="Impostazioni" title="Impostazioni"><img class="ui-ico" src="assets/ui/ui_gear.png" alt="" /></button>
+          <button class="mute-btn" id="setupMuteBtn" type="button" aria-label="Audio"><img class="ui-ico" src="assets/ui/ui_sound.png" alt="" /></button>
+        </div>
+      </header>
+
+      <main>
+        <!-- ============ EPIC MANGA LOCKER CHARACTER SELECT ============ -->
+        <section class="setup" id="setup">
+          <!-- Interactive Full-Bleed Anime Character Showcase Stage -->
+          <div class="hero-stage" id="heroStage" data-elem="lampo">
+            <div class="stage-bg-art"></div>
+            <div class="stage-speedlines" aria-hidden="true"></div>
+            <div class="stage-kanji" id="stageKanji" aria-hidden="true">雷</div>
+
+            <div class="stage-top-badges">
+              <span class="stage-mode-pill">✦ 100 MAGHI · MAGIC ROYALE</span>
+              <span class="manga-stamp">魔法大戦 · v3.2</span>
+            </div>
+            <div class="profile-pill" id="profilePill" aria-live="polite">🎓 APPRENDISTA · 0 XP</div>
+
+            <div class="stage-center">
+              <div class="stage-identity">
+                <span class="stage-class-kicker" id="stageRoleKicker">ASSALTO RAPIDO · 雷</span>
+                <h1 class="stage-hero-name" id="stageRoleTitle">Mago del Lampo</h1>
+                <div class="stage-stats" id="stageStats"></div>
+              </div>
+
+              <div class="stage-podium-wrap">
+                <img class="stage-dragon-img" id="stageDragonImg" src="assets/characters/dragon_emerald.png" alt="" />
+                <img class="stage-hero-back" id="stageHeroBack" src="assets/characters/hero_back_maschile.png" alt="" />
+                <div class="stage-pedestal">
+                  <img class="stage-ow-hero" id="heroPreviewImg" src="assets/characters/hero_ow_down.png" alt="Anteprima Mago" />
+                  <img class="stage-elem-orb" id="heroPreviewBadge" src="assets/ui/badge_lampo.png" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleek 3-Tab Manga Locker Deck (Zero Endless Scrolling!) -->
+          <div class="locker-deck">
+            <div class="locker-tabs" id="lockerTabs" role="tablist">
+              <button type="button" class="locker-tab" data-tab="hero" aria-selected="true"><img class="ui-ico" src="assets/ui/hero_portrait.png" alt="" /> <span>MAGO</span></button>
+              <button type="button" class="locker-tab" data-tab="element" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_bolt.png" alt="" /> <span>ELEMENTO</span></button>
+              <button type="button" class="locker-tab" data-tab="match" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_compass.png" alt="" /> <span>ISOLA</span></button>
+            </div>
+
+            <div class="locker-body">
+              <!-- TAB 1: CHARACTER CUSTOMIZATION -->
+              <div class="locker-pane" data-pane="hero">
+                <div class="choice-heading"><span>01</span> SCEGLI MANTELLO</div>
+                <div class="skin-picker" id="skinPicker" role="group" aria-label="Colore mantello"></div>
+                <div class="avatar-row">
+                  <div>
+                    <div class="choice-heading"><span>02</span> ASPETTO</div>
+                    <div class="choice-pills" id="genderPicker" role="group" aria-label="Aspetto"></div>
+                  </div>
+                  <div>
+                    <div class="choice-heading"><span>03</span> TAGLIA</div>
+                    <div class="choice-pills" id="heightPicker" role="group" aria-label="Altezza"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: ELEMENT & LIVE SYNERGY BENEFITS -->
+              <div class="locker-pane" data-pane="element" hidden>
+                <div class="choice-heading"><span>04</span> ELEMENTO INIZIALE &amp; BENEFICI</div>
+                <div class="power-picker" id="powerPicker" role="group" aria-label="Elemento iniziale"></div>
+                <div class="element-info-card" id="elementInfoCard" aria-live="polite"></div>
+              </div>
+
+              <!-- TAB 3: ISLAND ARCHETYPE & MATCH SPEED -->
+              <div class="locker-pane" data-pane="match" hidden>
+                <div class="choice-heading"><span>05</span> TIPO DI ISOLA (MAPPA GRANDE)</div>
+                <div class="island-picker" id="islandPicker" role="group" aria-label="Tipo di isola"></div>
+                <div class="choice-heading"><span>06</span> DURATA ANELLO</div>
+                <div class="duration-picker" id="durationPicker" role="group" aria-label="Durata partita"></div>
+                <div class="controls-legend">
+                  <span><b>PC:</b> WASD · Spazio Salta · Shift Scatto · E Bauli/Rifugi · B Muro · I Zaino · R Drago · G Elementi</span>
+                  <span><b>Alla Pari:</b> Anche i Rivali salgono di livello, prendono Draghi (max 1) e fanno agguati nei cespugli!</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="locker-footer">
+              <button class="primary-button" id="startButton" type="button">
+                <span class="btn-label-ico"><img class="ui-ico ui-ico-lg" src="assets/ui/ui_wands.png" alt="" /> SCENDI SULL'ISOLA</span>
+                <span class="btn-arrow">▶</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ LIVE GAME SHELL ============ -->
+        <section class="game-shell" id="gameShell" hidden>
+          <!-- Explore / Interior Top HUD -->
+          <div class="explore-hud" id="exploreHud">
+            <div class="game-topline">
+              <div class="live-state">
+                <span class="live-pip" id="livePip"></span>
+                <span id="phaseLabel">ESPLORAZIONE</span>
+              </div>
+              <div class="match-stats">
+                <div class="stat-chip"><strong id="aliveCount">100</strong><small>VIVI</small></div>
+                <div class="stat-chip"><strong id="matchClock">03:00</strong><small>ANELLO</small></div>
+                <div class="stat-chip"><strong id="killCount">0</strong><small>KO</small></div>
+                <button class="hud-mute-btn" id="hudMuteBtn" type="button" aria-label="Audio"><img class="ui-ico" src="assets/ui/ui_sound.png" alt="" /></button>
+                <button class="hud-mute-btn" id="hudSettingsBtn" type="button" aria-label="Impostazioni"><img class="ui-ico" src="assets/ui/ui_gear.png" alt="" /></button>
+                <button class="hud-mute-btn hud-pause-btn" id="hudPauseBtn" type="button" aria-label="Pausa (P)"><img class="ui-ico" src="assets/ui/ui_pause.png" alt="" /></button>
+              </div>
+            </div>
+
+            <div class="status-strip">
+              <div class="power-readout" id="activePowerBtn" title="Tocca per cambiare elemento attivo">
+                <img class="hud-badge-img" id="powerBadgeImg" src="assets/ui/badge_lampo.png" alt="" />
+                <div class="power-meta">
+                  <small id="powerSubLabel">ATTIVO</small>
+                  <strong id="powerName">Lampo LV.1</strong>
+                </div>
+              </div>
+              <div class="health-readout">
+                <div class="health-label">
+                  <span>VIGORE</span>
+                  <strong id="healthText">100 / 100</strong>
+                </div>
+                <div class="health-track"><span id="healthFill"></span></div>
+              </div>
+              <div class="owned-elements" id="ownedElements" aria-label="Elementi sbloccati"></div>
+            </div>
+
+            <!-- Compact Zaino, Grimorio & Dragon Status Bar -->
+            <div class="gear-strip" id="gearStrip">
+              <button class="gear-pill bag-pill" id="bagButton" type="button" title="Apri Zaino (I)">
+                <img class="gear-ico" src="assets/ui/item_backpack.png" alt="" /><b id="bagLabel">ZAINO</b><small id="bagCount">0</small>
+              </button>
+              <button class="gear-pill codex-pill" id="codexButton" type="button" title="Grimorio Elementi & Bonus Colpi (G)">
+                <img class="ui-ico" src="assets/ui/ui_book.png" alt="" /><b>BONUS</b><small id="synergyCount">+0</small>
+              </button>
+              <button class="gear-pill dragon-pill" id="dragonRideBtn" type="button" hidden title="Cavalca o scendi dal Drago (R)">
+                <span id="dragonPillIcon"><img class="ui-ico" src="assets/ui/ui_egg.png" alt="" /></span><b id="dragonPillText">00:20</b>
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Viewport -->
+          <div class="screen-wrap">
+            <canvas id="gameCanvas" width="360" height="640" aria-label="Arena 2D di Maghi in Fuga Synergy"></canvas>
+
+            <div class="encounter-wipe" id="encounterWipe" aria-hidden="true"></div>
+
+            <div class="biome-tag" id="biomeTag">ARCIPELAGO DELLE RUNE</div>
+            <div class="zone-tag" id="zoneHint">◉ CERCHIO SICURO</div>
+            <div class="truce-banner" id="truceBanner" hidden>
+              <span>🕊 TREGUA</span>
+              <strong id="truceClock">00:35</strong>
+            </div>
+
+            <!-- Unified Contextual Action Button (Bush / Ambush / Enter House / Fountain / Luma / Exit) -->
+            <button class="ctx-action bush-action" id="contextAction" type="button" hidden>
+              <span class="ctx-icon" id="contextIcon"><img src="assets/ui/icon_bush.png" alt="" /></span>
+              <span id="contextActionText">NASCONDITI</span>
+              <kbd>E</kbd>
+            </button>
+
+            <div class="water-actions" id="waterActions" hidden>
+              <button class="ctx-action swim-action" type="button" id="swimButton">
+                <img src="assets/ui/icon_swim.png" alt="" />
+                <b>NUOTA</b><kbd>Q</kbd>
+              </button>
+              <button class="ctx-action drink-action" type="button" id="drinkButton">
+                <img src="assets/ui/icon_drink.png" alt="" />
+                <b>BEVI +24</b><kbd>F</kbd>
+              </button>
+            </div>
+
+            <!-- Luma RPG Dialogue Box (shown inside Village Refuges) -->
+            <div class="luma-dialog" id="lumaDialog" hidden>
+              <div class="luma-head">
+                <span class="luma-tag">✦ LUMA · CUSTODE DEL RIFUGIO</span>
+                <button class="luma-close" id="lumaCloseBtn" type="button">OK ▾</button>
+              </div>
+              <p id="lumaText"></p>
+            </div>
+
+            <!-- Clean Toast Notice -->
+            <div class="center-notice" id="notice" aria-live="polite"></div>
+
+            <!-- ============ POKÉMON-STYLE BATTLE HUD ============ -->
+            <div class="battle-hud" id="battlePanel" hidden aria-live="polite">
+              <div class="battle-top-row">
+                <!-- Top-Left Rival Plate -->
+                <div class="status-plate rival-plate" id="rivalPlate">
+                  <img class="plate-badge" id="enemyBadgeImg" src="assets/ui/badge_braci.png" alt="" />
+                  <div class="plate-body">
+                    <div class="plate-top">
+                      <strong id="enemyName">MIRA</strong>
+                      <span class="plate-lv" id="enemyLvTag">LV.1</span>
+                    </div>
+                    <div class="hp-row">
+                      <span class="hp-tag">HP</span>
+                      <div class="hp-bar">
+                        <span class="hp-ghost" id="enemyHealthGhost"></span>
+                        <span class="hp-fill" id="enemyHealthFill"></span>
+                      </div>
+                    </div>
+                    <div class="plate-bottom">
+                      <span class="status-chip" id="enemyStatusChip" hidden></span>
+                      <span class="hp-nums" id="enemyHpText">86 / 86</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Biome Arena Pill -->
+                <div class="arena-pill" id="arenaBiomePill">🌿 PRATO</div>
+              </div>
+
+              <!-- Mid-Right Player Plate -->
+              <div class="status-plate player-plate" id="playerPlate">
+                <img class="plate-badge" id="playerBadgeImg" src="assets/ui/badge_lampo.png" alt="" />
+                <div class="plate-body">
+                  <div class="plate-top">
+                    <strong>TU</strong>
+                    <div class="charge-pips" id="chargePips" title="Carica Super Mossa (3 tacche = MAX x1.5)">
+                      <i></i><i></i><i></i>
+                    </div>
+                  </div>
+                  <div class="hp-row">
+                    <span class="hp-tag">HP</span>
+                    <div class="hp-bar">
+                      <span class="hp-ghost" id="playerHealthGhost"></span>
+                      <span class="hp-fill" id="playerHealthFill"></span>
+                    </div>
+                  </div>
+                  <div class="plate-bottom">
+                    <span class="status-chip" id="playerStatusChip" hidden></span>
+                    <span class="hp-nums" id="playerHpText">100 / 100</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Clean Bottom Command Deck -->
+              <div class="battle-deck">
+                <div class="deck-top">
+                  <div class="battle-message" id="battleMessage">Scegli una mossa!</div>
+                  <div class="deck-actions">
+                    <button class="switch-elem-btn battle-pause-btn" id="battlePauseBtn" type="button" aria-label="Pausa (P)"><img class="ui-ico" src="assets/ui/ui_pause.png" alt="" /></button>
+                    <button class="switch-elem-btn" id="switchElemBtn" type="button" hidden title="Cambia elemento attivo">
+                      ⇄ <span>CAMBIA</span>
+                    </button>
+                    <button class="escape-btn" id="escapeBtn" type="button" disabled title="Tira prima un attacco per poter scappare">
+                      <img class="ui-ico" src="assets/ui/ui_lock.png" alt="" /> <span>SCAPPA</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="move-grid" id="moveGrid"></div>
+              </div>
+            </div>
+
+            <!-- ============ ZAINO (BACKPACK) MODAL ============ -->
+            <div class="bag-overlay" id="bagOverlay" hidden>
+              <div class="bag-panel">
+                <div class="bag-head">
+                  <div>
+                    <span class="bag-kicker">EQUIPAGGIAMENTO &amp; COMPAGNO</span>
+                    <h3 id="bagTitle"><img class="bag-title-ico" src="assets/ui/item_backpack.png" alt="" /> Zaino da Viandante</h3>
+                  </div>
+                  <button class="bag-close" id="bagCloseBtn" type="button" aria-label="Chiudi zaino">✕</button>
+                </div>
+
+                <div class="bag-section">
+                  <div class="bag-sec-title">ARMI MAGICHE (BASTONI &amp; BACCHETTE)</div>
+                  <div class="weapon-list" id="weaponList"></div>
+                </div>
+
+                <div class="bag-section">
+                  <div class="bag-sec-title">COMPAGNO DRAGO</div>
+                  <div class="dragon-box" id="dragonBox"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============ END OF MATCH OVERLAY ============ -->
+            <div class="end-overlay" id="endOverlay" hidden>
+              <div class="end-panel">
+                <img class="end-icon" id="endIcon" src="assets/ui/emote_sparkle.png" alt="" />
+                <p class="eyebrow" id="endKicker">ARENA CONCLUSA</p>
+                <h2 id="endTitle">Campione!</h2>
+                <p class="end-subtitle" id="endText"></p>
+                <div class="end-stats" id="endStats"></div>
+                <div class="end-actions">
+                  <button class="primary-button" id="againButton" type="button">
+                    <span>RIGIOCA SUBITO</span>
+                    <span class="btn-arrow">↻</span>
+                  </button>
+                  <button class="pause-btn end-lobby-btn" id="endLobbyBtn" type="button">
+                    <img class="ui-ico" src="assets/ui/ui_compass.png" alt="" />
+                    <span>TORNA ALLA LOBBY</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ EXPLORE CONTROLS (ANALOG 360° JOYSTICK + ACTIONS) ============ -->
+          <div class="explore-controls" id="exploreControls">
+            <div class="joystick-zone" id="joystickZone" aria-label="Joystick di movimento">
+              <div class="joystick-base">
+                <span class="joy-dir joy-n">▲</span>
+                <span class="joy-dir joy-s">▼</span>
+                <span class="joy-dir joy-w">◀</span>
+                <span class="joy-dir joy-e">▶</span>
+                <div class="joystick-knob" id="joystickKnob"></div>
+              </div>
+            </div>
+
+            <div class="right-controls">
+              <div class="build-bar" id="buildBar" aria-label="Materiali e costruzione">
+                <button class="mat-pill" type="button" data-mat="wood" aria-pressed="true" title="Legno (3 urti) · Tasto Z">
+                  <span class="mat-dot mat-wood"></span><b id="matWood">0</b>
+                </button>
+                <button class="mat-pill" type="button" data-mat="concrete" aria-pressed="false" title="Cemento (6 urti) · Tasto X">
+                  <span class="mat-dot mat-concrete"></span><b id="matConcrete">0</b>
+                </button>
+                <button class="mat-pill" type="button" data-mat="iron" aria-pressed="false" title="Ferro (10 urti) · Tasto V">
+                  <span class="mat-dot mat-iron"></span><b id="matIron">0</b>
+                </button>
+                <button class="build-btn" id="buildButton" type="button" title="Costruisci muro davanti a te (B)">
+                  <img class="ui-ico" src="assets/ui/ui_hammer.png" alt="" /><b>MURO</b><kbd>B</kbd>
+                </button>
+              </div>
+              <div class="utility-stack">
+                <button class="jump-button" id="jumpButton" type="button" title="Salta (Spazio) — Scavalca muri e schiva rivali">
+                  <span class="jump-arrow">⬆</span>
+                  <span><b>SALTA</b><small>Spazio</small></span>
+                </button>
+                <button class="dash-button" id="dashButton" type="button" title="Scatto (Shift)">
+                  <img src="assets/ui/icon_dash.png" alt="" />
+                  <span><b>SCATTO</b><small id="chargeText">PRONTO</small></span>
+                </button>
+                <div class="emote-wrap">
+                  <button class="emote-button" id="emoteButton" type="button" aria-label="Emote" aria-expanded="false">
+                    <img id="emoteBtnImg" src="assets/ui/emote_cool.png" alt="Emote" />
+                  </button>
+                  <div class="emote-picker" id="emotePicker" role="group" aria-label="Scegli emote" hidden>
+                    <button type="button" data-emote="wave"><img src="assets/ui/emote_wave.png" alt="Saluta" /></button>
+                    <button type="button" data-emote="cool"><img src="assets/ui/emote_cool.png" alt="Cool" /></button>
+                    <button type="button" data-emote="laugh"><img src="assets/ui/emote_laugh.png" alt="Ridi" /></button>
+                    <button type="button" data-emote="sparkle"><img src="assets/ui/emote_sparkle.png" alt="Scintille" /></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ GRIMORIO ELEMENTI & SINERGIE MODAL (ACCESSIBILE DA LOBBY E IN-GAME) ============ -->
+        <div class="bag-overlay codex-overlay" id="codexOverlay" hidden>
+          <div class="bag-panel codex-panel">
+            <div class="bag-head">
+              <div>
+                <span class="bag-kicker">GRIMORIO · 元素シナジー · GUIDA COLPI</span>
+                <h3 class="modal-title-ico"><img class="ui-ico ui-ico-lg" src="assets/ui/ui_book.png" alt="" /> Elementi &amp; Benefici</h3>
+              </div>
+              <button class="bag-close" id="codexCloseBtn" type="button" aria-label="Chiudi guida elementi">✕</button>
+            </div>
+            <div class="codex-summary" id="codexSummary"></div>
+            <div class="codex-list" id="codexList"></div>
+          </div>
+        </div>
+
+        <!-- ============ PAUSA ============ -->
+        <div class="bag-overlay pause-overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+          <div class="bag-panel pause-panel">
+            <span class="bag-kicker">一時停止 · PARTITA IN PAUSA</span>
+            <h3 class="modal-title-ico centered" id="pauseTitle"><img class="ui-ico ui-ico-lg" src="assets/ui/ui_pause.png" alt="" /> Pausa</h3>
+            <p class="pause-hint">Il tempo dell'Arcipelago è fermo: anello, rivali e duelli ti aspettano.</p>
+            <div class="pause-actions">
+              <button class="primary-button" id="resumeBtn" type="button"><span>▶ RIPRENDI</span></button>
+              <button class="pause-btn" id="pauseSettingsBtn" type="button"><img class="ui-ico" src="assets/ui/ui_gear.png" alt="" /><span>IMPOSTAZIONI</span></button>
+              <button class="pause-btn danger" id="pauseLobbyBtn" type="button"><img class="ui-ico" src="assets/ui/ui_compass.png" alt="" /><span>TORNA ALLA LOBBY</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ IMPOSTAZIONI ============ -->
+        <div class="bag-overlay settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+          <div class="bag-panel settings-panel">
+            <div class="bag-head">
+              <div>
+                <span class="bag-kicker">設定 · AUDIO, GRAFICA & PROFILO</span>
+                <h3 class="modal-title-ico" id="settingsTitle"><img class="ui-ico ui-ico-lg" src="assets/ui/ui_gear.png" alt="" /> Impostazioni</h3>
+              </div>
+              <button class="bag-close" id="settingsCloseBtn" type="button" aria-label="Chiudi impostazioni">✕</button>
+            </div>
+            <div class="bag-section">
+              <div class="bag-sec-title">AUDIO</div>
+              <label class="set-row" for="setMusic"><span>🎵 Musica</span><input type="range" id="setMusic" min="0" max="100" step="5" /><b id="setMusicVal">80%</b></label>
+              <label class="set-row" for="setSfx"><span>💥 Effetti</span><input type="range" id="setSfx" min="0" max="100" step="5" /><b id="setSfxVal">90%</b></label>
+              <label class="set-row" for="setVoice"><span>🗣 Voci Giapponesi</span><input type="range" id="setVoice" min="0" max="100" step="5" /><b id="setVoiceVal">90%</b></label>
+            </div>
+            <div class="bag-section">
+              <div class="bag-sec-title">QUALITÀ GRAFICA</div>
+              <div class="quality-picker" id="qualityPicker" role="group" aria-label="Qualità grafica">
+                <button type="button" class="choice-pill" data-quality="low" aria-pressed="false">Bassa</button>
+                <button type="button" class="choice-pill" data-quality="medium" aria-pressed="false">Media</button>
+                <button type="button" class="choice-pill" data-quality="high" aria-pressed="false">Alta</button>
+              </div>
+              <label class="set-row toggle-row" for="setReduceMotion"><span>🌀 Riduci Animazioni</span><input type="checkbox" id="setReduceMotion" /></label>
+            </div>
+            <div class="bag-section">
+              <div class="bag-sec-title">PROFILO & STATISTICHE</div>
+              <div class="stats-grid" id="statsGrid"></div>
+              <button class="pause-btn danger reset-stats-btn" id="resetStatsBtn" type="button">🗑 Azzera Statistiche</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ CARICAMENTO ============ -->
+        <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
+          <div class="loading-card">
+            <img class="loading-badge" src="assets/ui/badge_lampo.png" alt="" />
+            <strong class="loading-title">MAGHI <b>IN FUGA</b></strong>
+            <small class="loading-sub">魔法ロワイヤル · SYNERGY v3.2</small>
+            <div class="loading-track"><span id="loadingBarFill"></span></div>
+            <p class="loading-text" id="loadingText">Preparo l'Arcipelago… 0%</p>
+          </div>
+        </div>
+
+        <!-- ============ AVVISO ROTAZIONE ============ -->
+        <div class="rotate-hint" id="rotateHint" aria-hidden="true">
+          <span>📱↻</span>
+          <p>Ruota il telefono in verticale per giocare</p>
+        </div>
+      </main>
+    </div>
+
+    <script src="audio.js?v=3.2" defer></script>
+    <script src="game.js?v=3.2" defer></script>
+  </body>
+</html>
