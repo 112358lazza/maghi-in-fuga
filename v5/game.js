@@ -3,7 +3,7 @@
 
   const $ = (s) => document.querySelector(s);
   const SFX = window.GameAudio || {
-    init() {}, toggleMute() { return false; }, setMusic() {}, voice() {}, uiClick() {}, jump() {}, land() {}, dash() {}, bush() {}, splash() {},
+    init() {}, toggleMute() { return false; }, setMusic() {}, voice() {}, heroVoice() {}, chestOpen() {}, uiClick() {}, jump() {}, land() {}, dash() {}, bush() {}, splash() {},
     door() {}, talk() {}, fountain() {}, potion() {}, material() {}, build() {}, wallHit() {}, truceTick() {}, truceEnd() {},
     cantBuild() {}, shield() {}, escape() {}, backpack() {}, dragonHatch() {}, dragonRoar() {}, dragonWing() {}, legendary() {}, dragonSummon() {},
     pickup() {}, alert() {}, encounter() {}, spell() {}, hit() {}, victory() {}, defeat() {}
@@ -106,112 +106,146 @@
     village:   { key: 'arena_village',   pill: '🏡 VILLAGGIO',         short: 'VILLAGGIO', label: 'Piazza del Villaggio' }
   };
 
-  // ---- 5 PROCEDURAL ELEMENTAL PLANETS (1 PER ELEMENT · 128×96 NON-SQUARE GEOGRAPHIES) ----
+  // ---- 5 PROCEDURAL ELEMENTAL PLANETS (1 PER ELEMENT · TRUE PLANET GEOGRAPHIES + 4 GTA/VICE CITY DISTRICTS!) ----
   const ISLAND_STYLES = [
     {
       id: 'emerald',
       geo: 'continent',
+      borderType: 'mountain',
       dominantElem: 'rovo',
-      name: '🌿 CONTINENTE SMERALDO',
+      name: '🌿 PIANETA GAIA',
       treeWeights: [
-        { sprite: 'prop_tree_oak', w: 0.58 },
-        { sprite: 'prop_tree_blossom', w: 0.24 },
-        { sprite: 'prop_tree_pine', w: 0.18 }
+        { sprite: 'prop_tree_emerald', fallback: 'prop_tree_oak', w: 0.58 },
+        { sprite: 'prop_tree_blossom', fallback: 'prop_tree_blossom', w: 0.24 },
+        { sprite: 'prop_tree_pine', fallback: 'prop_tree_pine', w: 0.18 }
       ],
       hasRiver: true,
-      isletRange: [1, 2],
+      isletRange: [0, 0],
       bridgeTile: 'tile_bridge_v',
       sandWidth: 1,
       grassTint: 'rgba(255,246,186,0.06)',
       waterTint: 'rgba(20,118,162,0.06)',
       shallowTint: 'rgba(79,208,216,0.45)',
       particleMode: 'meadow',
-      minimap: { waterDeep: '#23789c', waterShallow: '#49c2cf', sand: '#ead28b', grass: '#6cb45e', tree: '#3b7a48' }
+      minimap: { border: '#46584f', waterDeep: '#23789c', waterShallow: '#49c2cf', sand: '#ead28b', grass: '#6cb45e', tree: '#3b7a48' },
+      districts: [
+        { id: 'borgo-smeraldo', name: 'Borgo Smeraldo', masterName: 'Maestra Luma', spriteKey: 'prop_house_luna', roof: '#377ca8', roofDark: '#234c6b', trim: '#f7d17e', accent: '#62e08e', loot: 'wand_star' },
+        { id: 'piazza-mercanti', name: 'Piazza dei Mercanti', masterName: 'Maestro Kiro', spriteKey: 'prop_house_corallo', roof: '#c45b4e', roofDark: '#7a3334', trim: '#ffd699', accent: '#ffd166', loot: 'staff_arcane' },
+        { id: 'quartiere-artigiani', name: 'Quartiere Artigiani', masterName: 'Maestra Runa', spriteKey: 'prop_house_erbe', roof: '#4e8a5b', roofDark: '#2c553b', trim: '#e8e09e', accent: '#8ee89a', loot: 'wand_crystal' },
+        { id: 'giardino-antico', name: 'Giardino Antico', masterName: 'Maestro Sol', spriteKey: 'prop_house_ambra', roof: '#c79038', roofDark: '#7c5324', trim: '#ffdf8c', accent: '#c9f578', loot: 'staff_rune' }
+      ]
     },
     {
       id: 'sakura',
       geo: 'atoll',
+      borderType: 'sea',
       dominantElem: 'onda',
-      name: '🌸 ARCIPELAGO SAKURA',
+      name: '🌸 PIANETA MIZUKI',
       treeWeights: [
-        { sprite: 'prop_tree_blossom', w: 0.68 },
-        { sprite: 'prop_tree_oak', w: 0.24 },
-        { sprite: 'prop_tree_pine', w: 0.08 }
+        { sprite: 'prop_tree_sakura', fallback: 'prop_tree_blossom', w: 0.68 },
+        { sprite: 'prop_tree_oak', fallback: 'prop_tree_oak', w: 0.24 },
+        { sprite: 'prop_tree_pine', fallback: 'prop_tree_pine', w: 0.08 }
       ],
       hasRiver: false,
       crescentBay: true,
-      isletRange: [2, 3],
+      isletRange: [2, 2],
       bridgeTile: 'tile_stepping_stones',
       sandWidth: 2,
       grassTint: 'rgba(255,204,224,0.10)',
       waterTint: 'rgba(42,132,190,0.06)',
       shallowTint: 'rgba(108,224,232,0.52)',
       particleMode: 'sakura',
-      minimap: { waterDeep: '#2c84b2', waterShallow: '#68d8e2', sand: '#f2dcb0', grass: '#78bd73', tree: '#d67aa2' }
+      minimap: { border: '#2c84b2', waterDeep: '#2c84b2', waterShallow: '#68d8e2', sand: '#f2dcb0', grass: '#78bd73', tree: '#d67aa2' },
+      districts: [
+        { id: 'porto-sakura', name: 'Porto Sakura', masterName: 'Maestra Luma', spriteKey: 'prop_house_luna', roof: '#377ca8', roofDark: '#234c6b', trim: '#f7d17e', accent: '#7ce8ff', loot: 'wand_star' },
+        { id: 'quartiere-ponti', name: 'Quartiere dei Ponti', masterName: 'Maestro Kiro', spriteKey: 'prop_house_corallo', roof: '#c45b4e', roofDark: '#7a3334', trim: '#ffd699', accent: '#ff9ec7', loot: 'staff_arcane' },
+        { id: 'terme-loto', name: 'Terme del Loto', masterName: 'Maestra Runa', spriteKey: 'prop_house_erbe', roof: '#4e8a5b', roofDark: '#2c553b', trim: '#e8e09e', accent: '#8cf0e4', loot: 'wand_crystal' },
+        { id: 'collina-ciliegi', name: 'Collina dei Ciliegi', masterName: 'Maestro Sol', spriteKey: 'prop_house_ambra', roof: '#c79038', roofDark: '#7c5324', trim: '#ffdf8c', accent: '#ffb7d5', loot: 'staff_rune' }
+      ]
     },
     {
       id: 'amber',
-      geo: 'peninsulas',
+      geo: 'canyon',
+      borderType: 'canyon',
       dominantElem: 'braci',
-      name: '🌅 BAIE D\'AMBRA',
+      name: '🌅 PIANETA IGNIS',
       treeWeights: [
-        { sprite: 'prop_tree_oak', w: 0.56 },
-        { sprite: 'prop_tree_pine', w: 0.24 },
-        { sprite: 'prop_tree_blossom', w: 0.20 }
+        { sprite: 'prop_tree_amber', fallback: 'prop_tree_oak', w: 0.56 },
+        { sprite: 'prop_tree_pine', fallback: 'prop_tree_pine', w: 0.24 },
+        { sprite: 'prop_tree_blossom', fallback: 'prop_tree_blossom', w: 0.20 }
       ],
       hasRiver: false,
-      peninsulaShape: true,
-      isletRange: [1, 2],
+      thermalPools: true,
+      isletRange: [0, 0],
       bridgeTile: 'tile_bridge_v',
       sandWidth: 2,
       grassTint: 'rgba(246,178,72,0.16)',
-      waterTint: 'rgba(24,100,148,0.09)',
-      shallowTint: 'rgba(74,194,189,0.46)',
+      waterTint: 'rgba(204,116,44,0.18)',
+      shallowTint: 'rgba(242,184,96,0.44)',
       particleMode: 'amber',
-      minimap: { waterDeep: '#246e99', waterShallow: '#4cc2be', sand: '#efd07a', grass: '#9cb254', tree: '#5c7d3a' }
+      minimap: { border: '#5c362c', waterDeep: '#c26d34', waterShallow: '#e8a254', sand: '#efd07a', grass: '#b6a054', tree: '#7a5934' },
+      districts: [
+        { id: 'distretto-fornace', name: 'Distretto Fornace', masterName: 'Maestro Kiro', spriteKey: 'prop_house_corallo', roof: '#c45b4e', roofDark: '#7a3334', trim: '#ffd699', accent: '#ff7e47', loot: 'staff_arcane' },
+        { id: 'mercato-ambra', name: 'Mercato d\'Ambra', masterName: 'Maestro Sol', spriteKey: 'prop_house_ambra', roof: '#c79038', roofDark: '#7c5324', trim: '#ffdf8c', accent: '#ffc957', loot: 'staff_rune' },
+        { id: 'fortezza-sole', name: 'Fortezza del Sole', masterName: 'Maestra Luma', spriteKey: 'prop_house_luna', roof: '#377ca8', roofDark: '#234c6b', trim: '#f7d17e', accent: '#ff9e52', loot: 'wand_star' },
+        { id: 'oasi-termale', name: 'Oasi Termale', masterName: 'Maestra Runa', spriteKey: 'prop_house_erbe', roof: '#4e8a5b', roofDark: '#2c553b', trim: '#e8e09e', accent: '#ffe17d', loot: 'wand_crystal' }
+      ]
     },
     {
       id: 'moonfjord',
-      geo: 'twinfjord',
+      geo: 'plateau',
+      borderType: 'plateau',
       dominantElem: 'brina',
-      name: '✨ FIORDI DI LUNA',
+      name: '✨ PIANETA VENTUS',
       treeWeights: [
-        { sprite: 'prop_tree_pine', w: 0.66 },
-        { sprite: 'prop_tree_oak', w: 0.24 },
-        { sprite: 'prop_tree_blossom', w: 0.10 }
+        { sprite: 'prop_tree_moonfjord', fallback: 'prop_tree_pine', w: 0.66 },
+        { sprite: 'prop_tree_oak', fallback: 'prop_tree_oak', w: 0.24 },
+        { sprite: 'prop_tree_blossom', fallback: 'prop_tree_blossom', w: 0.10 }
       ],
       hasRiver: false,
-      twinFjord: true,
-      fjordCoves: true,
-      isletRange: [1, 2],
+      glacialLake: true,
+      isletRange: [0, 0],
       bridgeTile: 'tile_bridge_v',
       sandWidth: 1,
       grassTint: 'rgba(48,140,162,0.15)',
       waterTint: 'rgba(18,74,126,0.18)',
       shallowTint: 'rgba(62,201,196,0.44)',
       particleMode: 'firefly',
-      minimap: { waterDeep: '#1b5c86', waterShallow: '#3bc0bc', sand: '#ded4a6', grass: '#4f9c74', tree: '#296152' }
+      minimap: { border: '#385269', waterDeep: '#1b5c86', waterShallow: '#48c6cc', sand: '#ded4a6', grass: '#4f9c74', tree: '#296152' },
+      districts: [
+        { id: 'borgo-vento', name: 'Borgo del Vento', masterName: 'Maestra Luma', spriteKey: 'prop_house_luna', roof: '#377ca8', roofDark: '#234c6b', trim: '#f7d17e', accent: '#80eaff', loot: 'wand_star' },
+        { id: 'torre-fiordi', name: 'Torre dei Fiordi', masterName: 'Maestro Kiro', spriteKey: 'prop_house_corallo', roof: '#c45b4e', roofDark: '#7a3334', trim: '#ffd699', accent: '#9df7ef', loot: 'staff_arcane' },
+        { id: 'piazza-lunare', name: 'Piazza Lunare', masterName: 'Maestra Runa', spriteKey: 'prop_house_erbe', roof: '#4e8a5b', roofDark: '#2c553b', trim: '#e8e09e', accent: '#c4d8ff', loot: 'wand_crystal' },
+        { id: 'valico-glaciale', name: 'Valico Glaciale', masterName: 'Maestro Sol', spriteKey: 'prop_house_ambra', roof: '#c79038', roofDark: '#7c5324', trim: '#ffdf8c', accent: '#b8f5ff', loot: 'staff_rune' }
+      ]
     },
     {
       id: 'aether',
       geo: 'astral',
+      borderType: 'rift',
       dominantElem: 'lampo',
-      name: '🌌 ISOLE ASTRALI',
+      name: '🌌 PIANETA ASTRA',
       treeWeights: [
-        { sprite: 'prop_tree_blossom', w: 0.48 },
-        { sprite: 'prop_tree_pine', w: 0.36 },
-        { sprite: 'prop_tree_oak', w: 0.16 }
+        { sprite: 'prop_tree_aether', fallback: 'prop_tree_blossom', w: 0.48 },
+        { sprite: 'prop_tree_pine', fallback: 'prop_tree_pine', w: 0.36 },
+        { sprite: 'prop_tree_oak', fallback: 'prop_tree_oak', w: 0.16 }
       ],
       hasRiver: false,
-      astralIsles: true,
-      isletRange: [1, 2],
+      etherPonds: true,
+      isletRange: [0, 0],
       bridgeTile: 'tile_stepping_stones',
       sandWidth: 1,
       grassTint: 'rgba(136,112,238,0.16)',
-      waterTint: 'rgba(34,26,96,0.22)',
-      shallowTint: 'rgba(130,192,255,0.48)',
+      waterTint: 'rgba(44,30,116,0.22)',
+      shallowTint: 'rgba(150,192,255,0.52)',
       particleMode: 'firefly',
-      minimap: { waterDeep: '#1c2459', waterShallow: '#4e6ec9', sand: '#cfc7eb', grass: '#6d62b5', tree: '#403482' }
+      minimap: { border: '#2a2257', waterDeep: '#2e3882', waterShallow: '#7d92f2', sand: '#cfc7eb', grass: '#6d62b5', tree: '#46378f' },
+      districts: [
+        { id: 'quartiere-stellare', name: 'Quartiere Stellare', masterName: 'Maestra Luma', spriteKey: 'prop_house_luna', roof: '#377ca8', roofDark: '#234c6b', trim: '#f7d17e', accent: '#d8b4ff', loot: 'wand_star' },
+        { id: 'osservatorio', name: 'Osservatorio', masterName: 'Maestro Kiro', spriteKey: 'prop_house_corallo', roof: '#c45b4e', roofDark: '#7a3334', trim: '#ffd699', accent: '#ffe875', loot: 'staff_arcane' },
+        { id: 'citta-cristalli', name: 'Città dei Cristalli', masterName: 'Maestra Runa', spriteKey: 'prop_house_erbe', roof: '#4e8a5b', roofDark: '#2c553b', trim: '#e8e09e', accent: '#9fe8ff', loot: 'wand_crystal' },
+        { id: 'piazza-prisma', name: 'Piazza del Prisma', masterName: 'Maestro Sol', spriteKey: 'prop_house_ambra', roof: '#c79038', roofDark: '#7c5324', trim: '#ffdf8c', accent: '#e7a6ff', loot: 'staff_rune' }
+      ]
     }
   ];
 
@@ -227,7 +261,7 @@
   // ---- 35s TRUCE, SUDDEN DEATH, FINITE GEM ECONOMY & 5 UNIQUE DRAGONS ----
   const TRUCE_DURATION = 35;
   const SUDDEN_DEATH_DURATION = 22;
-  const FINITE_GEM_BUDGET = 105;
+  const FINITE_GEM_BUDGET = 260;
   const ELEM_IDS = ['lampo', 'braci', 'rovo', 'brina', 'onda'];
   const DRAGON_SPECIES = ['emerald', 'sakura', 'amber', 'moonfjord', 'aether'];
   const DRAGON_SPECIES_ELEM = Object.freeze({
@@ -269,7 +303,7 @@
   // ---- ELEMENTS & MOVES (Internal keys preserved for sprites/badges/audio; user-facing names v4.0!) ----
   const POWER_LIST = [
     {
-      id: 'lampo', name: 'Etere', jp: '空', roleLabel: 'ASSALTO ARCANO', trait: '✦ +2 Carica Super', color: '#f5c344', cardBg: '#ffe36b', badge: 'assets/ui/badge_lampo.png',
+      id: 'lampo', name: 'Etere', jp: '空', roleLabel: 'ASSALTO ARCANO', trait: '✦ +2 Carica Super', color: '#f5c344', cardBg: '#ffe36b', badge: 'assets/ui/gem_lampo.png',
       moves: [
         { name: 'Scintilla d\'Etere', power: 19, role: 'fast', chargeGain: 1 },
         { name: 'Impulso Astrale', power: 23, role: 'tactic', bonus: 'charge', desc: '+2 Carica' },
@@ -277,7 +311,7 @@
       ]
     },
     {
-      id: 'braci', name: 'Fuoco', jp: '火', roleLabel: 'FUOCO DEVASTANTE', trait: '🔥 Brucia (-7 HP/turno)', color: '#f07148', cardBg: '#ffad7d', badge: 'assets/ui/badge_braci.png',
+      id: 'braci', name: 'Fuoco', jp: '火', roleLabel: 'FUOCO DEVASTANTE', trait: '🔥 Brucia (-7 HP/turno)', color: '#f07148', cardBg: '#ffad7d', badge: 'assets/ui/gem_braci.png',
       moves: [
         { name: 'Dardo di Fuoco', power: 19, role: 'fast', chargeGain: 1 },
         { name: 'Vampata', power: 22, role: 'tactic', bonus: 'burn', desc: 'Brucia' },
@@ -285,7 +319,7 @@
       ]
     },
     {
-      id: 'rovo', name: 'Terra', jp: '土', roleLabel: 'FORZA DELLA TERRA', trait: '🪨 Drena +10 HP', color: '#58b867', cardBg: '#9ee89e', badge: 'assets/ui/badge_rovo.png',
+      id: 'rovo', name: 'Terra', jp: '土', roleLabel: 'FORZA DELLA TERRA', trait: '🪨 Drena +10 HP', color: '#58b867', cardBg: '#9ee89e', badge: 'assets/ui/gem_rovo.png',
       moves: [
         { name: 'Sasso Runico', power: 19, role: 'fast', chargeGain: 1 },
         { name: 'Radici di Pietra', power: 21, role: 'tactic', bonus: 'drain', desc: '+10 HP' },
@@ -293,7 +327,7 @@
       ]
     },
     {
-      id: 'brina', name: 'Aria', jp: '風', roleLabel: 'DOMINIO DEI VENTI', trait: '🌪 Scudo Vento (-50%)', color: '#6fd3f0', cardBg: '#b8f0ff', badge: 'assets/ui/badge_brina.png',
+      id: 'brina', name: 'Aria', jp: '風', roleLabel: 'DOMINIO DEI VENTI', trait: '🌪 Scudo Vento (-50%)', color: '#6fd3f0', cardBg: '#b8f0ff', badge: 'assets/ui/gem_brina.png',
       moves: [
         { name: 'Lama di Vento', power: 19, role: 'fast', chargeGain: 1 },
         { name: 'Raffica Gelida', power: 21, role: 'tactic', bonus: 'shield', desc: 'Scudo' },
@@ -301,7 +335,7 @@
       ]
     },
     {
-      id: 'onda', name: 'Acqua', jp: '水', roleLabel: 'CONTROLLO MAREE', trait: '🌊 Muro d\'Acqua (-50%)', color: '#38b5cc', cardBg: '#8ce3f5', badge: 'assets/ui/badge_onda.png',
+      id: 'onda', name: 'Acqua', jp: '水', roleLabel: 'CONTROLLO MAREE', trait: '🌊 Muro d\'Acqua (-50%)', color: '#38b5cc', cardBg: '#8ce3f5', badge: 'assets/ui/gem_onda.png',
       moves: [
         { name: 'Getto d\'Acqua', power: 19, role: 'fast', chargeGain: 1 },
         { name: 'Marea', power: 21, role: 'tactic', bonus: 'shield', desc: 'Scudo' },
@@ -356,8 +390,8 @@
 
   // ---- ASSET PRELOADER (progress-tracked, never blocks on a broken file) ----
   const IMG = {};
-  // Battle-only & optional v5 art streams in the background so loading overlay never stalls
-  const isDeferredAsset = (key) => /(_battle$|^arena_|^vfx_|aether|^gem_)/.test(key);
+  // Battle-only & optional v5/v5.1 art streams in the background so loading overlay never stalls
+  const isDeferredAsset = (key) => /(_battle$|^arena_|^vfx_|aether|^gem_|^prop_(house|tree)_(emerald|sakura|amber|moonfjord|aether)$)/.test(key);
   const loadStats = { core: 0, coreDone: 0, total: 0, done: 0, failed: 0 };
   const loadImg = (key, src) => {
     const im = new Image();
@@ -430,6 +464,11 @@
    'chest_normal', 'chest_legendary', 'chest_mythic',
    'prop_fountain'].forEach((p) => loadImg(`prop_${p}`, `assets/props/${p}.png`));
   ['prop_island_emerald', 'prop_island_sakura', 'prop_island_amber', 'prop_island_moonfjord', 'prop_island_aether'].forEach((p) => loadImg(p, `assets/props/${p}.png`));
+  // Optional v5.1 planet-themed houses & trees (safe fallback to classic village houses & oak/pine/blossom!)
+  ['emerald', 'sakura', 'amber', 'moonfjord', 'aether'].forEach((pid) => {
+    loadImg(`prop_house_${pid}`, `assets/props/prop_house_${pid}.png`);
+    loadImg(`prop_tree_${pid}`, `assets/props/prop_tree_${pid}.png`);
+  });
 
   ['rival_lampo', 'rival_braci', 'rival_rovo', 'rival_brina', 'rival_onda',
    'hero_back_maschile', 'hero_back_femminile', 'hero_back_neutro',
@@ -535,6 +574,11 @@
     trees: [],
     bushes: [],
     houses: [],
+    districts: [],
+    decorHouses: [],
+    lamps: [],
+    currentDistrictId: null,
+    districtBanner: null,
     landmarks: [],
     bots: [],
     pickups: [],
@@ -608,6 +652,18 @@
   const powerById = (id) => POWER_LIST.find((p) => p.id === id) || POWER_LIST[0];
   const skinById = (id) => SKINS.find((s) => s.id === id) || SKINS[0];
   const heroVoicePitch = () => (game.selectedGender === 'maschile' ? 0.86 : (game.selectedGender === 'femminile' ? 1.08 : 0.97));
+  const SKIN_VOICE_PITCH = Object.freeze({ laguna: 0.98, papavero: 0.85, salvia: 0.92, miele: 1.12, lilla: 1.04 });
+  function playHeroVoice(skinId = game.selectedSkin, fallbackKey = 'start') {
+    const id = skinId || game.selectedSkin || 'laguna';
+    if (typeof SFX.heroVoice === 'function') {
+      try {
+        const played = SFX.heroVoice(id);
+        if (played !== false) return;
+      } catch (e) { /* fallback below */ }
+    }
+    const basePitch = SKIN_VOICE_PITCH[id] || 1.0;
+    SFX.voice(fallbackKey, clamp(basePitch * (heroVoicePitch() / 0.97), 0.72, 1.35), 0.9);
+  }
   const rivalVoicePitch = (bot) => 0.84 + ((bot?.name?.charCodeAt(0) || 65) % 7) * 0.045;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -698,14 +754,15 @@
     const dr = inMatch ? pl.dragon : null;
     const drDmg = (dr && dr.state === 'hatched') ? Math.round((12 + dr.level * 4) * (dr.resonant ? 1.15 : 1)) : 0;
 
+    const st = inMatch ? (pl.stats || computeBaseHeroStats(affId, game.selectedHeight)) : computeBaseHeroStats(affId, game.selectedHeight);
     $('#codexSummary').innerHTML = inMatch ? `
       <div class="codex-stat highlight"><small>AFFINITÀ (${powerById(affId).name.toUpperCase()})</small><strong>+15% danno · ${totalGems(pl.gems)}♦ totali</strong></div>
+      <div class="codex-stat"><small>STATISTICHE LIVE</small><strong>⚔${st.atk} · 🛡${st.def} · ✨${st.mag}</strong></div>
       <div class="codex-stat"><small>MOSSE IMPARATE</small><strong>${(pl.moves || []).length} / 4 (Case: 2♦/3♦)</strong></div>
-      <div class="codex-stat"><small>ARMA EQUIPAGGIATA</small><strong>${wep ? `${wep.icon} +${wep.atk} PT` : 'Nessuna (apri Bauli!)'}</strong></div>
-      <div class="codex-stat"><small>5 DRAGHI UNICI (${countLivingDragons()}/5)</small><strong>${drDmg ? `🐉 +${drDmg} PT${dr.resonant ? ' ✨+15%' : ''}` : (dr ? `🥚 Obelisco (${getObeliskSummonCost()}♦)` : '5 Uova nei Bauli')}</strong></div>
+      <div class="codex-stat"><small>ARMA &amp; DRAGHI (${countLivingDragons()}/5)</small><strong>${wep ? `${wep.icon}+${wep.atk}` : '—'} · ${drDmg ? `🐉+${drDmg}${dr.resonant ? '✨' : ''}` : (dr ? `🥚${getObeliskSummonCost()}♦` : '5 Uova')}</strong></div>
     ` : `
       <div class="codex-stat highlight"><small>AFFINITÀ MAGO</small><strong>+15% sulle tue mosse</strong></div>
-      <div class="codex-stat"><small>CASE &amp; MAESTRI</small><strong>Impara 2♦ · Evolvi 3♦</strong></div>
+      <div class="codex-stat"><small>CRESCITA IN PARTITA</small><strong>+12 Mossa · +16 Evoluzione</strong></div>
       <div class="codex-stat"><small>COSTO IN DUELLO</small><strong>1♦ Base · 2♦ Av. · 3♦ Sup.</strong></div>
       <div class="codex-stat"><small>5 DRAGHI ALL'OBELISCO</small><strong>3♦ → 5♦ → 8♦ (+15% Ris.)</strong></div>
     `;
@@ -749,21 +806,36 @@
     $('#codexOverlay').hidden = true;
   }
 
+  // 3 Core Characteristics ONLY (ATTACCO, DIFESA, MAGIA — realistic low starting values that grow +12/+16 in match!)
   const ELEMENT_STAGE_META = Object.freeze({
-    lampo: { title: 'Mago dell\'Etere', dragonDefault: 'emerald',   stats: { atk: 88, mag: 82, def: 64, agi: 94 } },
-    braci: { title: 'Mago del Fuoco',   dragonDefault: 'amber',     stats: { atk: 94, mag: 90, def: 66, agi: 76 } },
-    rovo:  { title: 'Mago della Terra', dragonDefault: 'emerald',   stats: { atk: 78, mag: 86, def: 84, agi: 78 } },
-    brina: { title: 'Mago dell\'Aria',  dragonDefault: 'moonfjord', stats: { atk: 80, mag: 88, def: 90, agi: 70 } },
-    onda:  { title: 'Mago dell\'Acqua', dragonDefault: 'sakura',    stats: { atk: 82, mag: 84, def: 86, agi: 82 } }
+    lampo: { title: 'Mago dell\'Etere', dragonDefault: 'aether',    stats: { atk: 30, def: 22, mag: 32 } },
+    braci: { title: 'Mago del Fuoco',   dragonDefault: 'amber',     stats: { atk: 32, def: 24, mag: 30 } },
+    rovo:  { title: 'Mago della Terra', dragonDefault: 'emerald',   stats: { atk: 26, def: 30, mag: 26 } },
+    brina: { title: 'Mago dell\'Aria',  dragonDefault: 'moonfjord', stats: { atk: 27, def: 28, mag: 29 } },
+    onda:  { title: 'Mago dell\'Acqua', dragonDefault: 'sakura',    stats: { atk: 25, def: 29, mag: 30 } }
   });
+
+  function computeBaseHeroStats(powerId, heightId = 'medio') {
+    const meta = ELEMENT_STAGE_META[powerId] || ELEMENT_STAGE_META.lampo;
+    const hMod = heightId === 'basso'
+      ? { atk: -2, def: -2, mag: 4 }
+      : heightId === 'alto'
+        ? { atk: 2, def: 2, mag: -2 }
+        : { atk: 0, def: 0, mag: 0 };
+    return {
+      atk: clamp(meta.stats.atk + hMod.atk, 20, 40),
+      def: clamp(meta.stats.def + hMod.def, 20, 40),
+      mag: clamp(meta.stats.mag + hMod.mag, 20, 40)
+    };
+  }
 
   const PLANET_UI_META = Object.freeze({
     random:    { icon: '🎲', label: 'Casuale · 5 Pianeti' },
-    emerald:   { icon: '🌿', label: 'Smeraldo · Terra' },
-    sakura:    { icon: '🌸', label: 'Sakura · Acqua' },
-    amber:     { icon: '🌅', label: 'Ambra · Fuoco' },
-    moonfjord: { icon: '✨', label: 'Fiordi · Aria' },
-    aether:    { icon: '🌌', label: 'Astrali · Etere' }
+    emerald:   { icon: '🌿', label: 'Gaia · Terra' },
+    sakura:    { icon: '🌸', label: 'Mizuki · Acqua' },
+    amber:     { icon: '🌅', label: 'Ignis · Fuoco' },
+    moonfjord: { icon: '✨', label: 'Ventus · Aria' },
+    aether:    { icon: '🌌', label: 'Astra · Etere' }
   });
 
   function updateHeroPreview(animatePop = false) {
@@ -771,11 +843,8 @@
     const sk = skinById(game.selectedSkin);
     const meta = ELEMENT_STAGE_META[pw.id] || ELEMENT_STAGE_META.lampo;
     const hObj = HEIGHTS.find((h) => h.id === game.selectedHeight) || HEIGHTS[1];
-    const hMod = game.selectedHeight === 'basso'
-      ? { atk: -2, mag: 2, def: -4, agi: 10, scale: 0.94 }
-      : game.selectedHeight === 'alto'
-        ? { atk: 6, mag: 0, def: 8, agi: -6, scale: 1.07 }
-        : { atk: 2, mag: 2, def: 2, agi: 2, scale: 1.0 };
+    const baseSt = computeBaseHeroStats(pw.id, game.selectedHeight);
+    const hScale = game.selectedHeight === 'basso' ? 0.94 : (game.selectedHeight === 'alto' ? 1.07 : 1.0);
 
     const dragonStyle = game.selectedIslandStyle && game.selectedIslandStyle !== 'random'
       ? game.selectedIslandStyle
@@ -793,12 +862,12 @@
     const title = $('#stageRoleTitle');
     if (title) title.textContent = `${sk.name} · Affinità ${pw.name} +15%`;
     const desc = $('#stageHeroDesc');
-    if (desc) desc.textContent = `${pw.trait} · ${sk.title || meta.title}`;
+    if (desc) desc.textContent = `Crescono in partita sbloccando le 3 mosse · ${pw.trait}`;
 
     const backImg = $('#stageHeroBack');
     if (backImg) {
       backImg.src = `assets/characters/hero_back_${game.selectedGender}.png`;
-      backImg.style.transform = `scale(${hMod.scale})`;
+      backImg.style.transform = `scale(${hScale})`;
     }
     const previewImg = $('#heroPreviewImg');
     if (previewImg) {
@@ -812,7 +881,7 @@
         };
         previewImg.src = lobbySrc;
       }
-      previewImg.style.setProperty('--hero-scale', String(hMod.scale));
+      previewImg.style.setProperty('--hero-scale', String(hScale));
       if (animatePop) {
         previewImg.classList.remove('hero-pop');
         void previewImg.offsetWidth;
@@ -830,17 +899,21 @@
     const statsEl = $('#stageStats');
     if (statsEl) {
       const rows = [
-        { label: 'ATTACCO', val: clamp(meta.stats.atk + hMod.atk, 30, 99) },
-        { label: 'MAGIA',   val: clamp(meta.stats.mag + hMod.mag, 30, 99) },
-        { label: 'DIFESA',  val: clamp(meta.stats.def + hMod.def, 30, 99) },
-        { label: 'AGILITÀ', val: clamp(meta.stats.agi + hMod.agi, 30, 99) }
+        { label: 'ATTACCO', val: baseSt.atk },
+        { label: 'DIFESA',  val: baseSt.def },
+        { label: 'MAGIA',   val: baseSt.mag }
       ];
       statsEl.innerHTML = rows.map((r) => `
         <div class="stat-bar-row">
-          <span>${r.label}</span>
-          <div class="stat-bar-track"><span class="stat-bar-fill" style="width:${r.val}%"></span></div>
-          <b>${r.val}</b>
+          <div class="stat-bar-head"><span>${r.label}</span><b>${r.val}</b></div>
+          <div class="stat-bar-track"><span class="stat-bar-fill" style="width:${clamp(Math.round((r.val / 60) * 100), 22, 100)}%"></span></div>
         </div>`).join('');
+    }
+    const lobbyGems = $('#lobbyGemPicker');
+    if (lobbyGems) {
+      lobbyGems.querySelectorAll('[data-lobby-power]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.lobbyPower === pw.id));
+      });
     }
 
     // Sync Brawl Stars bottom dock cards
@@ -893,7 +966,7 @@
       });
     }
 
-    // Brawl Stars Left/Right Character Switch Arrows
+    // Brawl Stars Left/Right Character Switch Arrows (+ Unique Character Voice!)
     const cycleSkin = (dir) => {
       const idx = Math.max(0, SKINS.findIndex((s) => s.id === game.selectedSkin));
       const next = SKINS[(idx + dir + SKINS.length) % SKINS.length];
@@ -901,6 +974,7 @@
       game.selectedSkin = next.id;
       $('#skinPicker').querySelectorAll('[data-skin]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skin === next.id)));
       updateHeroPreview(true);
+      playHeroVoice(next.id, 'start');
     };
     $('#heroPrevBtn')?.addEventListener('click', () => cycleSkin(-1));
     $('#heroNextBtn')?.addEventListener('click', () => cycleSkin(1));
@@ -927,6 +1001,7 @@
       game.selectedSkin = btn.dataset.skin;
       $('#skinPicker').querySelectorAll('[data-skin]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       updateHeroPreview(true);
+      playHeroVoice(game.selectedSkin, 'start');
     });
 
     const buildPills = (id, list, attr, key) => {
@@ -970,16 +1045,24 @@
       $('#powerPicker').querySelectorAll('[data-power]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       updateHeroPreview();
     });
+    $('#lobbyGemPicker')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lobby-power]');
+      if (!btn) return;
+      SFX.uiClick();
+      game.selectedPower = btn.dataset.lobbyPower;
+      $('#powerPicker').querySelectorAll('[data-power]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.power === game.selectedPower)));
+      updateHeroPreview();
+    });
 
     const islPicker = $('#islandPicker');
     if (islPicker) {
       const opts = [
         { id: 'random',    icon: '🎲', label: 'Casuale' },
-        { id: 'emerald',   icon: '🌿', label: 'Smeraldo' },
-        { id: 'sakura',    icon: '🌸', label: 'Sakura' },
-        { id: 'amber',     icon: '🌅', label: 'Ambra' },
-        { id: 'moonfjord', icon: '✨', label: 'Fiordi' },
-        { id: 'aether',    icon: '🌌', label: 'Astrali' }
+        { id: 'emerald',   icon: '🌿', label: 'Gaia' },
+        { id: 'sakura',    icon: '🌸', label: 'Mizuki' },
+        { id: 'amber',     icon: '🌅', label: 'Ignis' },
+        { id: 'moonfjord', icon: '✨', label: 'Ventus' },
+        { id: 'aether',    icon: '🌌', label: 'Astra' }
       ];
       islPicker.innerHTML = opts.map((it) => `
         <button type="button" class="island-option" data-island="${it.id}" aria-pressed="${game.selectedIslandStyle === it.id}">
@@ -1008,7 +1091,11 @@
   }
 
   function insideHouse(x, y, pad = 0) {
-    return game.houses.some((h) =>
+    if (game.houses.some((h) =>
+      x + pad > h.x - h.w / 2 && x - pad < h.x + h.w / 2 &&
+      y + pad > h.y - h.h / 2 && y - pad < h.y + h.h / 2
+    )) return true;
+    return (game.decorHouses || []).some((h) =>
       x + pad > h.x - h.w / 2 && x - pad < h.x + h.w / 2 &&
       y + pad > h.y - h.h / 2 && y - pad < h.y + h.h / 2
     );
@@ -1042,7 +1129,7 @@
     const MAP_CX = Math.floor(COLS / 2);
     const MAP_CY = Math.floor(ROWS / 2);
 
-    // 1. Pick 1 of 4 distinct Island Geographies (supports lobby selection OR random per match!)
+    // 1. Pick 1 of 5 distinct Elemental Planets (supports lobby selection OR random per match!)
     const chosenStyle = game.selectedIslandStyle && game.selectedIslandStyle !== 'random'
       ? ISLAND_STYLES.find((s) => s.id === game.selectedIslandStyle)
       : null;
@@ -1057,256 +1144,315 @@
     game.bushOccupant = new Map();
     game.freeDragons = [];
     game.dragonRegistry = [];
+    game.districts = [];
+    game.decorHouses = [];
+    game.lamps = [];
+    game.currentDistrictId = null;
+    game.districtBanner = null;
 
-    // 2. Organic Non-Square Island Silhouette (128×96, 6-8+ tiles of open ocean on all 4 sides!)
-    const marginX = 7;
-    const marginY = 6;
-    const rxBase = style.geo === 'peninsulas'
-      ? randBetween(49.5, 53.5)
-      : (style.geo === 'twinfjord' ? randBetween(50.0, 53.5) : randBetween(46.5, 51.0));
-    const ryBase = style.geo === 'peninsulas'
-      ? randBetween(33.5, 36.5)
-      : (style.geo === 'twinfjord' ? randBetween(33.5, 36.5) : randBetween(32.5, 36.0));
-    const rotAngle = randBetween(-0.42, 0.42);
-    const cosR = Math.cos(rotAngle), sinR = Math.sin(rotAngle);
-
-    let harmonics;
-    const coves = [];
-    const mainCoveAng = randBetween(0, Math.PI * 2);
-
-    if (style.geo === 'peninsulas') {
-      // 🌅 PENISOLE D'AMBRA: 3-4 elongated golden peninsulas separated by deep golden bays!
-      const penCount = game.rng() < 0.5 ? 3 : 4;
-      const penPh = randBetween(0, Math.PI * 2);
-      harmonics = [
-        { k: penCount, amp: randBetween(0.20, 0.26), ph: penPh },
-        { k: 2, amp: randBetween(0.06, 0.12), ph: randBetween(0, Math.PI * 2) },
-        { k: penCount + 2, amp: randBetween(0.05, 0.09), ph: randBetween(0, Math.PI * 2) },
-        { k: 7, amp: randBetween(0.025, 0.045), ph: randBetween(0, Math.PI * 2) }
-      ];
-      for (let i = 0; i < penCount; i++) {
-        const valleyAng = (i * Math.PI * 2 - penPh - Math.PI / 2) / penCount;
-        coves.push({ ang: valleyAng, depth: randBetween(0.18, 0.28), width: randBetween(0.24, 0.34) });
-      }
-    } else if (style.geo === 'atoll') {
-      // 🌸 ARCIPELAGO ATOLLO SAKURA: sweeping crescent lagoon + outer coral arms!
-      harmonics = [
-        { k: 2, amp: randBetween(0.06, 0.12), ph: randBetween(0, Math.PI * 2) },
-        { k: 3, amp: randBetween(0.08, 0.14), ph: randBetween(0, Math.PI * 2) },
-        { k: 4, amp: randBetween(0.05, 0.09), ph: randBetween(0, Math.PI * 2) },
-        { k: 5, amp: randBetween(0.03, 0.07), ph: randBetween(0, Math.PI * 2) }
-      ];
-      coves.push({ ang: mainCoveAng, depth: randBetween(0.42, 0.54), width: randBetween(0.62, 0.78) });
-      coves.push({ ang: mainCoveAng + randBetween(2.3, 3.8), depth: randBetween(0.18, 0.28), width: randBetween(0.32, 0.44) });
-    } else if (style.geo === 'twinfjord') {
-      // ✨ FIORDI GEMELLI DI LUNA: jagged Nordic coastline surrounding Twin Landmasses!
-      harmonics = [
-        { k: 2, amp: randBetween(0.08, 0.14), ph: randBetween(0, Math.PI * 2) },
-        { k: 3, amp: randBetween(0.07, 0.13), ph: randBetween(0, Math.PI * 2) },
-        { k: 5, amp: randBetween(0.05, 0.09), ph: randBetween(0, Math.PI * 2) },
-        { k: 7, amp: randBetween(0.045, 0.075), ph: randBetween(0, Math.PI * 2) }
-      ];
-      coves.push({ ang: mainCoveAng, depth: randBetween(0.26, 0.36), width: randBetween(0.22, 0.30) });
-      coves.push({ ang: mainCoveAng + randBetween(2.2, 3.9), depth: randBetween(0.24, 0.34), width: randBetween(0.22, 0.30) });
-    } else {
-      // 🌿 GRANDE CONTINENTE SMERALDO: grand lush multi-lobe continent!
-      harmonics = [
-        { k: 2, amp: randBetween(0.07, 0.13), ph: randBetween(0, Math.PI * 2) },
-        { k: 3, amp: randBetween(0.09, 0.15), ph: randBetween(0, Math.PI * 2) },
-        { k: 4, amp: randBetween(0.05, 0.10), ph: randBetween(0, Math.PI * 2) },
-        { k: 5, amp: randBetween(0.04, 0.08), ph: randBetween(0, Math.PI * 2) },
-        { k: 7, amp: randBetween(0.02, 0.045), ph: randBetween(0, Math.PI * 2) }
-      ];
-      const coveCount = game.rng() < 0.65 ? 2 : 1;
-      for (let i = 0; i < coveCount; i++) {
-        coves.push({
-          ang: mainCoveAng + i * randBetween(2.3, 3.8),
-          depth: randBetween(0.20, 0.32),
-          width: randBetween(0.32, 0.46)
-        });
-      }
-    }
-
-    const warpSalt = randBetween(10, 900);
+    const isSeaBorder = style.borderType === 'sea';
+    const marginX = isSeaBorder ? 7 : 5;
+    const marginY = isSeaBorder ? 6 : 4;
     const landMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+    const waterMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+    const borderMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
     const bridgeMask = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
     const riverMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
-    const fjordMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+    const warpSalt = randBetween(10, 900);
 
-    if (style.geo === 'astral') {
-      // 🌌 ISOLE ASTRALI (5° Pianeta · Etere): 3 distinct organic Astral Islands connected by 3 wide runic stepping-stone bridges!
-      const astralBaseAng = randBetween(0, Math.PI * 2);
-      const triNodes = [
-        { cx: MAP_CX + Math.round(Math.cos(astralBaseAng) * 24), cy: MAP_CY + Math.round(Math.sin(astralBaseAng) * 16), rx: randBetween(19, 22), ry: randBetween(14, 17), ph: randBetween(0, 6.28) },
-        { cx: MAP_CX + Math.round(Math.cos(astralBaseAng + 2.1) * 26), cy: MAP_CY + Math.round(Math.sin(astralBaseAng + 2.1) * 18), rx: randBetween(17, 20), ry: randBetween(13, 16), ph: randBetween(0, 6.28) },
-        { cx: MAP_CX + Math.round(Math.cos(astralBaseAng + 4.2) * 26), cy: MAP_CY + Math.round(Math.sin(astralBaseAng + 4.2) * 18), rx: randBetween(17, 20), ry: randBetween(13, 16), ph: randBetween(0, 6.28) }
-      ].map((n) => ({
-        ...n,
-        cx: clamp(n.cx, 24, COLS - 25),
-        cy: clamp(n.cy, 20, ROWS - 21)
-      }));
-      for (const nd of triNodes) {
-        for (let y = marginY; y < ROWS - marginY; y++) {
-          for (let x = marginX; x < COLS - marginX; x++) {
-            const ang = Math.atan2(y - nd.cy, x - nd.cx);
-            const wob = 1 + Math.sin(ang * 3 + nd.ph) * 0.14 + Math.cos(ang * 5 - nd.ph) * 0.07;
-            const d = ((x - nd.cx) / (nd.rx * wob)) ** 2 + ((y - nd.cy) / (nd.ry * wob)) ** 2;
-            if (d <= 1.0) landMask[y][x] = true;
-          }
-        }
-      }
-      // Connect all 3 Astral Islands with 3 wide runic stepping-stone bridges!
-      const pairs = [[0, 1], [1, 2], [2, 0]];
-      for (const [ia, ib] of pairs) {
-        const A = triNodes[ia], B = triNodes[ib];
-        const steps = Math.ceil(Math.hypot(B.cx - A.cx, B.cy - A.cy) * 2.2);
-        const horiz = Math.abs(B.cx - A.cx) >= Math.abs(B.cy - A.cy);
-        for (let s = 0; s <= steps; s++) {
-          const t = s / steps;
-          const bx = Math.round(A.cx + (B.cx - A.cx) * t);
-          const by = Math.round(A.cy + (B.cy - A.cy) * t);
-          for (let wOff = -1; wOff <= 1; wOff++) {
-            const tx = horiz ? bx : bx + wOff;
-            const ty = horiz ? by + wOff : by;
-            if (tx < marginX + 1 || tx >= COLS - marginX - 1 || ty < marginY + 1 || ty >= ROWS - marginY - 1) continue;
-            if (!landMask[ty][tx]) bridgeMask[ty][tx] = 'tile_stepping_stones';
-          }
-        }
-      }
-      // Keep primary astral node for Obelisk placement below
-      game._astralMain = triNodes[0];
-    } else {
-      for (let y = 0; y < ROWS; y++) {
-        for (let x = 0; x < COLS; x++) {
-          // Keep open ocean around all 4 map borders (6-8+ tiles of sea!)
-          if (x < marginX || x >= COLS - marginX || y < marginY || y >= ROWS - marginY) continue;
-          const ox = x - MAP_CX, oy = y - MAP_CY;
-          const rx = (ox * cosR - oy * sinR) / rxBase;
-          const ry = (ox * sinR + oy * cosR) / ryBase;
-          const rNorm = Math.hypot(rx, ry);
-          const theta = Math.atan2(ry, rx);
-
-          let targetR = 1.0;
-          for (const h of harmonics) targetR += h.amp * Math.sin(h.k * theta + h.ph);
-          for (const cv of coves) {
-            const da = angleDiff(theta, cv.ang);
-            targetR -= cv.depth * Math.exp(-((da / cv.width) ** 2));
-          }
-          const w1 = Math.sin(x * 0.17 + warpSalt) * Math.cos(y * 0.16 - warpSalt * 0.6);
-          const w2 = Math.sin((x + y) * 0.11 + warpSalt * 1.3);
-          const microWarp = (w1 * 0.038) + (w2 * 0.025);
-          targetR = clamp(targetR + microWarp, 0.50, 1.18);
-
-          const edgeX = Math.min(x - marginX, (COLS - 1 - marginX) - x);
-          const edgeY = Math.min(y - marginY, (ROWS - 1 - marginY) - y);
-          const edgeFade = Math.min(1, Math.min(edgeX, edgeY) / 4.2);
-          if (rNorm <= targetR * (0.72 + 0.28 * edgeFade)) {
-            landMask[y][x] = true;
-          }
-        }
-      }
+    // 2. Build Planetary Silhouette (Sea-bordered ONLY on Mizuki/Sakura; Mountain/Canyon/Rift/Plateau borders on the other 4 planets!)
+    const rxBase = isSeaBorder ? randBetween(49.0, 52.5) : randBetween(55.0, 58.0);
+    const ryBase = isSeaBorder ? randBetween(33.5, 36.5) : randBetween(39.0, 41.5);
+    const rotAngle = randBetween(-0.28, 0.28);
+    const cosR = Math.cos(rotAngle), sinR = Math.sin(rotAngle);
+    const harmonics = isSeaBorder
+      ? [
+          { k: 2, amp: randBetween(0.05, 0.10), ph: randBetween(0, Math.PI * 2) },
+          { k: 3, amp: randBetween(0.07, 0.12), ph: randBetween(0, Math.PI * 2) },
+          { k: 4, amp: randBetween(0.04, 0.08), ph: randBetween(0, Math.PI * 2) }
+        ]
+      : [
+          { k: 2, amp: randBetween(0.03, 0.06), ph: randBetween(0, Math.PI * 2) },
+          { k: 3, amp: randBetween(0.04, 0.07), ph: randBetween(0, Math.PI * 2) },
+          { k: 5, amp: randBetween(0.025, 0.05), ph: randBetween(0, Math.PI * 2) }
+        ];
+    const coves = [];
+    const mainCoveAng = randBetween(0, Math.PI * 2);
+    if (isSeaBorder) {
+      coves.push({ ang: mainCoveAng, depth: randBetween(0.28, 0.38), width: randBetween(0.46, 0.62) });
+      coves.push({ ang: mainCoveAng + randBetween(2.3, 3.8), depth: randBetween(0.14, 0.22), width: randBetween(0.28, 0.40) });
     }
 
-    // 2A. ✨ FIORDI GEMELLI DI LUNA: Carve navigable central fjord splitting the island into TWO Twin Lands + 2 sturdy bridges!
-    let fjordVertical = true;
-    let fjordFreq = 0.09, fjordAmp = 4.2, fjordPhase = 0;
-    const fjordCenterAt = (coord) => (fjordVertical ? MAP_CX : MAP_CY) + Math.sin(coord * fjordFreq + fjordPhase) * fjordAmp;
-    if (style.twinFjord) {
-      fjordVertical = game.rng() < 0.68;
-      fjordFreq = randBetween(0.075, 0.115);
-      fjordAmp = randBetween(3.0, 4.8);
-      fjordPhase = randBetween(0, Math.PI * 2);
-      const halfW = randBetween(2.6, 3.3);
-      for (let y = marginY; y < ROWS - marginY; y++) {
-        for (let x = marginX; x < COLS - marginX; x++) {
-          const dChan = fjordVertical ? Math.abs(x - fjordCenterAt(y)) : Math.abs(y - fjordCenterAt(x));
-          if (dChan <= halfW) {
-            landMask[y][x] = false;
-            fjordMask[y][x] = true;
-          }
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        if (x < marginX || x >= COLS - marginX || y < marginY || y >= ROWS - marginY) {
+          if (isSeaBorder) waterMask[y][x] = true;
+          else borderMask[y][x] = true;
+          continue;
         }
-      }
-    }
+        const ox = x - MAP_CX, oy = y - MAP_CY;
+        const rx = (ox * cosR - oy * sinR) / rxBase;
+        const ry = (ox * sinR + oy * cosR) / ryBase;
+        const rNorm = Math.hypot(rx, ry);
+        const theta = Math.atan2(ry, rx);
 
-    // 2B. Dynamic Central Obelisk Placement! "Il centro cambia in base a dove l'obelisco è piazzato."
-    let obTx = MAP_CX;
-    let obTy = MAP_CY;
-    if (style.geo === 'astral' && game._astralMain) {
-      obTx = game._astralMain.cx;
-      obTy = game._astralMain.cy;
-    } else if (style.twinFjord) {
-      const twinSide = game.rng() < 0.5 ? -1 : 1;
-      for (let attempt = 0; attempt < 16; attempt++) {
-        let candX, candY;
-        if (fjordVertical) {
-          candY = clamp(Math.round(MAP_CY + randBetween(-14, 14)), 20, ROWS - 21);
-          const chanX = fjordCenterAt(candY);
-          candX = clamp(Math.round(chanX + twinSide * randBetween(16, 24)), 24, COLS - 25);
+        let targetR = 1.0;
+        for (const h of harmonics) targetR += h.amp * Math.sin(h.k * theta + h.ph);
+        for (const cv of coves) {
+          const da = angleDiff(theta, cv.ang);
+          targetR -= cv.depth * Math.exp(-((da / cv.width) ** 2));
+        }
+        const w1 = Math.sin(x * 0.16 + warpSalt) * Math.cos(y * 0.15 - warpSalt * 0.6);
+        const w2 = Math.sin((x + y) * 0.10 + warpSalt * 1.3);
+        const microWarp = (w1 * 0.032) + (w2 * 0.022);
+        targetR = clamp(targetR + microWarp, isSeaBorder ? 0.56 : 0.84, 1.16);
+
+        const edgeX = Math.min(x - marginX, (COLS - 1 - marginX) - x);
+        const edgeY = Math.min(y - marginY, (ROWS - 1 - marginY) - y);
+        const edgeFade = Math.min(1, Math.min(edgeX, edgeY) / 3.8);
+        if (rNorm <= targetR * (isSeaBorder ? (0.74 + 0.26 * edgeFade) : (0.86 + 0.14 * edgeFade))) {
+          landMask[y][x] = true;
+        } else if (isSeaBorder) {
+          waterMask[y][x] = true;
         } else {
-          candX = clamp(Math.round(MAP_CX + randBetween(-20, 20)), 24, COLS - 25);
-          const chanY = fjordCenterAt(candX);
-          candY = clamp(Math.round(chanY + twinSide * randBetween(14, 20)), 20, ROWS - 21);
+          borderMask[y][x] = true;
         }
-        obTx = candX;
-        obTy = candY;
-        if (landMask[candY]?.[candX]) break;
-      }
-    } else {
-      for (let attempt = 0; attempt < 18; attempt++) {
-        const obAng = randBetween(0, Math.PI * 2);
-        const obDist = randBetween(10.0, 20.0);
-        const offX = clamp(Math.round(Math.cos(obAng) * obDist * 1.15), -22, 22);
-        const offY = clamp(Math.round(Math.sin(obAng) * obDist * 0.78), -14, 14);
-        const candX = clamp(MAP_CX + offX, 24, COLS - 25);
-        const candY = clamp(MAP_CY + offY, 20, ROWS - 21);
-        obTx = candX;
-        obTy = candY;
-        if (landMask[candY]?.[candX]) break;
       }
     }
 
-    // Blend a comfortable organic land core (~11 tiles) around the Obelisk so Plaza & 4 Refuges sit cleanly on dry land!
-    const obCorePhase = randBetween(0, Math.PI * 2);
-    for (let y = Math.max(marginY + 1, obTy - 13); y <= Math.min(ROWS - marginY - 2, obTy + 13); y++) {
-      for (let x = Math.max(marginX + 1, obTx - 13); x <= Math.min(COLS - marginX - 2, obTx + 13); x++) {
-        if (style.twinFjord && fjordMask[y][x]) continue;
-        const dOb = Math.hypot(x - obTx, y - obTy);
-        const angOb = Math.atan2(y - obTy, x - obTx);
-        const coreR = 10.9 + Math.sin(angOb * 3 + obCorePhase) * 0.85 + Math.cos(angOb * 5 - obCorePhase) * 0.45;
-        if (dOb <= coreR) landMask[y][x] = true;
-      }
-    }
-
-    // Build 2 sturdy 3-tile-wide wooden bridges connecting the Twin Lands across the central fjord!
-    if (style.twinFjord) {
-      const spanMin = fjordVertical ? marginY + 12 : marginX + 14;
-      const spanMax = fjordVertical ? ROWS - marginY - 12 : COLS - marginX - 14;
-      const targets = [
-        Math.round(spanMin + (spanMax - spanMin) * randBetween(0.26, 0.36)),
-        Math.round(spanMin + (spanMax - spanMin) * randBetween(0.64, 0.74))
-      ];
-      for (const mainCoord of targets) {
-        const bKey = fjordVertical ? 'tile_bridge_h' : 'tile_bridge_v';
-        const cPos = Math.round(fjordCenterAt(mainCoord));
-        // Bridge 3 tiles wide across the fjord + ensure solid land anchor on both banks!
-        for (let wOff = -1; wOff <= 1; wOff++) {
-          const coord = mainCoord + wOff;
-          for (let d = -6; d <= 6; d++) {
-            const tx = fjordVertical ? cPos + d : coord;
-            const ty = fjordVertical ? coord : cPos + d;
-            if (tx < marginX + 1 || tx >= COLS - marginX - 1 || ty < marginY + 1 || ty >= ROWS - marginY - 1) continue;
-            if (Math.abs(d) >= 5) {
-              landMask[ty][tx] = true;
-              fjordMask[ty][tx] = false;
-            } else if (!landMask[ty][tx]) {
-              bridgeMask[ty][tx] = bKey;
-            }
+    // Helper to carve an organic inland lake / thermal pool / ether lagoon
+    const carveLake = (cx, cy, rx, ry, salt = 1) => {
+      const ph = randBetween(0, Math.PI * 2);
+      for (let y = Math.max(marginY + 2, Math.floor(cy - ry - 2)); y <= Math.min(ROWS - marginY - 3, Math.ceil(cy + ry + 2)); y++) {
+        for (let x = Math.max(marginX + 2, Math.floor(cx - rx - 2)); x <= Math.min(COLS - marginX - 3, Math.ceil(cx + rx + 2)); x++) {
+          if (borderMask[y][x]) continue;
+          const a = Math.atan2(y - cy, x - cx);
+          const wob = 1 + Math.sin(a * 3 + ph) * 0.14 + Math.cos(a * 5 - ph * salt) * 0.07;
+          if (((x - cx) / (rx * wob)) ** 2 + ((y - cy) / (ry * wob)) ** 2 <= 1.0) {
+            landMask[y][x] = false;
+            waterMask[y][x] = true;
           }
         }
       }
+    };
+
+    // Helper to ensure solid dry land patch around key landmarks & districts
+    const ensureDryCore = (cx, cy, rad) => {
+      const ph = randBetween(0, Math.PI * 2);
+      for (let y = Math.max(marginY + 1, Math.floor(cy - rad - 2)); y <= Math.min(ROWS - marginY - 2, Math.ceil(cy + rad + 2)); y++) {
+        for (let x = Math.max(marginX + 1, Math.floor(cx - rad - 2)); x <= Math.min(COLS - marginX - 2, Math.ceil(cx + rad + 2)); x++) {
+          const d = Math.hypot(x - cx, y - cy);
+          const a = Math.atan2(y - cy, x - cx);
+          const rr = rad + Math.sin(a * 3 + ph) * 0.7;
+          if (d <= rr) {
+            landMask[y][x] = true;
+            waterMask[y][x] = false;
+            borderMask[y][x] = false;
+            riverMask[y][x] = false;
+          }
+        }
+      }
+    };
+
+    // 2A. Dynamic Central Obelisk Placement! "Il centro cambia in base a dove l'obelisco è piazzato."
+    const obAng = randBetween(0, Math.PI * 2);
+    const obDist = style.glacialLake ? randBetween(12, 17) : randBetween(6, 13);
+    let obTx = clamp(MAP_CX + Math.round(Math.cos(obAng) * obDist * 1.1), 34, COLS - 35);
+    let obTy = clamp(MAP_CY + Math.round(Math.sin(obAng) * obDist * 0.8), 26, ROWS - 27);
+    if (style.glacialLake && Math.hypot(obTx - MAP_CX, obTy - MAP_CY) < 12) {
+      obTx = clamp(MAP_CX + (game.rng() < 0.5 ? -16 : 16), 34, COLS - 35);
     }
 
-    // Update CENTER in place so the Sanctuary, 4 Refuges, Roads, Player Spawn & Safe Zone Circle all follow the Obelisk!
+    // 2B. Planet-Specific Interior Water Features (Lakes, Rivers, Thermal Pools, Ether Ponds, Glacial Lake!)
+    if (style.id === 'emerald') {
+      // 🌿 PIANETA GAIA: Emerald Lake + gentle curving stream on opposite side of Obelisk!
+      const lx = clamp(MAP_CX + (obTx >= MAP_CX ? -15 : 15) + randInt(7) - 3, 24, COLS - 25);
+      const ly = clamp(MAP_CY + (obTy >= MAP_CY ? -10 : 10) + randInt(5) - 2, 18, ROWS - 19);
+      carveLake(lx, ly, randBetween(10.5, 13.0), randBetween(7.2, 9.2), 1.3);
+      // Gentle river flowing across the continent from the lake
+      const horiz = game.rng() < 0.58;
+      const freq = randBetween(0.06, 0.095);
+      const amp = randBetween(2.2, 3.8);
+      const phase = randBetween(0, Math.PI * 2);
+      if (horiz) {
+        for (let x = marginX + 2; x < COLS - marginX - 2; x++) {
+          const ry = ly + Math.sin((x - lx) * freq + phase) * amp;
+          for (let dy = -1; dy <= 1; dy++) {
+            const ty = Math.round(ry + dy * 0.85);
+            if (ty <= marginY + 1 || ty >= ROWS - marginY - 2 || borderMask[ty][x]) continue;
+            if (Math.hypot(x - obTx, ty - obTy) <= 9.5) continue;
+            landMask[ty][x] = false;
+            waterMask[ty][x] = true;
+            riverMask[ty][x] = true;
+          }
+        }
+      } else {
+        for (let y = marginY + 2; y < ROWS - marginY - 2; y++) {
+          const rx = lx + Math.sin((y - ly) * freq + phase) * amp;
+          for (let dx = -1; dx <= 1; dx++) {
+            const tx = Math.round(rx + dx * 0.85);
+            if (tx <= marginX + 1 || tx >= COLS - marginX - 2 || borderMask[y][tx]) continue;
+            if (Math.hypot(tx - obTx, y - obTy) <= 9.5) continue;
+            landMask[y][tx] = false;
+            waterMask[y][tx] = true;
+            riverMask[y][tx] = true;
+          }
+        }
+      }
+    } else if (style.id === 'amber') {
+      // 🌅 PIANETA IGNIS: 3 Amber Thermal Pools / Volcanic Oasis Lagoons!
+      const poolAnchors = [
+        [MAP_CX - 18, MAP_CY + 4],
+        [MAP_CX + 17, MAP_CY - 6],
+        [MAP_CX + 2,  MAP_CY + 16]
+      ];
+      for (let pi = 0; pi < poolAnchors.length; pi++) {
+        const px = clamp(poolAnchors[pi][0] + randInt(9) - 4, 20, COLS - 21);
+        const py = clamp(poolAnchors[pi][1] + randInt(7) - 3, 16, ROWS - 17);
+        if (Math.hypot(px - obTx, py - obTy) < 12) continue;
+        carveLake(px, py, randBetween(6.8, 9.2), randBetween(4.8, 6.8), 1.1 + pi * 0.3);
+      }
+    } else if (style.id === 'aether') {
+      // 🌌 PIANETA ASTRA: 3 Luminous Ether Ponds with runic stepping-stone crossings!
+      const pondAnchors = [
+        [MAP_CX - 16, MAP_CY - 2],
+        [MAP_CX + 16, MAP_CY + 3],
+        [MAP_CX,      MAP_CY - 15]
+      ];
+      for (let pi = 0; pi < pondAnchors.length; pi++) {
+        const px = clamp(pondAnchors[pi][0] + randInt(7) - 3, 20, COLS - 21);
+        const py = clamp(pondAnchors[pi][1] + randInt(5) - 2, 16, ROWS - 17);
+        if (Math.hypot(px - obTx, py - obTy) < 12) continue;
+        carveLake(px, py, randBetween(7.5, 9.8), randBetween(5.4, 7.2), 1.2 + pi * 0.4);
+      }
+    } else if (style.id === 'moonfjord') {
+      // ✨ PIANETA VENTUS: Central Nordic Glacial Lake with 2 sturdy straight orthogonal bridges!
+      const glx = MAP_CX + randInt(5) - 2;
+      const gly = MAP_CY + randInt(5) - 2;
+      carveLake(glx, gly, randBetween(13.5, 16.5), randBetween(9.5, 11.5), 1.4);
+      // 2 Straight Orthogonal Bridges crossing the Glacial Lake cleanly!
+      for (let tx = glx - 18; tx <= glx + 18; tx++) {
+        if (tx < marginX + 2 || tx >= COLS - marginX - 2) continue;
+        for (const ty of [gly - 1, gly]) {
+          if (waterMask[ty]?.[tx]) bridgeMask[ty][tx] = 'tile_bridge_h';
+        }
+      }
+      for (let ty = gly - 13; ty <= gly + 13; ty++) {
+        if (ty < marginY + 2 || ty >= ROWS - marginY - 2) continue;
+        for (const tx of [glx - 1, glx]) {
+          if (waterMask[ty]?.[tx] && !bridgeMask[ty][tx]) bridgeMask[ty][tx] = 'tile_bridge_v';
+        }
+      }
+    }
+
+    // 2C. Position the 4 GTA / Vice City-Style Districts in 4 distinct quadrants across the Planet!
+    ensureDryCore(obTx, obTy, 8.8);
+    const quadOffsets = [
+      { qx: -1, qy: -1, doorSide: 'south' },
+      { qx:  1, qy: -1, doorSide: 'south' },
+      { qx: -1, qy:  1, doorSide: 'north' },
+      { qx:  1, qy:  1, doorSide: 'north' }
+    ];
+    const distMeta = style.districts || ISLAND_STYLES[0].districts;
+    const roadMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+
+    game.houses = [];
+    let hasSpecial = false;
+    for (let i = 0; i < 4; i++) {
+      const dm = distMeta[i];
+      const q = quadOffsets[i];
+      const spanX = isSeaBorder ? randBetween(20, 27) : randBetween(24, 34);
+      const spanY = isSeaBorder ? randBetween(14, 19) : randBetween(17, 23);
+      let dtx = clamp(Math.round(MAP_CX + q.qx * spanX), marginX + 12, COLS - marginX - 13);
+      let dty = clamp(Math.round(MAP_CY + q.qy * spanY), marginY + 10, ROWS - marginY - 11);
+      // Keep districts comfortably separated from the Obelisk Sanctuary (>= 18 tiles)
+      if (Math.hypot(dtx - obTx, dty - obTy) < 18) {
+        dtx = clamp(dtx + q.qx * 8, marginX + 12, COLS - marginX - 13);
+        dty = clamp(dty + q.qy * 6, marginY + 10, ROWS - marginY - 11);
+      }
+      ensureDryCore(dtx, dty, 8.6);
+      const dx = dtx * TILE + TILE / 2;
+      const dy = dty * TILE + TILE / 2;
+
+      // Paved Town Square inside each district (5×5 cobble plaza!)
+      for (let py = dty - 2; py <= dty + 2; py++) {
+        for (let px = dtx - 2; px <= dtx + 2; px++) {
+          if (px > marginX && px < COLS - marginX && py > marginY && py < ROWS - marginY) roadMask[py][px] = true;
+        }
+      }
+
+      // Master Refuge House for this District
+      const roll = game.rng();
+      let chestTier = 'normal';
+      let chestLoot = dm.loot || 'wand_star';
+      if (roll < 0.18) { chestTier = 'mythic'; chestLoot = 'mythic_pack'; hasSpecial = true; }
+      else if (roll < 0.48) { chestTier = 'legendary'; chestLoot = 'legendary_pack'; hasSpecial = true; }
+      const hx = dx;
+      const hy = dy - (q.doorSide === 'south' ? 32 : -32);
+      const houseObj = {
+        id: dm.id,
+        districtId: dm.id,
+        districtName: dm.name,
+        spriteKey: dm.spriteKey || 'prop_house_luna',
+        planetSpriteKey: `prop_house_${style.id}`,
+        name: dm.name,
+        masterName: dm.masterName,
+        x: hx, y: hy, w: 72, h: 60,
+        roof: dm.roof, roofDark: dm.roofDark, trim: dm.trim,
+        doorSide: q.doorSide,
+        healed: false, visited: false, chestOpened: false,
+        chestTier, chestLoot, chestGems: null, eggSpecies: null,
+        occupantId: null, occupantTimer: 0,
+        door: { x: hx, y: hy + (q.doorSide === 'south' ? 42 : -42) }
+      };
+      game.houses.push(houseObj);
+
+      // 2-3 Decorative Town Cottages framing each District square (real GTA/Vice City neighborhood feel!)
+      const decorOffsets = [
+        { ox: -116, oy: q.doorSide === 'south' ? -18 : 18, spr: 'prop_house_erbe' },
+        { ox:  116, oy: q.doorSide === 'south' ? -16 : 16, spr: 'prop_house_ambra' },
+        { ox: (i % 2 === 0 ? -98 : 98), oy: q.doorSide === 'south' ? 76 : -76, spr: 'prop_house_corallo' }
+      ];
+      for (let di = 0; di < decorOffsets.length; di++) {
+        const df = decorOffsets[di];
+        const cx = dx + df.ox, cy = dy + df.oy;
+        const ctx0 = Math.floor(cx / TILE), cty0 = Math.floor(cy / TILE);
+        if (ctx0 < marginX + 3 || ctx0 >= COLS - marginX - 3 || cty0 < marginY + 3 || cty0 >= ROWS - marginY - 3) continue;
+        if (Math.hypot(cx - obTx * TILE, cy - obTy * TILE) < 165) continue;
+        ensureDryCore(ctx0, cty0, 3.2);
+        game.decorHouses.push({
+          id: `decor-${dm.id}-${di}`,
+          districtId: dm.id,
+          spriteKey: df.spr,
+          planetSpriteKey: `prop_house_${style.id}`,
+          x: cx, y: cy, w: 56, h: 48
+        });
+      }
+
+      // Cozy glowing district streetlamps on square corners
+      for (const [lox, loy] of [[-54, -44], [54, -44], [-54, 48], [54, 48]]) {
+        const lx = dx + lox, ly = dy + loy;
+        if (!insideHouse(lx, ly, 16)) game.lamps.push({ x: lx, y: ly, accent: dm.accent || '#ffe875', phase: game.rng() * 6 });
+      }
+
+      game.districts.push({
+        id: dm.id,
+        name: dm.name,
+        masterName: dm.masterName,
+        accent: dm.accent || '#ffe875',
+        tx: dtx, ty: dty,
+        x: dx, y: dy,
+        radius: 235,
+        houseId: houseObj.id
+      });
+    }
+    if (!hasSpecial && game.houses.length) {
+      const pick = game.houses[randInt(game.houses.length)];
+      pick.chestTier = 'legendary';
+      pick.chestLoot = 'legendary_pack';
+    }
+
+    // Update CENTER in place so Sanctuary, Roads, Safe Zone Circle & Minimap follow the Dynamic Obelisk!
     CENTER.x = obTx * TILE + TILE / 2;
     CENTER.y = obTy * TILE + TILE / 2;
     game.obelisk = {
@@ -1317,95 +1463,62 @@
       sector: getObeliskSector(obTx - MAP_CX, obTy - MAP_CY)
     };
 
-    // 4 Enterable Village Refuges around the Dynamic Obelisk Sanctuary (inhabited by Masters + real 1-Mage Occupancy!)
-    const baseHouses = [
-      { id: 'rifugio-luna', spriteKey: 'prop_house_luna', name: 'Rifugio della Luna', masterName: 'Maestra Luma', x: CENTER.x - 148, y: CENTER.y - 144, w: 72, h: 60, roof: '#377ca8', roofDark: '#234c6b', trim: '#f7d17e', doorSide: 'south', healed: false, visited: false, chestOpened: false, chestLoot: 'wand_star' },
-      { id: 'rifugio-corallo', spriteKey: 'prop_house_corallo', name: 'Casa del Corallo', masterName: 'Maestro Kiro', x: CENTER.x + 148, y: CENTER.y - 144, w: 72, h: 60, roof: '#c45b4e', roofDark: '#7a3334', trim: '#ffd699', doorSide: 'south', healed: false, visited: false, chestOpened: false, chestLoot: 'staff_arcane' },
-      { id: 'rifugio-erbe', spriteKey: 'prop_house_erbe', name: 'Casa delle Erbe', masterName: 'Maestra Runa', x: CENTER.x - 148, y: CENTER.y + 144, w: 72, h: 60, roof: '#4e8a5b', roofDark: '#2c553b', trim: '#e8e09e', doorSide: 'north', healed: false, visited: false, chestOpened: false, chestLoot: 'wand_crystal' },
-      { id: 'rifugio-ambra', spriteKey: 'prop_house_ambra', name: 'Casa dell\'Ambra', masterName: 'Maestro Sol', x: CENTER.x + 148, y: CENTER.y + 144, w: 72, h: 60, roof: '#c79038', roofDark: '#7c5324', trim: '#ffdf8c', doorSide: 'north', healed: false, visited: false, chestOpened: false, chestLoot: 'staff_rune' }
-    ];
-    let hasSpecial = false;
-    game.houses = baseHouses.map((h) => {
-      const roll = game.rng();
-      let chestTier = 'normal';
-      let chestLoot = h.chestLoot;
-      if (roll < 0.16) {
-        chestTier = 'mythic';
-        chestLoot = 'mythic_pack';
-        hasSpecial = true;
-      } else if (roll < 0.42) {
-        chestTier = 'legendary';
-        chestLoot = 'legendary_pack';
-        hasSpecial = true;
-      }
-      return {
-        ...h,
-        chestTier,
-        chestLoot,
-        chestGems: null,
-        eggSpecies: null,
-        occupantId: null,
-        occupantTimer: 0,
-        door: { x: h.x, y: h.y + (h.doorSide === 'south' ? h.h / 2 + 12 : -h.h / 2 - 12) }
+    // 3. Connect all 4 Districts to the Central Obelisk via crisp straight orthogonal paved roads & straight bridges!
+    const layOrthogonalRoad = (x0, y0, x1, y1, horizFirst) => {
+      const carveSeg = (ax, ay, bx, by) => {
+        const isH = ay === by;
+        const step = isH ? (bx >= ax ? 1 : -1) : (by >= ay ? 1 : -1);
+        const bKey = style.bridgeTile === 'tile_stepping_stones'
+          ? 'tile_stepping_stones'
+          : (isH ? 'tile_bridge_h' : 'tile_bridge_v');
+        let cx = ax, cy = ay;
+        while (true) {
+          if (cx > marginX && cx < COLS - marginX && cy > marginY && cy < ROWS - marginY) {
+            const wx = cx * TILE + TILE / 2, wy = cy * TILE + TILE / 2;
+            if (!insideHouse(wx, wy, 10)) {
+              if (waterMask[cy][cx] || riverMask[cy][cx]) {
+                bridgeMask[cy][cx] = bKey;
+                const nx = isH ? cx : cx + 1, ny = isH ? cy + 1 : cy;
+                if (nx < COLS - marginX && ny < ROWS - marginY && (waterMask[ny][nx] || riverMask[ny][nx])) {
+                  bridgeMask[ny][nx] = bKey;
+                }
+              } else if (!borderMask[cy][cx]) {
+                roadMask[cy][cx] = true;
+              }
+            }
+          }
+          if (cx === bx && cy === by) break;
+          if (isH) cx += step; else cy += step;
+        }
       };
-    });
-    if (!hasSpecial) {
-      const pick = game.houses[randInt(game.houses.length)];
-      pick.chestTier = 'legendary';
-      pick.chestLoot = 'legendary_pack';
-    }
-
-    // 3. Optional Curved River cutting the opposite lobe on Emerald Continent (never touching Obelisk Village!)
-    const makeRiver = Boolean(style.hasRiver && !style.twinFjord);
-    if (makeRiver) {
-      const horiz = game.rng() < 0.55;
-      const side = horiz ? (obTy >= MAP_CY ? -1 : 1) : (obTx >= MAP_CX ? -1 : 1);
-      const freq = randBetween(0.065, 0.10);
-      const amp = randBetween(3.0, 5.2);
-      const phase = randBetween(0, Math.PI * 2);
-      if (horiz) {
-        const baseY = MAP_CY + side * randBetween(13.5, 18.5);
-        for (let x = marginX; x < COLS - marginX; x++) {
-          const ry = baseY + Math.sin(x * freq + phase) * amp;
-          for (let dy = -1; dy <= 1; dy++) {
-            const ty = Math.round(ry + dy * 0.8);
-            if (ty <= marginY || ty >= ROWS - marginY) continue;
-            if (Math.hypot(x - obTx, ty - obTy) <= 12.4) continue;
-            if (landMask[ty][x]) {
-              landMask[ty][x] = false;
-              riverMask[ty][x] = true;
-            }
-          }
-        }
+      if (horizFirst) {
+        carveSeg(x0, y0, x1, y0);
+        carveSeg(x1, y0, x1, y1);
       } else {
-        const baseX = MAP_CX + side * randBetween(16.0, 22.0);
-        for (let y = marginY; y < ROWS - marginY; y++) {
-          const rx = baseX + Math.sin(y * freq + phase) * amp;
-          for (let dx = -1; dx <= 1; dx++) {
-            const tx = Math.round(rx + dx * 0.8);
-            if (tx <= marginX || tx >= COLS - marginX) continue;
-            if (Math.hypot(tx - obTx, y - obTy) <= 12.4) continue;
-            if (landMask[y][tx]) {
-              landMask[y][tx] = false;
-              riverMask[y][tx] = true;
-            }
-          }
-        }
+        carveSeg(x0, y0, x0, y1);
+        carveSeg(x0, y1, x1, y1);
       }
+    };
+    game.districts.forEach((d, idx) => {
+      layOrthogonalRoad(obTx, obTy, d.tx, d.ty, idx % 2 === 0);
+    });
+    // Also connect neighboring districts with perimeter boulevard segments on land-bordered planets!
+    if (!isSeaBorder) {
+      layOrthogonalRoad(game.districts[0].tx, game.districts[0].ty, game.districts[1].tx, game.districts[1].ty, true);
+      layOrthogonalRoad(game.districts[2].tx, game.districts[2].ty, game.districts[3].tx, game.districts[3].ty, true);
     }
 
-    // 4. Generate 1-3 Satellite Islets in Open Ocean connected by 2-tile Bridges / Stepping Stones!
-    const [minIsl, maxIsl] = style.isletRange || [1, 2];
-    const isletCount = minIsl === maxIsl ? minIsl : (minIsl + randInt(maxIsl - minIsl + 1));
+    // 4. Generate 2 Satellite Islets ONLY on Sea-Bordered Mizuki/Sakura connected by strictly STRAIGHT orthogonal bridges!
+    const [minIsl, maxIsl] = style.isletRange || [0, 0];
+    const isletCount = isSeaBorder ? (minIsl === maxIsl ? minIsl : (minIsl + randInt(maxIsl - minIsl + 1))) : 0;
     const baseIsletAng = coves[0]?.ang ?? randBetween(0, Math.PI * 2);
-
     for (let i = 0; i < isletCount; i++) {
-      const startAng = baseIsletAng + i * ((Math.PI * 2) / Math.max(2, isletCount)) + randBetween(-0.25, 0.25);
+      const startAng = baseIsletAng + i * Math.PI + randBetween(-0.22, 0.22);
       for (let attempt = 0; attempt < 14; attempt++) {
-        const ang = startAng + attempt * 0.48;
+        const ang = startAng + attempt * 0.45;
         const dx = Math.cos(ang), dy = Math.sin(ang);
         let lastLand = null;
-        for (let step = 12; step < 62; step += 0.5) {
+        for (let step = 12; step < 60; step += 0.5) {
           const tx = Math.round(MAP_CX + dx * step);
           const ty = Math.round(MAP_CY + dy * step);
           if (tx < 2 || tx >= COLS - 2 || ty < 2 || ty >= ROWS - 2) break;
@@ -1413,15 +1526,15 @@
         }
         if (!lastLand) continue;
 
-        const gap = randBetween(5.5, 7.8);
+        const gap = randBetween(5.5, 7.6);
         const ix = Math.round(lastLand.tx + dx * gap);
         const iy = Math.round(lastLand.ty + dy * gap);
         if (ix < 10 || ix >= COLS - 10 || iy < 9 || iy >= ROWS - 9) continue;
         if (landMask[iy][ix]) continue;
         if (game.isletCenters.some((ic) => Math.hypot(ic.tx - ix, ic.ty - iy) < 16)) continue;
 
-        const irx = randBetween(4.0, 5.4);
-        const iry = randBetween(3.4, 4.5);
+        const irx = randBetween(4.2, 5.4);
+        const iry = randBetween(3.6, 4.6);
         const iPhase = randBetween(0, Math.PI * 2);
         for (let y = Math.floor(iy - iry - 1); y <= Math.ceil(iy + iry + 1); y++) {
           for (let x = Math.floor(ix - irx - 1); x <= Math.ceil(ix + irx + 1); x++) {
@@ -1430,21 +1543,19 @@
             const wob = 1 + Math.sin(a * 3 + iPhase) * 0.14;
             if (((x - ix) / (irx * wob)) ** 2 + ((y - iy) / (iry * wob)) ** 2 <= 1) {
               landMask[y][x] = true;
-              riverMask[y][x] = false;
+              waterMask[y][x] = false;
             }
           }
         }
 
-        // Lay a strictly STRAIGHT orthogonal 2-tile-wide bridge (NEVER a diagonal staircase!) anchored cleanly onto both shores
+        // Strictly STRAIGHT orthogonal 2-tile-wide bridge anchored cleanly onto both shores
         const isHoriz = Math.abs(ix - lastLand.tx) >= Math.abs(iy - lastLand.ty);
         const bKey = style.bridgeTile === 'tile_stepping_stones'
           ? 'tile_stepping_stones'
           : (isHoriz ? 'tile_bridge_h' : 'tile_bridge_v');
         if (isHoriz) {
           const yAnchor = Math.round((lastLand.ty + iy) * 0.5);
-          const xStart = Math.min(lastLand.tx, ix);
-          const xEnd = Math.max(lastLand.tx, ix);
-          // Find exact water span along yAnchor and extend 1 tile onto each shore as a clean abutment
+          const xStart = Math.min(lastLand.tx, ix), xEnd = Math.max(lastLand.tx, ix);
           let wMin = xEnd, wMax = xStart;
           for (let tx = xStart; tx <= xEnd; tx++) {
             if (!landMask[yAnchor]?.[tx] || !landMask[yAnchor + 1]?.[tx]) {
@@ -1455,15 +1566,13 @@
           if (wMin <= wMax) {
             for (let tx = Math.max(3, wMin - 1); tx <= Math.min(COLS - 4, wMax + 1); tx++) {
               for (const ty of [yAnchor, yAnchor + 1]) {
-                if (ty < 3 || ty >= ROWS - 3) continue;
-                bridgeMask[ty][tx] = bKey;
+                if (ty >= 3 && ty < ROWS - 3) bridgeMask[ty][tx] = bKey;
               }
             }
           }
         } else {
           const xAnchor = Math.round((lastLand.tx + ix) * 0.5);
-          const yStart = Math.min(lastLand.ty, iy);
-          const yEnd = Math.max(lastLand.ty, iy);
+          const yStart = Math.min(lastLand.ty, iy), yEnd = Math.max(lastLand.ty, iy);
           let wMin = yEnd, wMax = yStart;
           for (let ty = yStart; ty <= yEnd; ty++) {
             if (!landMask[ty]?.[xAnchor] || !landMask[ty]?.[xAnchor + 1]) {
@@ -1474,19 +1583,17 @@
           if (wMin <= wMax) {
             for (let ty = Math.max(3, wMin - 1); ty <= Math.min(ROWS - 4, wMax + 1); ty++) {
               for (const tx of [xAnchor, xAnchor + 1]) {
-                if (tx < 3 || tx >= COLS - 3) continue;
-                bridgeMask[ty][tx] = bKey;
+                if (tx >= 3 && tx < COLS - 3) bridgeMask[ty][tx] = bKey;
               }
             }
           }
         }
-
         game.isletCenters.push({ tx: ix, ty: iy, x: ix * TILE + TILE / 2, y: iy * TILE + TILE / 2, rx: irx, ry: iry });
         break;
       }
     }
 
-    // 5. Build initial cell grid & compute coastal distance fields (seaDist & landDist via multi-source BFS)
+    // 5. Compute water distance fields (seaDist & landDist ONLY relative to real waterMask!)
     const INF = 999;
     const seaDist = Array.from({ length: ROWS }, () => Array(COLS).fill(INF));
     const landDist = Array.from({ length: ROWS }, () => Array(COLS).fill(INF));
@@ -1495,7 +1602,7 @@
 
     for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
-        if (landMask[y][x] || bridgeMask[y][x]) {
+        if (!waterMask[y][x] || bridgeMask[y][x]) {
           seaDist[y][x] = 0;
           qSea.push([x, y]);
         } else {
@@ -1524,139 +1631,52 @@
       }
     }
 
-    // 6. Trace 4 gently meandering cardinal roads radiating from the Obelisk (obTx, obTy) & stop before the beach!
-    const roadMask = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+    // 6. Central Obelisk + 4 Cardinal Rune Monoliths + District Signposts
     game.landmarks = [{ x: CENTER.x, y: CENTER.y - 4, name: 'Obelisco Centrale', isObelisk: true }];
     game.signposts = [
       { x: CENTER.x - 42, y: CENTER.y - 40 },
       { x: CENTER.x + 42, y: CENTER.y + 44 }
     ].filter((sp) => !insideHouse(sp.x, sp.y, 16));
 
-    const cardinals = [
-      { name: 'Monolite Nord',  dx: 0,  dy: -1, horiz: false },
-      { name: 'Monolite Sud',   dx: 0,  dy: 1,  horiz: false },
-      { name: 'Monolite Ovest', dx: -1, dy: 0,  horiz: true  },
-      { name: 'Monolite Est',   dx: 1,  dy: 0,  horiz: true  }
-    ];
-    for (const dir of cardinals) {
-      const curveFreq = randBetween(0.12, 0.20);
-      const curvePhase = randBetween(0, Math.PI * 2);
-      const curveAmp = randBetween(1.2, 2.3);
-      const pathPts = [];
-      let prevLat = 0;
-
-      for (let step = 3; step < 76; step++) {
-        const lat = step <= 8 ? 0 : Math.round(Math.sin((step - 8) * curveFreq + curvePhase) * curveAmp);
-        const tx = obTx + dir.dx * step + (dir.horiz ? 0 : lat);
-        const ty = obTy + dir.dy * step + (dir.horiz ? lat : 0);
-        if (tx < marginX || tx >= COLS - marginX || ty < marginY || ty >= ROWS - marginY) break;
-
-        // Bridge straight across an interior river (lock lateral wobble + uniform 2-tile width + shore abutments)
-        if (!landMask[ty][tx] && riverMask[ty][tx]) {
-          const bKey = dir.horiz ? 'tile_bridge_h' : 'tile_bridge_v';
-          const fixedTx = dir.horiz ? tx : (obTx + prevLat);
-          const fixedTy = dir.horiz ? (obTy + prevLat) : ty;
-          if (fixedTx >= 3 && fixedTx < COLS - 3 && fixedTy >= 3 && fixedTy < ROWS - 3) {
-            bridgeMask[fixedTy][fixedTx] = bKey;
-            const nx = fixedTx + (dir.horiz ? 0 : 1), ny = fixedTy + (dir.horiz ? 1 : 0);
-            if (nx < COLS - 3 && ny < ROWS - 3) bridgeMask[ny][nx] = bKey;
-          }
-          pathPts.push({ tx: fixedTx, ty: fixedTy, bridge: true });
-          continue;
-        }
-        // Stop naturally 2 tiles before the open sea or fjord beach!
-        if (!landMask[ty][tx] || landDist[ty][tx] <= 2) break;
-
-        if (lat !== prevLat) {
-          const midX = obTx + dir.dx * step + (dir.horiz ? 0 : prevLat);
-          const midY = obTy + dir.dy * step + (dir.horiz ? prevLat : 0);
-          if (landMask[midY]?.[midX] && landDist[midY][midX] > 2) roadMask[midY][midX] = true;
-        }
-        prevLat = lat;
-        roadMask[ty][tx] = true;
-        pathPts.push({ tx, ty, bridge: false });
-      }
-
-      const dryPts = pathPts.filter((p) => !p.bridge && landDist[p.ty][p.tx] >= 3);
-      if (dryPts.length >= 6) {
-        const wp = dryPts[Math.min(dryPts.length - 2, Math.floor(dryPts.length * 0.62))];
-        const sideOff = dir.horiz ? [0, -TILE] : [TILE, 0];
-        let lx = wp.tx * TILE + TILE / 2 + sideOff[0];
-        let ly = wp.ty * TILE + TILE / 2 + sideOff[1];
-        if (insideHouse(lx, ly, 24) || !landMask[Math.floor(ly / TILE)]?.[Math.floor(lx / TILE)]) {
-          lx = wp.tx * TILE + TILE / 2;
-          ly = wp.ty * TILE + TILE / 2;
-        }
-        game.landmarks.push({ x: lx, y: ly, name: dir.name });
-
-        const endPt = dryPts[dryPts.length - 1];
-        const sx = endPt.tx * TILE + TILE / 2 + (dir.horiz ? 0 : 14);
-        const sy = endPt.ty * TILE + TILE / 2 + (dir.horiz ? -12 : 0);
-        if (!insideHouse(sx, sy, 18)) game.signposts.push({ x: sx, y: sy });
+    const monoNames = ['Monolite Nord', 'Monolite Sud', 'Monolite Ovest', 'Monolite Est'];
+    const monoDirs = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+    for (let mi = 0; mi < 4; mi++) {
+      const [dx, dy] = monoDirs[mi];
+      for (let step = 16; step <= 26; step += 2) {
+        const tx = obTx + dx * step, ty = obTy + dy * step;
+        if (tx < marginX + 3 || tx >= COLS - marginX - 3 || ty < marginY + 3 || ty >= ROWS - marginY - 3) break;
+        if (!landMask[ty][tx] || waterMask[ty][tx] || borderMask[ty][tx]) continue;
+        const lx = tx * TILE + TILE / 2, ly = ty * TILE + TILE / 2;
+        if (insideHouse(lx, ly, 26)) continue;
+        game.landmarks.push({ x: lx, y: ly, name: monoNames[mi] });
+        break;
       }
     }
-
-    // Ensure any curved river has at least 2 crossing bridges across the island!
-    if (makeRiver) {
-      const riverCells = [];
-      for (let y = marginY + 1; y < ROWS - marginY - 1; y++) {
-        for (let x = marginX + 1; x < COLS - marginX - 1; x++) {
-          if (riverMask[y][x] && !bridgeMask[y][x]) riverCells.push({ x, y });
-        }
-      }
-      if (riverCells.length > 10) {
-        const sample = riverCells[Math.floor(riverCells.length * 0.28)];
-        const sample2 = riverCells[Math.floor(riverCells.length * 0.72)];
-        for (const s of [sample, sample2]) {
-          if (!s) continue;
-          let hasNearBridge = false;
-          for (let dy = -5; dy <= 5 && !hasNearBridge; dy++) {
-            for (let dx = -5; dx <= 5; dx++) {
-              if (bridgeMask[s.y + dy]?.[s.x + dx]) { hasNearBridge = true; break; }
-            }
-          }
-          if (hasNearBridge) continue;
-          const horizRiver = riverMask[s.y]?.[s.x - 1] || riverMask[s.y]?.[s.x + 1];
-          const bKey = horizRiver ? 'tile_bridge_v' : 'tile_bridge_h';
-          // Find exact river span perpendicular to river flow and anchor 1 tile onto both banks cleanly
-          let kMin = 0, kMax = 0;
-          for (let k = -4; k <= 4; k++) {
-            const tx = horizRiver ? s.x : s.x + k;
-            const ty = horizRiver ? s.y + k : s.y;
-            if (riverMask[ty]?.[tx]) {
-              if (k < kMin) kMin = k;
-              if (k > kMax) kMax = k;
-            }
-          }
-          for (let k = kMin - 1; k <= kMax + 1; k++) {
-            const tx = horizRiver ? s.x : s.x + k;
-            const ty = horizRiver ? s.y + k : s.y;
-            if (tx < 3 || tx >= COLS - 4 || ty < 3 || ty >= ROWS - 4) continue;
-            bridgeMask[ty][tx] = bKey;
-            const tx2 = horizRiver ? tx + 1 : tx;
-            const ty2 = horizRiver ? ty : ty + 1;
-            bridgeMask[ty2][tx2] = bKey;
-          }
-        }
-      }
+    for (const d of game.districts) {
+      const sx = d.x + 44, sy = d.y + 38;
+      if (!insideHouse(sx, sy, 18)) game.signposts.push({ x: sx, y: sy });
     }
 
-    // 7. Construct game.map with seaDist, landDist, shallow flag & organic coastal beaches!
+    // 7. Construct game.map with border / water / sand / grass / road / plaza / bridge!
     const sandW = style.sandWidth || 1;
+    const nearAnyDistrict = (tx, ty) => game.districts.some((d) => Math.abs(tx - d.tx) <= 4 && Math.abs(ty - d.ty) <= 4);
     game.map = Array.from({ length: ROWS }, (_, y) => Array.from({ length: COLS }, (_, x) => {
       const plaza = Math.abs(x - obTx) <= 2 && Math.abs(y - obTy) <= 2;
-      const villageSquare = Math.abs(x - obTx) <= 8 && Math.abs(y - obTy) <= 8;
+      const inDist = nearAnyDistrict(x, y);
       const bKey = bridgeMask[y][x];
-      const isLand = landMask[y][x];
+      const isBorder = borderMask[y][x];
+      const isWater = waterMask[y][x];
       const sd = seaDist[y][x];
       const ld = landDist[y][x];
 
-      let kind = 'water';
+      let kind = 'grass';
       if (bKey) kind = 'bridge';
+      else if (isBorder) kind = 'border';
+      else if (isWater) kind = 'water';
       else if (plaza) kind = 'plaza';
       else if (roadMask[y][x]) kind = 'road';
-      else if (isLand) {
-        const isBeach = !villageSquare && (ld === 1 || (sandW >= 2 && ld === 2 && mapNoise(x, y, 53) > 0.34));
+      else {
+        const isBeach = !inDist && (ld === 1 || (sandW >= 2 && ld === 2 && mapNoise(x, y, 53) > 0.34));
         kind = isBeach ? 'sand' : 'grass';
       }
 
@@ -1664,7 +1684,7 @@
       const n2 = mapNoise(x, y, 19);
       let tileKey = 'tile_grass_sunlit';
       if (kind === 'grass') {
-        if (!villageSquare && n2 > 0.84) tileKey = 'tile_tall_grass';
+        if (!inDist && n2 > 0.84) tileKey = 'tile_tall_grass';
         else if (n > 0.88) tileKey = 'tile_grass_flowers';
         else if (n > 0.50) tileKey = 'tile_grass_clover';
       } else if (kind === 'sand') {
@@ -1672,11 +1692,13 @@
       } else if (kind === 'plaza') {
         tileKey = (x === obTx && y === obTy) ? 'tile_plaza_rune' : 'tile_ruins_moss';
       } else if (kind === 'road') {
-        tileKey = villageSquare ? 'tile_road_cobble' : 'tile_road_dirt';
+        tileKey = inDist ? 'tile_road_cobble' : 'tile_road_dirt';
       } else if (kind === 'bridge') {
         tileKey = bKey;
-      } else {
+      } else if (kind === 'water') {
         tileKey = sd <= 2 ? 'tile_water_shallow' : 'tile_water_deep';
+      } else {
+        tileKey = 'tile_border';
       }
 
       return {
@@ -1691,7 +1713,7 @@
       };
     }));
 
-    // 7B. Extract Bridge Waypoints (centroid + both bank entry/exit anchors) so bots cross fjords & lagoons smartly!
+    // 7B. Extract Bridge Waypoints (centroid + both bank entry/exit anchors) so bots cross rivers, lakes & bays smartly!
     {
       const seenBridge = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
       for (let y = 1; y < ROWS - 1; y++) {
@@ -1720,13 +1742,12 @@
           }
           const midPt = { x: mid.x * TILE + TILE / 2, y: mid.y * TILE + TILE / 2 };
 
-          // Collect adjacent dry-land anchor tiles on both ends of this bridge
           const borderMap = new Map();
           for (const t of comp) {
             for (const [dx, dy] of dirs4) {
               const nx = t.x + dx, ny = t.y + dy;
               const c = game.map[ny]?.[nx];
-              if (c && c.kind !== 'water' && c.kind !== 'bridge') {
+              if (c && c.kind !== 'water' && c.kind !== 'border' && c.kind !== 'bridge') {
                 const k = `${nx},${ny}`;
                 if (!borderMap.has(k)) borderMap.set(k, { x: nx, y: ny });
               }
@@ -1767,11 +1788,11 @@
       }
     }
 
-    // 8. Populate game.coastPoints ({ x, y, nx, ny, phase }) for animated shoreline foam!
+    // 8. Populate game.coastPoints ONLY along edges touching actual water (lakes, ponds, rivers, bay)!
     for (let y = 1; y < ROWS - 1; y++) {
       for (let x = 1; x < COLS - 1; x++) {
         const cell = game.map[y][x];
-        if (cell.kind === 'water' || cell.kind === 'bridge') continue;
+        if (cell.kind === 'water' || cell.kind === 'border' || cell.kind === 'bridge') continue;
         let nx = 0, ny = 0;
         for (const [dx, dy] of dirs4) {
           if (game.map[y + dy][x + dx].kind === 'water') { nx += dx; ny += dy; }
@@ -1790,7 +1811,7 @@
       }
     }
 
-    // 9. Spacious Theme-Weighted Tree Groves (~105-120 trees, trunk spacing >= 58px = 2.45 tiles!)
+    // 9. Spacious Theme-Weighted Tree Groves (~108-122 trees, trunk spacing >= 58px, kept clear of Districts & Roads!)
     game.trees = [];
     const nearBridge = (tx, ty) => {
       for (let dy = -2; dy <= 2; dy++) {
@@ -1810,10 +1831,10 @@
     };
 
     const targetTrees = 108 + randInt(14);
-    for (let i = 0; i < 190 && game.trees.length < targetTrees; i++) {
+    for (let i = 0; i < 210 && game.trees.length < targetTrees; i++) {
       const cx = marginX + 1 + randInt(COLS - marginX * 2 - 2);
       const cy = marginY + 1 + randInt(ROWS - marginY * 2 - 2);
-      if (Math.abs(cx - obTx) < 9 && Math.abs(cy - obTy) < 9) continue;
+      if (Math.abs(cx - obTx) < 7 && Math.abs(cy - obTy) < 7) continue;
       if (!landMask[cy]?.[cx]) continue;
       const rad = 1.8 + game.rng() * 2.2;
       for (let y = Math.floor(cy - rad); y <= Math.ceil(cy + rad) && game.trees.length < targetTrees; y++) {
@@ -1824,15 +1845,19 @@
           if (cell.kind !== 'grass' || cell.tree || cell.landDist <= 1) continue;
           if (nearBridge(x, y) || nearTreeTrunk(x, y)) continue;
           const wx = x * TILE + TILE / 2, wy = y * TILE + TILE;
-          if (insideHouse(wx, wy, 30)) continue;
-          if (game.landmarks.some((lm) => dist(lm, { x: wx, y: wy }) < 34)) continue;
+          if (insideHouse(wx, wy, 32)) continue;
+          if (game.houses.some((h) => dist(h.door, { x: wx, y: wy }) < 48)) continue;
+          if (game.districts.some((d) => dist(d, { x: wx, y: wy }) < 76)) continue;
+          if (game.landmarks.some((lm) => dist(lm, { x: wx, y: wy }) < 36)) continue;
           if (game.rng() > 0.34) {
             cell.tree = true;
             cell.tallGrass = false;
+            const pickT = pickWeighted(style.treeWeights);
             game.trees.push({
               x: wx,
               y: wy,
-              sprite: pickWeighted(style.treeWeights).sprite,
+              sprite: pickT.sprite,
+              fallbackSprite: pickT.fallback || 'prop_tree_oak',
               scale: randBetween(0.88, 1.15),
               flip: game.rng() > 0.5
             });
@@ -1841,7 +1866,7 @@
       }
     }
 
-    // 10. BFS Reachability from Dynamic Obelisk Sanctuary -> game.reachableLand + exact game.islandMaxR from CENTER (Obelisk)!
+    // 10. BFS Reachability from Dynamic Obelisk Sanctuary -> game.reachableLand + exact game.islandMaxR from CENTER!
     const vis = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
     const bfsQ = [[obTx, obTy + 2]];
     vis[obTy + 2][obTx] = true;
@@ -1851,7 +1876,7 @@
       const cell = game.map[ty][tx];
       const wx = tx * TILE + TILE / 2;
       const wy = ty * TILE + TILE / 2;
-      if (cell.kind !== 'water' && !cell.tree && !insideHouse(wx, wy, 8)) {
+      if (cell.kind !== 'water' && cell.kind !== 'border' && !cell.tree && !insideHouse(wx, wy, 8)) {
         game.reachableLand.push({ tx, ty, x: wx, y: wy, kind: cell.kind });
         const dC = Math.hypot(wx - CENTER.x, wy - CENTER.y);
         if (dC > maxR) maxR = dC;
@@ -1860,7 +1885,7 @@
         const nx = tx + dx, ny = ty + dy;
         if (nx < 1 || nx >= COLS - 1 || ny < 1 || ny >= ROWS - 1 || vis[ny][nx]) continue;
         const nc = game.map[ny][nx];
-        if (nc.kind === 'water' || nc.tree) continue;
+        if (nc.kind === 'water' || nc.kind === 'border' || nc.tree) continue;
         if (insideHouse(nx * TILE + TILE / 2, ny * TILE + TILE / 2, 8)) continue;
         vis[ny][nx] = true;
         bfsQ.push([nx, ny]);
@@ -1868,12 +1893,12 @@
     }
     game.islandMaxR = maxR + 52;
 
-    // 11. Stealth Ambush Bushes (~74 across the 128×96 archipelago, kept clear of large tree trunks >= 36px!)
+    // 11. Stealth Ambush Bushes (~72 across the planet, kept clear of trees & district centers!)
     game.bushes = [];
     let bushAttempts = 0;
-    while (game.bushes.length < 74 && bushAttempts < 1800) {
+    while (game.bushes.length < 72 && bushAttempts < 1800) {
       bushAttempts++;
-      const pt = findOpenPosition(CENTER, 125);
+      const pt = findOpenPosition(CENTER, 120);
       const cell = cellAt(pt.x, pt.y);
       if (!cell || cell.kind !== 'grass' || cell.tree || insideHouse(pt.x, pt.y, 28)) continue;
       if (game.bushes.some((b) => dist(b, pt) < 92)) continue;
@@ -1886,17 +1911,17 @@
       });
     }
 
-    // 12. Lush Studio Ghibli Meadow Flora + Island-Signature Landmark Props!
+    // 12. Lush Studio Ghibli Meadow Flora + Planet-Signature Props!
     game.meadowDecor = [];
     const islandPropKey = `prop_island_${style.id}`;
-    const islandPropGlow = style.id === 'moonfjord' ? 'moon' : (style.id === 'emerald' ? 'soft' : false);
+    const islandPropGlow = style.id === 'moonfjord' || style.id === 'aether' ? 'moon' : (style.id === 'emerald' ? 'soft' : false);
     const floraTypes = [
       { key: 'prop_flora_clover',     min: 11, max: 14, sway: true,  w: style.id === 'emerald' ? 24 : 17 },
       { key: 'prop_flora_daisy',      min: 12, max: 15, sway: true,  w: style.id === 'sakura' ? 26 : (style.id === 'emerald' ? 20 : 13) },
       { key: 'prop_flora_pebbles',    min: 12, max: 15, sway: false, w: (style.id === 'amber' || style.id === 'moonfjord') ? 16 : 9 },
       { key: 'prop_flora_wildflower', min: 14, max: 17, sway: true,  w: style.id === 'sakura' ? 24 : (style.id === 'amber' ? 22 : 18) },
       { key: 'prop_flora_tuft',       min: 14, max: 18, sway: true,  w: style.id === 'amber' ? 28 : 23 },
-      { key: 'prop_flora_fairy',      min: 16, max: 19, sway: true,  glow: true, w: style.id === 'moonfjord' ? 20 : (style.id === 'sakura' ? 15 : 8) },
+      { key: 'prop_flora_fairy',      min: 16, max: 19, sway: true,  glow: true, w: (style.id === 'moonfjord' || style.id === 'aether') ? 22 : (style.id === 'sakura' ? 15 : 8) },
       { key: 'prop_flora_stone',      min: 17, max: 21, sway: false, w: style.id === 'moonfjord' ? 16 : (style.id === 'amber' ? 14 : 9) },
       { key: islandPropKey,           min: 18, max: 24, sway: style.id === 'sakura', glow: islandPropGlow, w: 15 }
     ];
@@ -1908,7 +1933,6 @@
         const wx = x * TILE + randBetween(4, TILE - 4);
         const wy = y * TILE + randBetween(6, TILE - 2);
         if (insideHouse(wx, wy, 20)) continue;
-        // On Baia d'Ambra, scatter starfish & seashells (prop_island_amber) across sandy beaches too!
         if (cell.kind === 'sand') {
           if (style.id === 'amber' && mapNoise(x, y, 47) > 0.84) {
             game.meadowDecor.push({
@@ -1924,13 +1948,6 @@
             key: 'prop_flora_tuft', x: wx, y: wy, size: randBetween(18, 22),
             sway: true, glow: false, flip: game.rng() > 0.5, phase: game.rng() * 6.28
           });
-          if (game.rng() > 0.52) {
-            const sub = game.rng() > 0.45 ? 'prop_flora_clover' : 'prop_flora_daisy';
-            game.meadowDecor.push({
-              key: sub, x: wx + randBetween(-8, 8), y: wy + randBetween(-5, 5), size: randBetween(11, 14),
-              sway: true, glow: false, flip: game.rng() > 0.5, phase: game.rng() * 6.28
-            });
-          }
           continue;
         }
         const n = mapNoise(x, y, 31);
@@ -1944,7 +1961,7 @@
       }
     }
 
-    // Soft sunlit dappled light pools across the island
+    // Soft sunlit dappled light pools across the planet
     game.sunPools = Array.from({ length: 42 }, () => {
       const pt = game.reachableLand.length ? game.reachableLand[randInt(game.reachableLand.length)] : CENTER;
       return {
@@ -1953,11 +1970,11 @@
         rx: randBetween(46, 110),
         ry: randBetween(32, 74),
         phase: randBetween(0, Math.PI * 2),
-        warm: style.id === 'amber' ? true : (style.id === 'moonfjord' ? game.rng() > 0.65 : game.rng() > 0.35)
+        warm: style.id === 'amber' ? true : ((style.id === 'moonfjord' || style.id === 'aether') ? game.rng() > 0.65 : game.rng() > 0.35)
       };
     });
 
-    // 13. Pre-render static minimap terrain bitmap reflecting this match's unique island silhouette & style!
+    // 13. Pre-render static minimap terrain bitmap reflecting this match's planet border, lakes, roads & 4 Districts!
     const mm = document.createElement('canvas');
     mm.width = COLS;
     mm.height = ROWS;
@@ -1966,7 +1983,8 @@
     for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x < COLS; x++) {
         const c = game.map[y][x];
-        if (c.kind === 'water') mctx.fillStyle = c.shallow ? mp.waterShallow : mp.waterDeep;
+        if (c.kind === 'border') mctx.fillStyle = mp.border || '#3b4a48';
+        else if (c.kind === 'water') mctx.fillStyle = c.shallow ? mp.waterShallow : mp.waterDeep;
         else if (c.kind === 'sand') mctx.fillStyle = mp.sand;
         else if (c.kind === 'road') mctx.fillStyle = '#c8aa74';
         else if (c.kind === 'bridge') mctx.fillStyle = '#9c6e46';
@@ -1975,6 +1993,10 @@
         else mctx.fillStyle = mp.grass;
         mctx.fillRect(x, y, 1, 1);
       }
+    }
+    for (const dh of game.decorHouses) {
+      mctx.fillStyle = '#9a8468';
+      mctx.fillRect(Math.floor(dh.x / TILE) - 1, Math.floor(dh.y / TILE) - 1, 2, 2);
     }
     for (const h of game.houses) {
       mctx.fillStyle = h.roof;
@@ -2012,14 +2034,14 @@
     const rWater = Math.max(4, radius - 1);
     const rTree = Math.min(radius, 5);
     const center = cellAt(x, y);
-    if (!center || center.tree || (!swimming && !jumping && center.kind === 'water')) return false;
+    if (!center || center.kind === 'border' || center.tree || (!swimming && !jumping && center.kind === 'water')) return false;
     for (const [dx, dy] of [[-rWater, 0], [rWater, 0], [0, -rWater], [0, rWater]]) {
       const c = cellAt(x + dx, y + dy);
-      if (!c || (!swimming && !jumping && c.kind === 'water')) return false;
+      if (!c || c.kind === 'border' || (!swimming && !jumping && c.kind === 'water')) return false;
     }
     for (const [dx, dy] of [[-rTree, 0], [rTree, 0], [0, -rTree], [0, rTree]]) {
       const c = cellAt(x + dx, y + dy);
-      if (!c || c.tree) return false;
+      if (!c || c.kind === 'border' || c.tree) return false;
     }
     return true;
   }
@@ -2240,10 +2262,12 @@
 
   function formatGemBundle(g) {
     if (!g) return '';
-    return ELEM_IDS
+    const tot = totalGems(g);
+    if (tot <= 0) return '';
+    const parts = ELEM_IDS
       .filter((k) => (g[k] || 0) > 0)
-      .map((k) => `+${g[k]}♦ ${powerById(k).name}`)
-      .join(' · ');
+      .map((k) => `${g[k]} ${powerById(k).name}`);
+    return `+${tot} ♦ (${parts.join(', ')})`;
   }
 
   function pickWeightedGemElem(x, y) {
@@ -2272,6 +2296,15 @@
     for (let i = 0; i < count; i++) {
       const k = pickWeightedGemElem(x, y);
       g[k] = (g[k] || 0) + 1;
+    }
+    // Guarantee every chest with >= 2 gems contains multi-colored gems (at least 2 distinct elements!)
+    const used = ELEM_IDS.filter((k) => g[k] > 0);
+    if (count >= 2 && used.length === 1) {
+      const only = used[0];
+      const others = ELEM_IDS.filter((k) => k !== only);
+      const alt = others[randInt(others.length)];
+      g[only] -= 1;
+      g[alt] = (g[alt] || 0) + 1;
     }
     return g;
   }
@@ -2520,7 +2553,7 @@
     game.structures = [];
   }
 
-  // ---- FINITE TREASURE CHESTS (NON-REGENERATING), ~105 GEMS & 5 UNIQUE DRAGON EGGS ----
+  // ---- FINITE TREASURE CHESTS (32+ CHESTS, ALWAYS 4-7 GEMS EACH), ~260 TOTAL GEMS & 5 UNIQUE DRAGON EGGS ----
   function createPickups() {
     game.pickups = [];
     // Ground Healing Potions (+25 HP, zero gems created!)
@@ -2536,49 +2569,70 @@
   function createChests() {
     game.chests = [];
     const placed = [];
+    const lootPool = ['wand_star', 'wand_crystal', 'staff_arcane', 'staff_rune'];
     const addChest = (loot, idx, pt, tier = 'normal') => {
       game.chests.push({ id: `chest-${idx}`, x: pt.x, y: pt.y, loot, tier, opened: false, gems: null, eggSpecies: null, phase: game.rng() * 6 });
       placed.push(pt);
     };
-    // 3 guaranteed starter chests near the Sanctuary / Village for the 35s Truce!
+
+    // 1. Starter chests around Central Obelisk Sanctuary
     const starters = [
-      ['wand_star', 52, 86],
-      ['wand_crystal', -64, 88],
-      ['staff_arcane', 102, -62]
+      ['wand_star', 58, 72],
+      ['wand_crystal', -66, 70],
+      ['staff_arcane', 84, -58]
     ];
     starters.forEach(([loot, ox, oy], idx) => {
-      const pt = { x: CENTER.x + ox, y: CENTER.y + oy };
-      if (walkable(pt.x, pt.y, 6)) addChest(loot, `st-${idx}`, pt, 'normal');
+      const pt = findWalkableNear({ x: CENTER.x + ox, y: CENTER.y + oy }, 44);
+      if (pt && !insideHouse(pt.x, pt.y, 16)) addChest(loot, `st-${idx}`, pt, 'normal');
     });
-    // High-tier Legendary / Mythic Chests on satellite islets
-    let placedIsletSpecial = false;
+
+    // 2. Guaranteed 3 Chests inside EACH of the 4 GTA-style Districts (12 rich neighborhood chests!)
+    let distChestIdx = 0;
+    for (const d of game.districts || []) {
+      const offsets = [[-66, 46], [68, 44], [0, -82]];
+      for (let oi = 0; oi < offsets.length; oi++) {
+        const pt = findWalkableNear({ x: d.x + offsets[oi][0], y: d.y + offsets[oi][1] }, 56);
+        if (!pt || insideHouse(pt.x, pt.y, 14) || placed.some((o) => dist(o, pt) < 42)) continue;
+        const isLeg = oi === 2 && distChestIdx % 4 === 0;
+        addChest(isLeg ? 'legendary_pack' : lootPool[distChestIdx % lootPool.length], `dist-${distChestIdx}`, pt, isLeg ? 'legendary' : 'normal');
+        distChestIdx++;
+      }
+    }
+
+    // 3. High-tier Legendary / Mythic Chests on Satellite Islets (Mizuki/Sakura)
+    let placedSpecial = game.chests.some((c) => c.tier !== 'normal');
     game.isletCenters.forEach((isl, idx) => {
       const pt = findWalkableNear(isl, 48);
       if (!pt) return;
       if (idx === 0) {
-        const isMythic = game.rng() < 0.30;
+        const isMythic = game.rng() < 0.35;
         addChest(isMythic ? 'mythic_pack' : 'legendary_pack', `isl-special-${idx}`, pt, isMythic ? 'mythic' : 'legendary');
-        placedIsletSpecial = true;
+        placedSpecial = true;
       } else {
-        const isLeg = game.rng() < 0.65;
+        const isLeg = game.rng() < 0.70;
         addChest(isLeg ? 'legendary_pack' : 'staff_rune', `isl-special-${idx}`, pt, isLeg ? 'legendary' : 'normal');
+        if (isLeg) placedSpecial = true;
       }
     });
-    // Additional non-regenerating chests across the 128×96 island
-    const lootPool = ['wand_star', 'wand_crystal', 'staff_arcane', 'staff_rune'];
-    for (let i = 0; i < 20; i++) {
-      const pt = findOpenPosition(game.player, 120);
-      if (placed.some((o) => dist(o, pt) < 78)) continue;
-      const tier = (i === 0 && !placedIsletSpecial) ? 'legendary' : 'normal';
-      addChest(tier === 'legendary' ? 'legendary_pack' : lootPool[i % lootPool.length], i, pt, tier);
+
+    // 4. Fill remaining planet zones until we have >= 33 total chests (4 inside Master Houses + 29-30 world chests!)
+    const targetWorldChests = 30;
+    let tries = 0;
+    while (game.chests.length < targetWorldChests && tries < 240) {
+      tries++;
+      const pt = findOpenPosition(null, 0);
+      if (insideHouse(pt.x, pt.y, 16) || placed.some((o) => dist(o, pt) < 76)) continue;
+      const idx = game.chests.length;
+      const tier = (!placedSpecial && idx === 16) ? 'legendary' : (idx === 24 && game.rng() < 0.25 ? 'mythic' : 'normal');
+      if (tier !== 'normal') placedSpecial = true;
+      addChest(tier === 'mythic' ? 'mythic_pack' : (tier === 'legendary' ? 'legendary_pack' : lootPool[idx % lootPool.length]), `w-${idx}`, pt, tier);
     }
 
-    // 1. Place EXACTLY 5 UNIQUE DRAGON EGGS (1 per species!) into 5 random distinct chests!
+    // 5. Place EXACTLY 5 UNIQUE DRAGON EGGS (1 per species!) into 5 random distinct chests!
     const allChestHolders = [
       ...game.houses.map((h) => ({ type: 'house', ref: h, x: h.x, y: h.y, tier: h.chestTier })),
       ...game.chests.map((ch) => ({ type: 'world', ref: ch, x: ch.x, y: ch.y, tier: ch.tier }))
     ];
-    // Fisher-Yates shuffle with game.rng()
     const shuffled = allChestHolders.slice();
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = randInt(i + 1);
@@ -2594,18 +2648,18 @@
       }
     }
 
-    // 2. Distribute EXACT FINITE GEM BUDGET (~105 gems total: 2-5 per chest + remaining on ground!)
+    // 6. Distribute EXACT FINITE GEM BUDGET (260 total: EVERY chest ALWAYS 4-7 mixed gems + 58+ super-visible ground gems!)
     game.gemPool = { initialTotal: 0, spent: 0, destroyed: 0 };
+    const MIN_GROUND_GEMS = 60;
+    const maxChestBudget = Math.max(allChestHolders.length * 4, FINITE_GEM_BUDGET - MIN_GROUND_GEMS);
     let budgetLeft = FINITE_GEM_BUDGET;
-    const targetChestBudget = Math.round(FINITE_GEM_BUDGET * 0.70); // ~74 gems inside non-regenerating chests, ~31 on ground!
     let chestAssigned = 0;
     for (let i = 0; i < allChestHolders.length; i++) {
       const h = allChestHolders[i];
       const remainingChests = allChestHolders.length - i;
-      const desired = h.tier === 'mythic' ? 5 : (h.tier === 'legendary' ? 4 : (2 + randInt(2)));
-      const maxAllow = Math.max(2, Math.min(desired, targetChestBudget - chestAssigned - (remainingChests - 1) * 2));
-      const count = clamp(maxAllow, 2, Math.min(5, budgetLeft));
-      if (count <= 0) continue;
+      const desired = h.tier === 'mythic' ? 7 : (h.tier === 'legendary' ? 6 : (4 + randInt(3))); // 4-6 normal, 6 leg, 7 mythic
+      const maxForThis = Math.max(4, maxChestBudget - chestAssigned - (remainingChests - 1) * 4);
+      const count = clamp(Math.min(desired, maxForThis), 4, Math.min(7, budgetLeft));
       const bundle = makeGemBundle(count, h.x, h.y);
       if (h.type === 'house') h.ref.chestGems = bundle;
       else h.ref.gems = bundle;
@@ -2613,24 +2667,34 @@
       budgetLeft -= count;
     }
 
-    // Place the remaining finite gems (~31) as collectible ground elemental gems (including starter ring near Sanctuary!)
-    const starterGemOffsets = [[-56, 36], [60, 44], [-72, -32], [80, -40], [-44, -64], [54, -66]];
+    // 7. Place ALL remaining finite gems (~60-72!) as large, glowing ground gems around Obelisk, 4 Districts & Planet!
     let gemIdx = 0;
-    for (const [ox, oy] of starterGemOffsets) {
-      if (budgetLeft <= 0) break;
-      const pt = { x: CENTER.x + ox, y: CENTER.y + oy };
-      if (!walkable(pt.x, pt.y, 6)) continue;
-      const elem = pickWeightedGemElem(pt.x, pt.y);
-      game.pickups.push({ id: `gem-s-${gemIdx++}`, x: pt.x, y: pt.y, power: elem, kind: 'gem', amount: 1, taken: false, phase: game.rng() * 6 });
-      budgetLeft--;
-    }
-    while (budgetLeft > 0) {
-      const pt = findOpenPosition(null, 0);
+    const dropGroundGem = (pt) => {
+      if (budgetLeft <= 0 || !pt) return;
       const elem = pickWeightedGemElem(pt.x, pt.y);
       game.pickups.push({ id: `gem-${gemIdx++}`, x: pt.x, y: pt.y, power: elem, kind: 'gem', amount: 1, taken: false, phase: game.rng() * 6 });
       budgetLeft--;
+    };
+    // Starter ring around Central Obelisk
+    for (const [ox, oy] of [[-56, 36], [60, 44], [-72, -32], [80, -40], [-44, -64], [54, -66]]) {
+      const pt = findWalkableNear({ x: CENTER.x + ox, y: CENTER.y + oy }, 30);
+      if (pt && !insideHouse(pt.x, pt.y, 12)) dropGroundGem(pt);
     }
-    game.gemPool.initialTotal = FINITE_GEM_BUDGET;
+    // 4 visible ground gems in EACH of the 4 Districts!
+    for (const d of game.districts || []) {
+      for (const [ox, oy] of [[-46, 20], [46, 20], [-36, -54], [38, -52]]) {
+        const pt = findWalkableNear({ x: d.x + ox, y: d.y + oy }, 36);
+        if (pt && !insideHouse(pt.x, pt.y, 12)) dropGroundGem(pt);
+      }
+    }
+    // Rest evenly spread across the entire planet
+    let gTries = 0;
+    while (budgetLeft > 0 && gTries < 600) {
+      gTries++;
+      const pt = findOpenPosition(null, 0);
+      dropGroundGem(pt);
+    }
+    game.gemPool.initialTotal = FINITE_GEM_BUDGET - budgetLeft;
   }
 
   function grantWeaponToPlayer(weaponId) {
@@ -2671,12 +2735,20 @@
     if (unlockedBag) pl.hasBackpack = true;
     progressMission('chests', 1);
 
-    // 1. Grant finite chest gems (zero inflation!)
+    // 1. Grant finite chest gems (zero inflation!) + Fortnite-style multi-colored flying gem burst!
     const gemBundle = chestObj ? (chestObj.chestGems || chestObj.gems) : null;
     let gemTxt = '';
     if (gemBundle) {
       const nGems = addGems(pl, gemBundle);
       gemTxt = formatGemBundle(gemBundle);
+      // Launch multi-colored flying gem particles for every element found in the chest!
+      for (const k of ELEM_IDS) {
+        const cnt = gemBundle[k] || 0;
+        if (cnt > 0) {
+          spawnParticles(fxX, fxY - 12, powerById(k).color, Math.min(12, 4 + cnt * 2), 84, 4.0, worldSpace);
+        }
+      }
+      if (worldSpace && nGems > 0) spawnWorldFloat(fxX, fxY - 22, `+${nGems} ♦`, '#ffe875', 1.05);
       if (chestObj.chestGems) chestObj.chestGems = null;
       if (chestObj.gems) chestObj.gems = null;
       if (nGems > 0) progressMission('gems', nGems);
@@ -2690,16 +2762,21 @@
       eggTxt = grantUniqueEggToPlayer(sp, fxX, fxY);
     }
 
-    // 3. Weapons & VFX by chest tier
+    // 3. Fortnite-Style Chest Sound (SFX.chestOpen) + Weapons & VFX by chest tier!
+    const playChestSfx = (t) => {
+      if (typeof SFX.chestOpen === 'function') SFX.chestOpen(t);
+      else if (t === 'mythic' || t === 'legendary') SFX.legendary();
+      else SFX.backpack();
+    };
     if (tier === 'mythic' || lootId === 'mythic_pack') {
-      SFX.legendary();
+      playChestSfx('mythic');
       spawnParticles(fxX, fxY - 8, '#d68fff', 22, 72, 4.2, worldSpace);
       spawnParticles(fxX, fxY - 8, '#ffe066', 18, 60, 3.8, worldSpace);
       spawnWorldBurst(fxX, fxY - 6, '#d68fff', '#ffe875', 'chest_mythic', worldSpace, 1.05);
       grantWeaponToPlayer('mythic_dragon_scepter');
-      showNotice(`🌟 BAULE MITICO! Bastone Draconico${gemTxt ? ` · ${gemTxt}` : ''}${eggTxt ? ` · ${eggTxt}` : ''}!`, 3600);
+      showNotice(`🌟 FORZIERE MITICO! ${gemTxt}${gemTxt ? ' · ' : ''}Bastone Draconico${eggTxt ? ` · ${eggTxt}` : ''}!`, 3800);
     } else if (tier === 'legendary' || lootId === 'legendary_pack') {
-      SFX.legendary();
+      playChestSfx('legendary');
       spawnParticles(fxX, fxY - 8, '#ffe066', 24, 72, 4.2, worldSpace);
       spawnParticles(fxX, fxY - 8, '#ff758f', 16, 58, 3.6, worldSpace);
       spawnWorldBurst(fxX, fxY - 6, '#ff8e53', '#ffe875', 'chest_legendary', worldSpace, 0.92);
@@ -2707,9 +2784,9 @@
       const wandPick = game.rng() > 0.45 ? 'wand_crystal' : 'wand_star';
       grantWeaponToPlayer(staffPick);
       grantWeaponToPlayer(wandPick);
-      showNotice(`👑 BAULE LEGGENDARIO! 2 Armi${gemTxt ? ` · ${gemTxt}` : ''}${eggTxt ? ` · ${eggTxt}` : ''}!`, 3600);
+      showNotice(`👑 FORZIERE LEGGENDARIO! ${gemTxt}${gemTxt ? ' · ' : ''}2 Armi${eggTxt ? ` · ${eggTxt}` : ''}!`, 3800);
     } else {
-      SFX.backpack();
+      playChestSfx('normal');
       spawnParticles(fxX, fxY - 8, '#ffe066', 16, 56, 3.6, worldSpace);
       spawnWorldBurst(fxX, fxY - 6, '#ffe066', '#fff8d4', 'chest_normal', worldSpace, 0.72);
       const w = weaponById(lootId);
@@ -2719,8 +2796,8 @@
         addedW ? `${w.icon} ${w.name}` : '',
         eggTxt
       ].filter(Boolean);
-      const prefix = unlockedBag ? '🎒 Zaino + ' : '🧰 Baule: ';
-      showNotice(`${prefix}${parts.join(' · ') || '+15 HP'}!`, 2800);
+      const prefix = unlockedBag ? '🎒 Zaino + ' : '🧰 Forziere: ';
+      showNotice(`${prefix}${parts.join(' · ') || '+15 HP'}!`, 3000);
       if (!parts.length) pl.hp = Math.min(pl.maxHp, pl.hp + 15);
     }
     if (!$('#bagOverlay').hidden) renderBagModal();
@@ -2880,6 +2957,19 @@
   // ---- REFUGE MASTER TRAINING SYSTEM (LEARN 2♦ · EVOLVE 3♦ · MAX 4 MOVES) ----
   let masterPendingLearnElem = null;
 
+  function applyMoveStatGrowth(entity, elem, amount) {
+    if (!entity?.stats) return;
+    // Grow ATTACCO, DIFESA, MAGIA progressively (+12 new move, +16 evolution, capped at 99!)
+    const bias = elem === 'braci' ? { atk: 2, def: -1, mag: 0 }
+      : elem === 'lampo' ? { atk: 1, def: -1, mag: 2 }
+      : elem === 'rovo'  ? { atk: 0, def: 2, mag: 0 }
+      : elem === 'onda'  ? { atk: -1, def: 2, mag: 1 }
+      : { atk: 0, def: 1, mag: 1 };
+    entity.stats.atk = clamp(entity.stats.atk + amount + bias.atk, 20, 99);
+    entity.stats.def = clamp(entity.stats.def + amount + bias.def, 20, 99);
+    entity.stats.mag = clamp(entity.stats.mag + amount + bias.mag, 20, 99);
+  }
+
   function learnOrUpgradeMove(entity, elem, isUpgrade = false, replaceIdx = -1) {
     if (!entity || !ELEM_IDS.includes(elem)) return false;
     if (!entity.moves) entity.moves = [];
@@ -2891,6 +2981,7 @@
       entity.gems[elem] -= 3;
       game.gemPool.spent += 3;
       existing.level++;
+      applyMoveStatGrowth(entity, elem, 16);
       syncEntityPowers(entity);
       return true;
     }
@@ -2900,8 +2991,12 @@
     entity.gems[elem] -= 2;
     game.gemPool.spent += 2;
     const entry = { elem, level: 1 };
-    if (entity.moves.length >= 4) entity.moves[replaceIdx] = entry;
-    else entity.moves.push(entry);
+    const wasReplacing = entity.moves.length >= 4;
+    if (wasReplacing) entity.moves[replaceIdx] = entry;
+    else {
+      entity.moves.push(entry);
+      applyMoveStatGrowth(entity, elem, 12);
+    }
     syncEntityPowers(entity);
     return true;
   }
@@ -2932,12 +3027,13 @@
     if (!pl) return;
     const gemsEl = $('#masterGems');
     if (gemsEl) {
+      const st = pl.stats || { atk: 28, def: 26, mag: 28 };
       gemsEl.innerHTML = ELEM_IDS.map((k) => {
         const pw = powerById(k);
         const n = pl.gems?.[k] || 0;
         const aff = pl.affinity === k ? ' ★' : '';
         return `<span class="master-gem-chip ${n > 0 ? '' : 'is-empty'} ${pl.affinity === k ? 'is-aff' : ''}" style="--gem-bg:${pw.cardBg}"><img class="gem-ico" src="assets/ui/gem_${k}.png" alt="" /><span>${pw.name}${aff}</span><b>${n}</b></span>`;
-      }).join('');
+      }).join('') + `<span class="master-gem-chip is-aff" style="--gem-bg:#fff3c4"><span>⚔${st.atk} 🛡${st.def} ✨${st.mag}</span></span>`;
     }
     const slotsTitle = $('#masterSlotsTitle');
     if (slotsTitle) {
@@ -3155,45 +3251,88 @@
   // ---- FORTNITE-STYLE DROP-IN MAP & 2.5D SKY DESCENT ----
   function isLandTile(wx, wy) {
     const c = cellAt(wx, wy);
-    return Boolean(c && c.kind !== 'water' && !c.tree);
+    return Boolean(c && c.kind !== 'water' && c.kind !== 'border' && !c.tree);
   }
 
   function snapToReachableLand(wx, wy) {
     const cx = clamp(wx, TILE * 2, WORLD_W - TILE * 2);
     const cy = clamp(wy, TILE * 2, WORLD_H - TILE * 2);
     if (isLandTile(cx, cy) && walkable(cx, cy, 8, false, false) && !insideHouse(cx, cy, 18)) {
-      // Confirm it is near reachableLand (not an isolated rock)
       if (!game.reachableLand.length || game.reachableLand.some((p) => dist(p, { x: cx, y: cy }) < TILE * 3.5)) {
         return { x: cx, y: cy };
       }
     }
-    // Snap to closest reachable dry land point outside houses!
     let best = null;
     let bestD = Infinity;
     for (const pt of game.reachableLand) {
       if (insideHouse(pt.x, pt.y, 18)) continue;
       const c = cellAt(pt.x, pt.y);
-      if (!c || c.kind === 'water' || c.tree) continue;
+      if (!c || c.kind === 'water' || c.kind === 'border' || c.tree) continue;
       const d = Math.hypot(pt.x - cx, pt.y - cy);
       if (d < bestD) { bestD = d; best = pt; }
     }
     return best ? { x: best.x, y: best.y } : { x: CENTER.x, y: CENTER.y + 42 };
   }
 
+  function findDistrictAt(x, y) {
+    if (!game.districts || !game.districts.length) return null;
+    let best = null, bestD = Infinity;
+    for (const d of game.districts) {
+      const dd = Math.hypot(x - d.x, y - d.y);
+      if (dd <= (d.radius || 235) && dd < bestD) { bestD = dd; best = d; }
+    }
+    return best;
+  }
+
+  function triggerDistrictBanner(d) {
+    if (!d) return;
+    game.districtBanner = {
+      name: d.name,
+      masterName: d.masterName,
+      accent: d.accent || '#ffe875',
+      startedAt: performance.now(),
+      until: performance.now() + 3100
+    };
+    const db = $('#districtBanner');
+    if (db) {
+      const nEl = db.querySelector('.district-name') || $('#districtName');
+      const mEl = db.querySelector('.district-master') || $('#districtMaster');
+      if (nEl) nEl.textContent = d.name;
+      if (mEl) mEl.textContent = `✦ ${d.masterName}`;
+      if (!nEl && !mEl) db.innerHTML = `<strong>${d.name}</strong><small>✦ ${d.masterName}</small>`;
+      db.style.setProperty('--district-accent', d.accent || '#ffe875');
+      db.hidden = false;
+      db.classList.remove('visible');
+      void db.offsetWidth;
+      db.classList.add('visible');
+    }
+  }
+
+  function checkDistrictBanner() {
+    if (game.state !== 'world' || !game.player) return;
+    const d = findDistrictAt(game.player.x, game.player.y);
+    const nextId = d ? d.id : null;
+    if (nextId !== game.currentDistrictId) {
+      game.currentDistrictId = nextId;
+      if (d) triggerDistrictBanner(d);
+    }
+  }
+
   function describeDropSpot(x, y) {
     const pt = { x, y };
     const cell = cellAt(x, y);
-    let zone = '🌿 Prato delle Rune';
-    if (game.isletCenters.some((isl) => dist(pt, isl) < 110)) zone = '🏝 Isolotto Segreto';
+    const distHit = findDistrictAt(x, y);
+    let zone = '🌿 Terre delle Rune';
+    if (distHit) zone = `🏘 ${distHit.name} (${distHit.masterName})`;
+    else if (game.isletCenters.some((isl) => dist(pt, isl) < 110)) zone = '🏝 Isolotto Segreto';
     else if (cell?.kind === 'plaza' || game.landmarks.some((lm) => dist(pt, lm) < 92)) zone = '✦ Santuario dell\'Obelisco';
-    else if (game.houses.some((h) => dist(pt, h) < 130)) zone = '🏡 Villaggio dei Rifugi';
-    else if (cell?.kind === 'sand' || cell?.kind === 'bridge' || (cell?.landDist || 9) <= 2) zone = '🌊 Baia Costiera';
+    else if (cell?.kind === 'sand' || cell?.kind === 'bridge' || (cell?.landDist || 9) <= 2) zone = '🌊 Riva & Laghi';
     else if (game.trees.reduce((acc, tr) => acc + (dist(pt, tr) < 95 ? 1 : 0), 0) >= 2 || cell?.tallGrass) zone = '🌲 Bosco Antico';
     const dOb = dist(pt, CENTER);
     const nearChests = (game.chests || []).reduce((acc, ch) => acc + (dist(pt, ch) < 260 ? 1 : 0), 0);
-    const risk = dOb < 260
-      ? '⚠ Alta affluenza · Case & Molti bauli'
-      : (nearChests >= 3 || dOb < 560 ? '⚖ Affluenza media · Buoni bauli' : '🌿 Zona tranquilla · Pochi rivali');
+    const risk = (distHit || dOb < 250)
+      ? '⚠ Zona calda · Maestro & Forzieri'
+      : (nearChests >= 3 || dOb < 560 ? '⚖ Affluenza media · Gemme & Forzieri' : '🌿 Zona tranquilla · Pochi rivali');
     const domPw = powerById(game.islandStyle?.dominantElem || 'rovo');
     return `${zone} · ${risk} · ♦${domPw.name} 40%`;
   }
@@ -3322,7 +3461,24 @@
       dctx.fill(); dctx.stroke();
     }
 
-    // 4. Four Village Refuge houses
+    // 4. Four Named GTA/Vice City Districts + Master Houses!
+    for (const d of game.districts || []) {
+      const dx = d.x * sx, dy = d.y * sy;
+      dctx.save();
+      dctx.strokeStyle = d.accent || '#ffe875';
+      dctx.fillStyle = 'rgba(20, 28, 46, 0.25)';
+      dctx.lineWidth = 1.2;
+      dctx.beginPath(); dctx.arc(dx, dy, 12, 0, Math.PI * 2); dctx.fill(); dctx.stroke();
+      dctx.font = '800 7.5px system-ui, sans-serif';
+      dctx.textAlign = 'center';
+      dctx.lineWidth = 2.6; dctx.strokeStyle = '#141e33';
+      const ly = clamp(dy + 17, 12, h - 6);
+      const lx = clamp(dx, 36, w - 36);
+      dctx.strokeText(d.name.toUpperCase(), lx, ly);
+      dctx.fillStyle = '#fffdf4';
+      dctx.fillText(d.name.toUpperCase(), lx, ly);
+      dctx.restore();
+    }
     for (const hs of game.houses || []) {
       const hx = hs.x * sx, hy = hs.y * sy;
       dctx.fillStyle = hs.roof || '#e08b4f';
@@ -3452,9 +3608,11 @@
     setSeed((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
     buildWorld();
     game.terrainCanvas = buildTerrainCanvas();
+    const startStats = computeBaseHeroStats(game.selectedPower, game.selectedHeight);
     game.player = {
       x: CENTER.x, y: CENTER.y + 42, hp: 100, maxHp: 100,
       affinity: game.selectedPower, power: game.selectedPower, skin: game.selectedSkin,
+      stats: { ...startStats }, baseStats: { ...startStats },
       moves: [], powers: [], moveLevels: {}, gems: emptyGems(),
       gender: game.selectedGender,
       heightFactor: HEIGHTS.find((h) => h.id === game.selectedHeight)?.factor || 1,
@@ -3512,6 +3670,7 @@
     if ($('#masterOverlay')) $('#masterOverlay').hidden = true;
     if ($('#customizeDrawer')) $('#customizeDrawer').hidden = true;
     if ($('#killFeed')) $('#killFeed').hidden = true;
+    if ($('#districtBanner')) { $('#districtBanner').hidden = true; $('#districtBanner').classList.remove('visible'); }
     if ($('#obeliskSummonBtn')) $('#obeliskSummonBtn').hidden = true;
     $('#exploreHud').hidden = false;
     $('#exploreControls').hidden = false;
@@ -3924,9 +4083,10 @@
 
     const p = powerById(game.player.power || game.player.affinity);
     const learnedCount = (game.player.moves || []).length;
+    const st = game.player.stats || { atk: 28, def: 26, mag: 28 };
     $('#powerBadgeImg').src = p.badge;
     $('#powerName').textContent = learnedCount > 0 ? `${p.name} · ${learnedCount}/4` : `Aff. ${p.name} (0 Mosse)`;
-    $('#powerSubLabel').textContent = learnedCount > 0 ? '+15% AFF.' : 'CERCA CASA';
+    $('#powerSubLabel').textContent = `⚔${st.atk} 🛡${st.def} ✨${st.mag}`;
 
     const ownedEl = $('#ownedElements');
     const ownedKey = (game.player.moves || []).map((m) => `${m.elem}${m.level}`).join(',') + ':' + game.player.power;
@@ -4073,10 +4233,11 @@
     zHint.classList.toggle('danger', outside || suddenDeath);
     zHint.textContent = outside ? '! RIENTRA NELLA LUCE' : (suddenDeath ? '⚡ ANELLO A ZERO!' : (game.player.hidden ? '✿ NASCONDIGLIO' : (game.truceRemaining > 0 ? '🕊 NESSUN DUELLO' : '◉ CERCHIO SICURO')));
 
-    // Live Island Style + Biome Indicator (matches the exact battle arena that will trigger here!)
+    // Live Planet Style + District / Biome Indicator
     const arenaId = determineBattleArena();
-    const styleName = game.islandStyle?.name || 'ARCIPELAGO';
-    $('#biomeTag').textContent = `${styleName} · ${ARENAS[arenaId].short}`;
+    const styleName = game.islandStyle?.name || 'PIANETA';
+    const curDist = game.districts?.find((d) => d.id === game.currentDistrictId);
+    $('#biomeTag').textContent = curDist ? `${styleName} · ${curDist.name.toUpperCase()}` : `${styleName} · ${ARENAS[arenaId].short}`;
 
     if (game.state !== 'world') {
       setCtxButton(false);
@@ -4626,11 +4787,12 @@
       if (pl.dropTimer <= 0) {
         pl.dropZ = 0;
         SFX.land();
-        SFX.voice('start', heroVoicePitch());
+        playHeroVoice(pl.skin, 'start');
         spawnWorldBurst(pl.x, pl.y - 2, '#ffe875', '#8efbf2', 'chest_legendary', true, 0.75);
         spawnParticles(pl.x, pl.y, '#ffe875', 22, 95, 4.0, true);
         const obSec = game.obelisk?.sector || 'Centro';
         showNotice(`${game.islandStyle.name} · ✦ Obelisco a ${obSec} · 🕊 Tregua 35s!`, 3400);
+        checkDistrictBanner();
       }
     }
 
@@ -5083,9 +5245,11 @@
       }
     } else game.nextZoneDamage = 0;
 
-    // Collect Pickups (Finite Elemental Gems, Unique Eggs, AND Vigore Potions — NO auto-learned moves!)
+    // Collect Pickups (Finite Elemental Gems with comfortable 34px radius, Unique Eggs, AND Vigore Potions!)
+    if (!isDropping) checkDistrictBanner();
     for (const pk of game.pickups) {
-      if (pk.taken || dist(pl, pk) > 25) continue;
+      const pickRadius = pk.kind === 'gem' ? 34 : 26;
+      if (pk.taken || dist(pl, pk) > pickRadius) continue;
       if (pk.kind === 'potion') {
         pk.taken = true;
         const before = pl.hp;
@@ -5216,13 +5380,17 @@
     const pl = game.player;
     const eqWep = weaponById(pl?.equippedWeapon);
     const wepAtk = eqWep ? eqWep.atk : 0;
+    const st = pl?.stats || { atk: 28, def: 26, mag: 28 };
+    const baseSt = pl?.baseStats || { atk: 28, def: 26, mag: 28 };
+    // Progressive stat bonus from ATTACCO & MAGIA learned/evolved from Masters!
+    const statOffBonus = Math.max(0, Math.round((st.atk - baseSt.atk) * 0.14 + (st.mag - baseSt.mag) * 0.16));
     const mod = typeModifier(move.type, enemy?.power || 'lampo');
     const isUlt = isUltOverride !== null ? isUltOverride : Boolean(move.isUltimate);
     const affinity = move.type === pl?.affinity;
     const affMult = affinity ? 1.15 : 1.0;
     const shieldMult = game.battle?.enemyShield ? 0.7 : 1.0;
     const ultMult = isUlt ? 1.5 : 1.0;
-    const baseP = move.power + wepAtk;
+    const baseP = move.power + wepAtk + statOffBonus;
     const base = Math.max(8, Math.round(baseP * affMult * mod.factor * ultMult * shieldMult));
     const dr = pl?.dragon;
     let dragon = 0;
@@ -5311,7 +5479,7 @@
         b.message = `⚠️ Agguato! ${bot.name} colpisce con ${em.name}: −${dmg} HP!`;
         SFX.spell(bot.power);
         scheduleBattle(b, () => SFX.hit(mod.factor, false), 260);
-        game.lastFx = { color: ep.color, element: bot.power, type: 'enemy', time: 0, burstDone: false };
+        game.lastFx = { color: ep.color, element: bot.power, moveLevel: 1, moveName: em.name, type: 'enemy', time: 0, burstDone: false };
         b.damageFloat = { text: `−${dmg}`, sub: 'AGGUATO!', element: bot.power, side: 'player', color: '#ffad7d', time: 0 };
         scheduleBattle(b, () => { b.flash = 0.25; b.shake = 3.5; }, 240);
         updateBattleHUD();
@@ -5710,7 +5878,7 @@
       SFX.voice(mythicSummon ? 'dragon' : (isUlt ? 'ult' : `cast_${move.type}`), heroVoicePitch());
       scheduleBattle(b, () => SFX.hit(mod.factor, crit || isUlt), 280);
 
-      game.lastFx = { color: move.color, element: move.type, type: 'attack', time: 0, burstDone: false };
+      game.lastFx = { color: move.color, element: move.type, moveLevel: clamp(move.level || 1, 1, 3), moveName: move.name, type: 'attack', time: 0, burstDone: false };
       const mangaWord = (dragonBonus > 0 || mythicSummon)
         ? MANGA_SFX.dragon
         : (isUlt ? 'ドーン!!' : (MANGA_SFX[move.type] || 'ドーン!!'));
@@ -5722,8 +5890,8 @@
       };
       scheduleBattle(b, () => {
         b.enemyFlash = 0.28;
-        b.shake = (crit || isUlt) ? 6 : 3.5;
-        b.impactFlash = (crit || isUlt || mod.badge === 'SUPER' || mythicSummon) ? 0.12 : 0.08;
+        b.shake = (move.level >= 3) ? 8.0 : ((crit || isUlt) ? 6 : 3.5);
+        b.impactFlash = (crit || isUlt || mod.badge === 'SUPER' || mythicSummon || move.level >= 3) ? 0.12 : 0.08;
         b.impactSide = 'enemy';
         b.impactColor = move.color;
       }, 270);
@@ -5782,7 +5950,9 @@
         const burnBonus = em.bonus === 'burn' ? 4 : 0;
         const raw = (em.power + wepBonus + burnBonus) * randBetween(0.54, 0.74) * lvMult * mod.factor * superMult;
         const shieldOn = Boolean(b.playerShield);
-        const dmg = Math.max(4, Math.round(raw * (shieldOn ? 0.45 : 1)));
+        const pDef = game.player.stats?.def || 26;
+        const defMult = 1 - clamp((pDef - 24) * 0.0045, 0, 0.28);
+        const dmg = Math.max(4, Math.round(raw * defMult * (shieldOn ? 0.45 : 1)));
 
         // Fair Rival Dragon bonus strike (+15% if resonant with current planet!)
         const enemyHasDrg = enemy.dragon?.state === 'hatched';
@@ -5834,7 +6004,8 @@
         SFX.spell(enemy.power);
         SFX.voice(`cast_${enemy.power}`, rivalVoicePitch(enemy), 0.78);
         scheduleBattle(b, () => { SFX.hit(mod.factor, Boolean(em.isSuper)); SFX.voice('hit', heroVoicePitch(), 0.74); }, 280);
-        game.lastFx = { color: ep.color, element: enemy.power, type: 'enemy', time: 0, burstDone: false };
+        const eMoveLv = em.isSuper || em.role === 'heavy' ? 3 : (em.role === 'tactic' ? 2 : 1);
+        game.lastFx = { color: ep.color, element: enemy.power, moveLevel: eMoveLv, moveName: em.name, type: 'enemy', time: 0, burstDone: false };
         b.damageFloat = {
           text: `−${dmg + enemyDrgDmg}`, sub: enemyDrgDmg > 0 ? `🐉 +${enemyDrgDmg}` : (em.isSuper ? 'SUPER!' : ''),
           sfxWord: (em.isSuper || enemyDrgDmg > 0) ? (enemyDrgDmg > 0 ? MANGA_SFX.dragon : (MANGA_SFX[enemy.power] || 'ドーン!!')) : '',
@@ -5870,7 +6041,7 @@
     if (game.state !== 'battle') return;
     clearBattleTimers(game.battle);
     SFX.victory();
-    SFX.voice('victory', heroVoicePitch());
+    playHeroVoice(game.player.skin, 'victory');
     enemy.alive = false;
     setEntityBush(enemy, null);
     enemy.bridgeNav = null;
@@ -5908,7 +6079,7 @@
     game.state = 'end';
     game.mode = 'end';
     SFX.setMusic('none');
-    if (won) SFX.victory(); else SFX.defeat();
+    if (won) { SFX.victory(); playHeroVoice(game.player?.skin, 'victory'); } else SFX.defeat();
 
     const placement = won ? 1 : aliveBots().length + 1;
     const result = recordMatchResult(won, placement);
@@ -5942,12 +6113,13 @@
       result.missionXp > 0 ? `+${result.missionXp} MISSIONI` : '',
       result.rankUp ? `NUOVO GRADO: ${result.rankUp.toUpperCase()}!` : `GRADO: ${result.rank.toUpperCase()}`
     ].filter(Boolean).join(' · ');
+    const fSt = game.player?.stats || { atk: 28, def: 26, mag: 28 };
     $('#endStats').innerHTML = `
       <div class="end-stat"><strong>#${placement}</strong><span>POSIZIONE</span></div>
       <div class="end-stat"><strong>${game.player.kills}</strong><span>DUELLI VINTI</span></div>
       <div class="end-stat"><strong>${totalDmg}</strong><span>DANNO TOTALE</span></div>
+      <div class="end-stat"><strong>⚔${fSt.atk} 🛡${fSt.def} ✨${fSt.mag}</strong><span>ATT · DIF · MAG</span></div>
       <div class="end-stat"><strong>${result.missionsDone} / ${result.missionsTotal}</strong><span>MISSIONI (+${result.missionXp} XP)</span></div>
-      <div class="end-stat"><strong>${game.player.powers.length} / 5</strong><span>ELEMENTI · ${game.stats.refugesVisited}/4 RIFUGI</span></div>
       <div class="end-stat"><strong>${won ? '🏆 RE' : (game.stats.defeatedBy || 'ANELLO')}</strong><span>${won ? 'ESITO' : 'SCONFITTO DA'}</span></div>
       <div class="end-stat end-xp"><strong>+${result.xp} XP</strong><span>${xpSub}</span></div>
     `;
@@ -6138,7 +6310,7 @@
       ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
     }
 
-    const im = IMG[h.spriteKey];
+    const im = (h.planetSpriteKey && ready(IMG[h.planetSpriteKey])) ? IMG[h.planetSpriteKey] : IMG[h.spriteKey];
     if (ready(im)) {
       const drawH = 106;
       const drawW = drawH * (im.naturalWidth / im.naturalHeight);
@@ -6182,6 +6354,37 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('🔒 OCCUPATA', x, ly + 0.5);
     }
+    ctx.restore();
+  }
+
+  function drawDecorHouse(dh) {
+    const { x, y, w, h: hh } = dh;
+    ctx.save();
+    drawGlowStamp('house_shadow', 'rgba(16, 34, 48, 0.34)', 'rgba(16, 34, 48, 0.14)', x + 2, y + hh / 2 + 4, w * 0.72, 13, 1);
+    const im = (dh.planetSpriteKey && ready(IMG[dh.planetSpriteKey])) ? IMG[dh.planetSpriteKey] : IMG[dh.spriteKey];
+    if (ready(im)) {
+      const drawH = 82;
+      const drawW = drawH * (im.naturalWidth / im.naturalHeight);
+      ctx.drawImage(im, x - drawW / 2, y + hh / 2 + 6 - drawH, drawW, drawH);
+    } else {
+      ctx.fillStyle = '#efe3c6'; ctx.strokeStyle = '#242c44'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(x - w / 2, y - hh / 2, w, hh, 6); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawStreetLamp(lp, now) {
+    const pulse = 0.72 + Math.sin(now / 320 + lp.phase) * 0.22;
+    ctx.save();
+    ctx.fillStyle = 'rgba(16, 34, 48, 0.26)';
+    ctx.beginPath(); ctx.ellipse(lp.x, lp.y + 2, 7, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#242c44'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(lp.x, lp.y); ctx.lineTo(lp.x, lp.y - 24); ctx.stroke();
+    ctx.strokeStyle = '#738296'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(lp.x, lp.y); ctx.lineTo(lp.x, lp.y - 24); ctx.stroke();
+    drawGlowStamp('lamp_glow', 'rgba(255, 246, 178, 0.78)', 'rgba(255, 214, 102, 0.24)', lp.x, lp.y - 26, 17, 17, pulse);
+    ctx.fillStyle = lp.accent || '#ffe875'; ctx.strokeStyle = '#242c44'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(lp.x, lp.y - 26, 4.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
@@ -6837,28 +7040,79 @@
       tctx.restore();
     };
 
-    const isLand = (c) => Boolean(c && c.kind !== 'water' && c.kind !== 'bridge');
+    const isLand = (c) => Boolean(c && c.kind !== 'water' && c.kind !== 'bridge' && c.kind !== 'border');
     const isGrassLike = (c) => Boolean(c && (c.kind === 'grass' || c.kind === 'road' || c.kind === 'plaza'));
     const isRoadLike = (c) => Boolean(c && (c.kind === 'road' || c.kind === 'plaza'));
+    const isBorderCell = (c) => Boolean(c && c.kind === 'border');
 
-    // PASS A: Translucent Feathered Shallow Coastal Lagoon (lets live animated ocean caustics shine through!)
-    const shallowMask = makeSmoothContour((c) => Boolean(c && (c.shallow || isLand(c))), 32, 168);
+    // PASS A: Translucent Feathered Shallow Coastal/Lake Lagoon (lets live animated water caustics shine through!)
+    const shallowMask = makeSmoothContour((c) => Boolean(c && (c.shallow || isLand(c) || isBorderCell(c))), 32, 168);
     const shallowPat = scalePattern(lctx.createPattern(IMG.water_shallow_seamless, 'repeat'), 0.44);
     stampContour(shallowMask, shallowPat, null, 0.46, 0);
 
-    // PASS B: Smooth Organic Curved Sandy Beaches (scaled down 0.42x for crisp grain + wet-sand shoreline rim!)
-    const landMask = makeSmoothContour((c) => isLand(c), 94, 122);
+    // PASS B: Smooth Organic Curved Sandy Shores (around lakes, pools, rivers & Sakura bays!)
+    const landMask = makeSmoothContour((c) => isLand(c) || isBorderCell(c), 94, 122);
     stampContour(landMask, 'rgba(68, 52, 28, 0.25)', null, 1, 2.5);
     const sandPat = scalePattern(lctx.createPattern(IMG.sand_seamless, 'repeat'), 0.42);
     stampContour(landMask, sandPat, null, 1, 0);
 
-    // PASS C: Smooth Organic Hand-Painted Island Meadow (scaled 0.38x for razor-sharp Studio Ghibli grass blades!)
-    const grassMask = makeSmoothContour((c) => isGrassLike(c), 112, 140);
+    // PASS C: Smooth Organic Hand-Painted Planet Meadow
+    const grassMask = makeSmoothContour((c) => isGrassLike(c) || isBorderCell(c), 112, 140);
     stampContour(grassMask, 'rgba(34, 72, 42, 0.24)', null, 1, 2.5);
     const meadowPat = scalePattern(lctx.createPattern(meadowImg, 'repeat'), 0.38);
     stampContour(grassMask, meadowPat, style.grassTint, 1, 0);
 
-    // PASS D: Soft Organic Curved Dirt Roads & Cohesive Carved Stone Sanctuary Plaza
+    // PASS C2: Solid Natural Planetary Borders (Mountains on Gaia, Volcanic Canyon on Ignis, Astral Crystal Rift on Astra, Glacial Cliff on Ventus — NO SEA!)
+    if (style.borderType && style.borderType !== 'sea') {
+      const borderPalettes = {
+        mountain: { base: '#3d5148', mid: '#566d60', peak: '#88a391', line: '#222f2b', accent: '#c9e0ce' },
+        canyon:   { base: '#3b211c', mid: '#5c3329', peak: '#8c4c37', line: '#1f100e', accent: '#ff9b47' },
+        rift:     { base: '#1d1742', mid: '#32266e', peak: '#5742a8', line: '#110d2b', accent: '#c09eff' },
+        plateau:  { base: '#2c4154', mid: '#45637d', peak: '#88adc4', line: '#192634', accent: '#e0f4ff' }
+      };
+      const bpal = borderPalettes[style.borderType] || borderPalettes.mountain;
+      const borderMaskC = makeSmoothContour((c) => isBorderCell(c), 96, 130);
+      stampContour(borderMaskC, 'rgba(14, 20, 32, 0.38)', null, 1, 5);
+      stampContour(borderMaskC, bpal.base, null, 1, 0);
+      const innerBorderMask = makeSmoothContour((c, tx, ty) => isBorderCell(c) && (tx < 4 || tx >= COLS - 4 || ty < 4 || ty >= ROWS - 4 || isBorderCell(game.map[ty - 1]?.[tx]) && isBorderCell(game.map[ty + 1]?.[tx])), 102, 134);
+      stampContour(innerBorderMask, bpal.mid, null, 0.92, 0);
+
+      // Stylized mountain peaks / basalt spires / astral crystals scattered along the planetary rim!
+      tctx.save();
+      for (let ty = 1; ty < ROWS - 1; ty += 2) {
+        for (let tx = 1; tx < COLS - 1; tx += 2) {
+          if (!isBorderCell(game.map[ty][tx])) continue;
+          const n = mapNoise(tx, ty, 73);
+          if (n < 0.34) continue;
+          const bx = tx * TILE + TILE * 0.5 + (n - 0.5) * 14;
+          const by = ty * TILE + TILE * 0.8;
+          const pw = 22 + n * 24;
+          const ph = 20 + n * 24;
+          tctx.fillStyle = n > 0.72 ? bpal.peak : bpal.mid;
+          tctx.strokeStyle = bpal.line;
+          tctx.lineWidth = 1.8;
+          tctx.beginPath();
+          tctx.moveTo(bx - pw * 0.55, by + 6);
+          tctx.lineTo(bx - pw * 0.08, by - ph);
+          tctx.lineTo(bx + pw * 0.55, by + 6);
+          tctx.closePath();
+          tctx.fill(); tctx.stroke();
+          // Sunlit facet / magma glow / crystal gleam
+          tctx.fillStyle = bpal.accent;
+          tctx.globalAlpha = style.borderType === 'canyon' || style.borderType === 'rift' ? 0.42 : 0.34;
+          tctx.beginPath();
+          tctx.moveTo(bx - pw * 0.08, by - ph);
+          tctx.lineTo(bx + pw * 0.14, by - ph * 0.35);
+          tctx.lineTo(bx - pw * 0.22, by - ph * 0.32);
+          tctx.closePath();
+          tctx.fill();
+          tctx.globalAlpha = 1;
+        }
+      }
+      tctx.restore();
+    }
+
+    // PASS D: Soft Organic Curved Paved Roads & Cohesive Carved Stone Sanctuary Plaza
     const roadMask = makeSmoothContour((c) => isRoadLike(c), 114, 138);
     stampContour(roadMask, 'rgba(110, 82, 46, 0.28)', null, 1, 1.6);
     const roadTex = ready(IMG.tile_road_dirt) ? scalePattern(lctx.createPattern(IMG.tile_road_dirt, 'repeat'), 0.82) : '#d2b47c';
@@ -6869,7 +7123,8 @@
       emerald:   { center: '#e5efe4', mid: '#c3d7c9', edge: '#97b2a4', rune: '#5eead4', ink: 'rgba(36, 44, 68, 0.30)' },
       sakura:    { center: '#f5ecee', mid: '#dccbd1', edge: '#b59fa9', rune: '#ff9ec7', ink: 'rgba(54, 38, 56, 0.28)' },
       amber:     { center: '#f5ebd2', mid: '#dbca9d', edge: '#b59d6d', rune: '#ffd166', ink: 'rgba(58, 42, 26, 0.30)' },
-      moonfjord: { center: '#dcecf0', mid: '#b0cbd6', edge: '#819faf', rune: '#80f5ff', ink: 'rgba(24, 42, 64, 0.34)' }
+      moonfjord: { center: '#dcecf0', mid: '#b0cbd6', edge: '#819faf', rune: '#80f5ff', ink: 'rgba(24, 42, 64, 0.34)' },
+      aether:    { center: '#e7e2f7', mid: '#c4b8e6', edge: '#9687c7', rune: '#ffe875', ink: 'rgba(32, 24, 68, 0.34)' }
     };
     const ppal = plazaPalettes[style.id] || plazaPalettes.emerald;
     const pR = TILE * 2.94;
@@ -7294,6 +7549,14 @@
       if (h.x > game.cameraX - 96 && h.x < game.cameraX + VIEW_W + 96 && h.y > game.cameraY - 96 && h.y < game.cameraY + VIEW_H + 115)
         items.push({ y: h.y + h.h / 2, type: 'house', ref: h });
     }
+    for (const dh of game.decorHouses || []) {
+      if (dh.x > game.cameraX - 84 && dh.x < game.cameraX + VIEW_W + 84 && dh.y > game.cameraY - 84 && dh.y < game.cameraY + VIEW_H + 98)
+        items.push({ y: dh.y + dh.h / 2, type: 'decorHouse', ref: dh });
+    }
+    for (const lp of game.lamps || []) {
+      if (lp.x > game.cameraX - 30 && lp.x < game.cameraX + VIEW_W + 30 && lp.y > game.cameraY - 40 && lp.y < game.cameraY + VIEW_H + 30)
+        items.push({ y: lp.y, type: 'lamp', ref: lp });
+    }
     for (const st of game.structures) {
       if (st.x > game.cameraX - 32 && st.x < game.cameraX + VIEW_W + 32 && st.y > game.cameraY - 32 && st.y < game.cameraY + VIEW_H + 32)
         items.push({ y: st.y + TILE / 2, type: 'structure', ref: st });
@@ -7400,6 +7663,10 @@
         drawSpriteGrounded(IMG.prop_flora_signpost, it.ref.x, it.ref.y, 31, 0, 9.5);
       } else if (it.type === 'house') {
         drawHouse(it.ref, now);
+      } else if (it.type === 'decorHouse') {
+        drawDecorHouse(it.ref);
+      } else if (it.type === 'lamp') {
+        drawStreetLamp(it.ref, now);
       } else if (it.type === 'structure') {
         drawStructure(it.ref, now);
       } else if (it.type === 'material') {
@@ -7410,9 +7677,10 @@
         const tr = it.ref;
         const sc = tr.scale || 1;
         const playerBehind = !pl.hidden && pl.y < tr.y && Math.abs(pl.x - tr.x) < 28 && (tr.y - pl.y) < 68;
+        const tIm = ready(IMG[tr.sprite]) ? IMG[tr.sprite] : IMG[tr.fallbackSprite || 'prop_tree_oak'];
         ctx.save();
         if (playerBehind) ctx.globalAlpha = 0.56;
-        drawSpriteGrounded(IMG[tr.sprite], tr.x, tr.y, 74 * sc, 0, 22 * sc, 0, Boolean(tr.flip));
+        drawSpriteGrounded(tIm, tr.x, tr.y, 74 * sc, 0, 22 * sc, 0, Boolean(tr.flip));
         ctx.restore();
       } else if (it.type === 'bush') {
         const isHiding = pl.hiddenBushId === it.ref.id;
@@ -7496,35 +7764,48 @@
           const eggIm = ready(IMG[`dragon_egg_${it.ref.species}`]) ? IMG[`dragon_egg_${it.ref.species}`] : IMG.dragon_egg;
           drawSpriteGrounded(eggIm, it.ref.x, it.ref.y - 2, 25, bob, 9);
         } else if (it.ref.kind === 'gem') {
+          // v5.1 SUPER-VISIBLE GROUND GEMS (~32px tall + pulsing luminous halo + crystal sparkle!)
           const pw = powerById(it.ref.power);
-          const gx = it.ref.x, gy = it.ref.y - 10 + bob;
-          drawGlowStamp(`pickup_${pw.id}`, `${pw.color}99`, `${pw.color}30`, gx, gy, 14, 14, 1);
+          const gemBob = Math.sin(now / 220 + it.ref.phase) * 4.4;
+          const pulse = 0.55 + Math.sin(now / 240 + it.ref.phase) * 0.45;
+          const gx = it.ref.x, gy = it.ref.y - 16 + gemBob;
+          // Pulsing ground glow ring + radial crystal aura
+          ctx.save();
+          ctx.strokeStyle = `${pw.color}${Math.round((0.45 + pulse * 0.4) * 255).toString(16).padStart(2, '0')}`;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath(); ctx.ellipse(gx, it.ref.y + 1, 12 + pulse * 4, 4.8 + pulse * 1.6, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+          drawGlowStamp(`pickup_${pw.id}`, `${pw.color}dd`, `${pw.color}44`, gx, gy, 22 + pulse * 4, 22 + pulse * 4, 0.95);
           const gemIm = IMG[`gem_${pw.id}`];
           if (ready(gemIm)) {
-            drawSpriteGrounded(gemIm, it.ref.x, it.ref.y - 2, 21, bob, 7.5);
+            drawSpriteGrounded(gemIm, it.ref.x, it.ref.y - 2, 32, gemBob, 11);
           } else {
-            // Crisp cel-shaded faceted elemental diamond gem vector fallback
             ctx.save();
-            ctx.fillStyle = 'rgba(18, 36, 48, 0.24)';
-            ctx.beginPath(); ctx.ellipse(it.ref.x, it.ref.y + 1, 7, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(18, 36, 48, 0.28)';
+            ctx.beginPath(); ctx.ellipse(it.ref.x, it.ref.y + 1, 10, 4, 0, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = pw.color;
             ctx.strokeStyle = '#242c44';
-            ctx.lineWidth = 2.0;
+            ctx.lineWidth = 2.4;
             ctx.beginPath();
-            ctx.moveTo(gx, gy - 9); ctx.lineTo(gx + 7.5, gy); ctx.lineTo(gx, gy + 9); ctx.lineTo(gx - 7.5, gy);
+            ctx.moveTo(gx, gy - 14); ctx.lineTo(gx + 11.5, gy); ctx.lineTo(gx, gy + 14); ctx.lineTo(gx - 11.5, gy);
             ctx.closePath();
             ctx.fill(); ctx.stroke();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
             ctx.beginPath();
-            ctx.moveTo(gx, gy - 6.5); ctx.lineTo(gx + 3.5, gy - 1); ctx.lineTo(gx, gy + 1.5); ctx.lineTo(gx - 3.5, gy - 1);
+            ctx.moveTo(gx, gy - 10); ctx.lineTo(gx + 5.2, gy - 1.5); ctx.lineTo(gx, gy + 2.5); ctx.lineTo(gx - 5.2, gy - 1.5);
             ctx.closePath();
             ctx.fill();
-            if ((it.ref.amount || 1) > 1) {
-              ctx.fillStyle = '#fffdf4'; ctx.font = '900 8px system-ui, sans-serif'; ctx.textAlign = 'center';
-              ctx.lineWidth = 2.4; ctx.strokeStyle = '#242c44';
-              ctx.strokeText(`×${it.ref.amount}`, gx + 9, gy - 5);
-              ctx.fillText(`×${it.ref.amount}`, gx + 9, gy - 5);
-            }
+            ctx.restore();
+          }
+          // Orbiting crystalline glint star
+          const sAng = now / 380 + it.ref.phase;
+          drawSparkleStar(gx + Math.cos(sAng) * 11, gy - 6 + Math.sin(sAng) * 6, 4.6 * pulse + 1.4, '#fffdf4', 0.92);
+          if ((it.ref.amount || 1) > 1) {
+            ctx.save();
+            ctx.fillStyle = '#fffdf4'; ctx.font = '900 10px system-ui, sans-serif'; ctx.textAlign = 'center';
+            ctx.lineWidth = 3; ctx.strokeStyle = '#242c44';
+            ctx.strokeText(`×${it.ref.amount}`, gx + 13, gy - 10);
+            ctx.fillText(`×${it.ref.amount}`, gx + 13, gy - 10);
             ctx.restore();
           }
         } else {
@@ -7975,6 +8256,38 @@
       ctx.restore();
     }
 
+    // GTA / Vice City District Entry Banner (canvas fallback when #districtBanner isn't in DOM, and syncs DOM visibility!)
+    if (game.districtBanner) {
+      if (now < game.districtBanner.until) {
+        if (!$('#districtBanner')) {
+          const el = now - game.districtBanner.startedAt;
+          const rem = game.districtBanner.until - now;
+          const fade = clamp(Math.min(el / 320, rem / 450), 0, 1);
+          const slide = (1 - clamp(el / 340, 0, 1)) * 22;
+          ctx.save();
+          ctx.globalAlpha = fade;
+          const bx = VIEW_W - 14 + slide, by = VIEW_H - 134;
+          ctx.textAlign = 'right';
+          ctx.font = '900 italic 19px system-ui, sans-serif';
+          ctx.lineWidth = 5; ctx.strokeStyle = '#181e34';
+          ctx.strokeText(game.districtBanner.name, bx, by);
+          ctx.fillStyle = game.districtBanner.accent || '#ffe875';
+          ctx.fillText(game.districtBanner.name, bx, by);
+          ctx.font = '800 10.5px system-ui, sans-serif';
+          ctx.lineWidth = 3.2; ctx.strokeStyle = '#181e34';
+          const sub = `✦ ${game.districtBanner.masterName.toUpperCase()}`;
+          ctx.strokeText(sub, bx, by + 15);
+          ctx.fillStyle = '#fffdf4';
+          ctx.fillText(sub, bx, by + 15);
+          ctx.restore();
+        }
+      } else {
+        const db = $('#districtBanner');
+        if (db) { db.classList.remove('visible'); db.hidden = true; }
+        game.districtBanner = null;
+      }
+    }
+
     drawMinimap(now);
   }
 
@@ -8007,6 +8320,25 @@
     ctx.strokeStyle = '#ffe58f'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.arc(x + CENTER.x * sx, y + CENTER.y * sy, game.zoneRadius * sx, 0, Math.PI * 2); ctx.stroke();
 
+    // Super-visible colored diamonds for uncollected Ground Gems on the minimap!
+    for (const pk of game.pickups || []) {
+      if (pk.taken || pk.kind !== 'gem') continue;
+      const gx = x + pk.x * sx, gy = y + pk.y * sy;
+      ctx.fillStyle = powerById(pk.power).color;
+      ctx.strokeStyle = '#162033';
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy - 2.3); ctx.lineTo(gx + 2.0, gy); ctx.lineTo(gx, gy + 2.3); ctx.lineTo(gx - 2.0, gy);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+    // District markers on minimap
+    for (const d of game.districts || []) {
+      const dx = x + d.x * sx, dy = y + d.y * sy;
+      ctx.strokeStyle = d.accent || '#ffe875';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.arc(dx, dy, 3.2, 0, Math.PI * 2); ctx.stroke();
+    }
     for (const ch of game.chests) {
       if (ch.opened) continue;
       const isSpecial = ch.tier === 'mythic' || ch.tier === 'legendary';
@@ -8098,13 +8430,33 @@
     ctx.restore();
   }
 
+  // ---- 15 UNIQUE BATTLE MOVE ANIMATIONS (5 ELEMENTS × 3 LEVELS LV.1/LV.2/LV.3) ----
+  const MOVE_VFX_MAP = Object.freeze({
+    lampo_1: 'scintilla_etere',   // 3 homing prismatic darts
+    lampo_2: 'impulso_astrale',   // violet-gold shockwave rings + arcane runes
+    lampo_3: 'folgore_eterea',    // cosmic sky pillar + star burst
+    braci_1: 'dardo_fuoco',       // arcing fireball + ember trail
+    braci_2: 'vampata',           // spiraling flame pillar from below
+    braci_3: 'meteora_ignis',     // giant meteor from top-right + magma crater wave
+    rovo_1:  'sasso_runico',      // 3 rotating runic boulders
+    rovo_2:  'radici_pietra',     // erupting emerald crystal spires from ground
+    rovo_3:  'sisma_antico',      // tectonic fracture + giant rising monolith
+    brina_1: 'lama_vento',        // 2 crossed cyan wind crescents
+    brina_2: 'raffica_gelida',    // tornado vortex + crystal shards
+    brina_3: 'tempesta_celeste',  // full-arena hurricane + wind lightning
+    onda_1:  'getto_acqua',       // high-pressure sapphire water stream + foam
+    onda_2:  'marea',             // translucent ocean wave sweeping arena
+    onda_3:  'tidal_wave'         // abyssal tsunami + explosive water geysers
+  });
+
   function drawElementalBattleVfx(fx, from, to, fxX, fxY, t, f, now) {
     const el = fx.element;
+    const lv = clamp(fx.moveLevel || 1, 1, 3);
     const imp = t > 0.42 ? clamp((t - 0.42) / 0.54, 0, 1) : 0;
+    const animKey = el === 'cura' ? 'cura' : (MOVE_VFX_MAP[`${el}_${lv}`] || 'scintilla_etere');
     ctx.save();
 
-    if (el === 'cura') {
-      // Twin emerald-gold ascending light helices + glowing halo + rotating healing stars!
+    if (animKey === 'cura') {
       const cx = to.x, baseY = to.y + 52;
       const haloG = ctx.createRadialGradient(cx, to.y, 8, cx, to.y, 74);
       haloG.addColorStop(0, `rgba(170, 255, 206, ${0.42 * (1 - t * 0.5)})`);
@@ -8112,7 +8464,6 @@
       haloG.addColorStop(1, 'rgba(82, 232, 145, 0)');
       ctx.fillStyle = haloG;
       ctx.beginPath(); ctx.arc(cx, to.y, 74, 0, Math.PI * 2); ctx.fill();
-
       for (let strand = 0; strand < 2; strand++) {
         ctx.strokeStyle = strand === 0 ? '#74f5a3' : '#ffe885';
         ctx.lineWidth = 3.2;
@@ -8136,155 +8487,398 @@
       return;
     }
 
-    if (el === 'lampo') {
-      // Jagged animated lightning bolts from sky + caster to target + orbiting electric arcs!
-      const drawBolt = (x0, y0, x1, y1, jitter, lw, col) => {
-        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        ctx.beginPath(); ctx.moveTo(x0, y0);
-        const segs = 6;
-        for (let s = 1; s < segs; s++) {
-          const u = s / segs;
-          const j = Math.sin(now * 0.08 + s * 4.7 + x0) * jitter;
-          const k = Math.cos(now * 0.07 + s * 3.3) * jitter * 0.6;
-          ctx.lineTo(x0 + (x1 - x0) * u + j, y0 + (y1 - y0) * u + k);
-        }
-        ctx.lineTo(x1, y1);
-        ctx.stroke();
-      };
-      if (t < 0.62) {
-        drawBolt(from.x, from.y, fxX, fxY, 13, 6.5, 'rgba(255, 224, 82, 0.45)');
-        drawBolt(from.x, from.y, fxX, fxY, 12, 2.8, '#fffdf4');
+    const drawBolt = (x0, y0, x1, y1, jitter, lw, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(x0, y0);
+      const segs = 6;
+      for (let s = 1; s < segs; s++) {
+        const u = s / segs;
+        const j = Math.sin(now * 0.08 + s * 4.7 + x0) * jitter;
+        const k = Math.cos(now * 0.07 + s * 3.3) * jitter * 0.6;
+        ctx.lineTo(x0 + (x1 - x0) * u + j, y0 + (y1 - y0) * u + k);
       }
-      if (t > 0.36 && t < 0.82) {
-        // Sky strike bolt descending onto target!
-        drawBolt(to.x + 14, to.y - 165, to.x, to.y, 16, 8, 'rgba(255, 224, 82, 0.46)');
-        drawBolt(to.x + 14, to.y - 165, to.x, to.y, 14, 3.2, '#ffffff');
-      }
-      if (imp > 0) {
-        for (let ai = 0; ai < 3; ai++) {
-          const a0 = now / 90 + ai * 2.1;
-          const r = 18 + imp * 42;
-          drawBolt(to.x + Math.cos(a0) * r, to.y + Math.sin(a0) * r, to.x + Math.cos(a0 + 1.1) * r, to.y + Math.sin(a0 + 1.1) * r, 7, 2.2, '#ffe975');
-        }
-      }
-    } else if (el === 'braci') {
-      // Swirling fire-vortex comet + rising cel-shaded flame tongues + dual heat shockwaves!
-      if (t < 0.48) {
-        for (let i = 0; i < 6; i++) {
-          const bf = Math.max(0, f - i * 0.045);
-          const bx = from.x + (to.x - from.x) * bf + Math.sin(now / 45 + i) * 6;
-          const by = from.y + (to.y - from.y) * bf - Math.sin(bf * Math.PI) * 32 + Math.cos(now / 50 + i) * 5;
-          ctx.fillStyle = i < 2 ? '#fff099' : (i < 4 ? '#ff9438' : '#e8492a');
-          ctx.beginPath(); ctx.arc(bx, by, (11 - i * 1.4), 0, Math.PI * 2); ctx.fill();
-        }
-      }
-      if (imp > 0) {
-        // Rising cel-shaded flame tongues around target
-        for (let fi = 0; fi < 5; fi++) {
-          const fx0 = to.x + (fi - 2) * 15;
-          const fh = (26 + (fi % 2) * 14) * Math.sin(imp * Math.PI);
-          const fy0 = to.y + 18 - imp * 26;
-          ctx.fillStyle = fi % 2 ? '#ff6f3c' : '#ffd24c';
-          ctx.strokeStyle = '#242c44'; ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(fx0 - 7, fy0);
-          ctx.quadraticCurveTo(fx0 - 4, fy0 - fh * 0.7, fx0, fy0 - fh);
-          ctx.quadraticCurveTo(fx0 + 4, fy0 - fh * 0.7, fx0 + 7, fy0);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-        }
-      }
-    } else if (el === 'rovo') {
-      // Lashing curved emerald thorny vines + fluttering green leaves + floral pollen ring!
-      const reach = t < 0.5 ? f : 1;
-      const tipX = from.x + (to.x - from.x) * reach;
-      const tipY = from.y + (to.y - from.y) * reach - Math.sin(reach * Math.PI) * 28;
-      for (let v = -1; v <= 1; v += 2) {
-        ctx.strokeStyle = '#242c44'; ctx.lineWidth = 6.2; ctx.lineCap = 'round';
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    };
+
+    // ==================== ETERE (lampo) LV.1 / LV.2 / LV.3 ====================
+    if (animKey === 'scintilla_etere') {
+      // LV.1 Scintilla d'Etere: 3 homing prismatic darts arcing onto target!
+      const curves = [-48, 0, 48];
+      for (let d = 0; d < 3; d++) {
+        const df = clamp((t - d * 0.07) / 0.42, 0, 1);
+        if (df <= 0 || t > 0.78) continue;
+        const ctrlX = (from.x + to.x) * 0.5 + curves[d] * 0.7;
+        const ctrlY = (from.y + to.y) * 0.5 - 38 + curves[d];
+        const inv = 1 - df;
+        const px = inv * inv * from.x + 2 * inv * df * ctrlX + df * df * to.x;
+        const py = inv * inv * from.y + 2 * inv * df * ctrlY + df * df * to.y;
+        const col = d === 0 ? '#ffe875' : (d === 1 ? '#d09eff' : '#8ef7ff');
+        ctx.strokeStyle = col; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(from.x, from.y);
-        ctx.quadraticCurveTo((from.x + tipX) / 2 + v * 28, (from.y + tipY) / 2 - 22 + v * 16, tipX, tipY);
+        for (let s = 0; s <= 6; s++) {
+          const u = Math.max(0, df - (6 - s) * 0.045);
+          const iu = 1 - u;
+          const tx0 = iu * iu * from.x + 2 * iu * u * ctrlX + u * u * to.x;
+          const ty0 = iu * iu * from.y + 2 * iu * u * ctrlY + u * u * to.y;
+          if (s === 0) ctx.moveTo(tx0, ty0); else ctx.lineTo(tx0, ty0);
+        }
         ctx.stroke();
-        ctx.strokeStyle = v > 0 ? '#3fd172' : '#7ef296'; ctx.lineWidth = 3.2;
-        ctx.stroke();
+        drawSparkleStar(px, py, 11, '#fffdf4', 0.96);
+        drawSparkleStar(px, py, 7, col, 0.96);
       }
-      // Fluttering leaves & pollen ring on impact
-      for (let li = 0; li < 6; li++) {
-        const la = (li / 6) * Math.PI * 2 + t * 5;
-        const rad = imp > 0 ? 12 + imp * 52 : 16;
-        const lx = (imp > 0 ? to.x : fxX) + Math.cos(la) * rad;
-        const ly = (imp > 0 ? to.y : fxY) + Math.sin(la) * rad;
-        ctx.save();
-        ctx.translate(lx, ly);
-        ctx.rotate(la + 0.6);
-        ctx.fillStyle = li % 2 ? '#59db7a' : '#ffe875';
-        ctx.strokeStyle = '#242c44'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.ellipse(0, 0, 5.5, 2.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.restore();
-      }
-    } else if (el === 'brina') {
-      // Rotating faceted ice crystals & 6-point snowflakes + jagged frost shockwave!
-      const drawSnowflake = (sx, sy, r, rot, col) => {
-        ctx.save();
-        ctx.translate(sx, sy); ctx.rotate(rot);
-        ctx.strokeStyle = col; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+      if (imp > 0) {
         for (let k = 0; k < 3; k++) {
-          ctx.rotate(Math.PI / 3);
-          ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+          const a = k * 2.1 + imp * 3;
+          drawSparkleStar(to.x + Math.cos(a) * (12 + imp * 38), to.y + Math.sin(a) * (12 + imp * 38), 9 * (1 - imp * 0.6), k % 2 ? '#d09eff' : '#ffe875', 1 - imp * 0.7);
         }
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (animKey === 'impulso_astrale') {
+      // LV.2 Impulso Astrale: expanding violet-gold shockwave rings + orbiting arcane runes!
+      for (let ri = 0; ri < 3; ri++) {
+        const rf = clamp((t - ri * 0.09) / 0.55, 0, 1);
+        if (rf <= 0) continue;
+        const cx = from.x + (to.x - from.x) * clamp(rf * 1.15, 0, 1);
+        const cy = from.y + (to.y - from.y) * clamp(rf * 1.15, 0, 1);
+        ctx.strokeStyle = ri % 2 === 0 ? `rgba(196, 130, 255, ${1 - rf * 0.75})` : `rgba(255, 224, 102, ${1 - rf * 0.75})`;
+        ctx.lineWidth = 4.2 - ri * 0.8;
+        ctx.beginPath(); ctx.ellipse(cx, cy, 16 + rf * 34, 10 + rf * 22, -0.35, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (imp > 0) {
+        ctx.save();
+        ctx.translate(to.x, to.y);
+        ctx.rotate(now / 160);
+        ctx.strokeStyle = `rgba(255, 232, 118, ${1 - imp * 0.8})`;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([8, 5]);
+        ctx.beginPath(); ctx.arc(0, 0, 22 + imp * 46, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          const r = 24 + imp * 40;
+          ctx.fillStyle = k % 2 ? '#ffe875' : '#d69eff';
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (r + 7), Math.sin(a) * (r + 7));
+          ctx.lineTo(Math.cos(a + 0.14) * r, Math.sin(a + 0.14) * r);
+          ctx.lineTo(Math.cos(a) * (r - 7), Math.sin(a) * (r - 7));
+          ctx.lineTo(Math.cos(a - 0.14) * r, Math.sin(a - 0.14) * r);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+    } else if (animKey === 'folgore_eterea') {
+      // LV.3 Folgore Eterea: colossal cosmic pillar of light from the sky + star explosion!
+      const beamP = clamp((t - 0.12) / 0.35, 0, 1);
+      const beamFade = t > 0.65 ? clamp((1 - t) / 0.35, 0, 1) : 1;
+      if (beamP > 0) {
+        const bw = (44 + Math.sin(now / 40) * 8) * beamFade;
+        const colG = ctx.createLinearGradient(to.x - bw, 0, to.x + bw, 0);
+        colG.addColorStop(0, 'rgba(176, 114, 255, 0)');
+        colG.addColorStop(0.25, `rgba(198, 136, 255, ${0.72 * beamFade})`);
+        colG.addColorStop(0.5, `rgba(255, 250, 220, ${0.95 * beamFade})`);
+        colG.addColorStop(0.75, `rgba(255, 224, 102, ${0.72 * beamFade})`);
+        colG.addColorStop(1, 'rgba(176, 114, 255, 0)');
+        ctx.fillStyle = colG;
+        ctx.fillRect(to.x - bw, 0, bw * 2, (to.y + 24) * beamP);
+        drawBolt(to.x - 10, 0, to.x, to.y, 16, 4.2, '#ffe875');
+        drawBolt(to.x + 12, 0, to.x, to.y, 14, 2.4, '#ffffff');
+      }
+      if (imp > 0) {
+        for (let si = 0; si < 8; si++) {
+          const a = (si / 8) * Math.PI * 2 + imp * 1.6;
+          const r = 14 + imp * 78;
+          drawSparkleStar(to.x + Math.cos(a) * r, to.y + Math.sin(a) * r, 11 * (1 - imp * 0.55), si % 2 ? '#ffe875' : '#e0aaff', 1 - imp * 0.7);
+        }
+      }
+
+    // ==================== FUOCO (braci) LV.1 / LV.2 / LV.3 ====================
+    } else if (animKey === 'dardo_fuoco') {
+      // LV.1 Dardo di Fuoco: arcing fireball + bright ember trail!
+      if (t < 0.52) {
+        for (let i = 0; i < 8; i++) {
+          const bf = Math.max(0, f - i * 0.042);
+          const bx = from.x + (to.x - from.x) * bf + Math.sin(now / 45 + i) * 5;
+          const by = from.y + (to.y - from.y) * bf - Math.sin(bf * Math.PI) * 44 + Math.cos(now / 50 + i) * 4;
+          ctx.fillStyle = i < 2 ? '#fff4ad' : (i < 5 ? '#ff9438' : '#e8492a');
+          ctx.beginPath(); ctx.arc(bx, by, 13 - i * 1.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (imp > 0) {
+        for (let fi = 0; fi < 5; fi++) {
+          const a = (fi / 5) * Math.PI * 2 + imp * 2;
+          const r = 10 + imp * 42;
+          ctx.fillStyle = fi % 2 ? '#ff6f3c' : '#ffd24c';
+          ctx.beginPath(); ctx.arc(to.x + Math.cos(a) * r, to.y + Math.sin(a) * r, 6.5 * (1 - imp * 0.6), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    } else if (animKey === 'vampata') {
+      // LV.2 Vampata: spiraling flame pillar erupting from below the target!
+      const rise = clamp(t / 0.55, 0, 1);
+      const fade = t > 0.68 ? clamp((1 - t) / 0.32, 0, 1) : 1;
+      const baseY = to.y + 52;
+      const pilH = 148 * rise;
+      const pg = ctx.createLinearGradient(to.x, baseY, to.x, baseY - pilH);
+      pg.addColorStop(0, `rgba(255, 86, 36, ${0.85 * fade})`);
+      pg.addColorStop(0.55, `rgba(255, 168, 48, ${0.68 * fade})`);
+      pg.addColorStop(1, 'rgba(255, 240, 148, 0)');
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.ellipse(to.x, baseY - pilH * 0.45, 34 * fade, Math.max(8, pilH * 0.52), 0, 0, Math.PI * 2); ctx.fill();
+      for (let strand = 0; strand < 2; strand++) {
+        ctx.strokeStyle = strand === 0 ? `rgba(255, 232, 108, ${0.95 * fade})` : `rgba(255, 92, 42, ${0.9 * fade})`;
+        ctx.lineWidth = 4.6; ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let s = 0; s <= 18; s++) {
+          const u = s / 18;
+          const ang = u * Math.PI * 4 + now / 55 + strand * Math.PI;
+          const sx = to.x + Math.cos(ang) * (32 * (1 - u * 0.35));
+          const sy = baseY - u * pilH;
+          if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      }
+    } else if (animKey === 'meteora_ignis') {
+      // LV.3 Meteora Ignis: giant meteor plummeting from top-right + magma crater wave!
+      const mStart = { x: VIEW_W + 46, y: -48 };
+      const mf = clamp(t / 0.44, 0, 1);
+      if (mf < 1) {
+        const mx = mStart.x + (to.x - mStart.x) * mf;
+        const my = mStart.y + (to.y - mStart.y) * mf;
+        // Blazing meteor tail
+        const tg = ctx.createLinearGradient(mx + 64, my - 64, mx, my);
+        tg.addColorStop(0, 'rgba(255, 96, 32, 0)');
+        tg.addColorStop(0.5, 'rgba(255, 136, 42, 0.78)');
+        tg.addColorStop(1, 'rgba(255, 244, 162, 0.96)');
+        ctx.strokeStyle = tg; ctx.lineWidth = 34; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(mx + 72, my - 72); ctx.lineTo(mx, my); ctx.stroke();
+        // Molten rock core
+        ctx.fillStyle = '#4a1c14'; ctx.strokeStyle = '#ff9838'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(mx, my, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff29e';
+        ctx.beginPath(); ctx.arc(mx - 5, my + 4, 10, 0, Math.PI * 2); ctx.fill();
+      }
+      if (imp > 0) {
+        // Magma crater + expanding lava ring!
+        ctx.fillStyle = `rgba(255, 98, 34, ${(1 - imp) * 0.55})`;
+        ctx.beginPath(); ctx.ellipse(to.x, to.y + 18, 28 + imp * 78, 12 + imp * 32, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = `rgba(255, 232, 102, ${1 - imp})`; ctx.lineWidth = 5 * (1 - imp);
+        ctx.beginPath(); ctx.ellipse(to.x, to.y + 18, 20 + imp * 82, 9 + imp * 34, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+
+    // ==================== TERRA (rovo) LV.1 / LV.2 / LV.3 ====================
+    } else if (animKey === 'sasso_runico') {
+      // LV.1 Sasso Runico: 3 rotating runic boulders launched in formation!
+      const offs = [[-16, -18], [0, 0], [16, 14]];
+      for (let bi = 0; bi < 3; bi++) {
+        const bf = clamp((t - bi * 0.06) / 0.44, 0, 1);
+        if (bf <= 0 || t > 0.76) continue;
+        const bx = from.x + (to.x - from.x) * bf + offs[bi][0] * (1 - bf * 0.4);
+        const by = from.y + (to.y - from.y) * bf - Math.sin(bf * Math.PI) * 34 + offs[bi][1] * (1 - bf * 0.4);
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(now / 70 + bi * 1.8);
+        ctx.fillStyle = '#7c6b58'; ctx.strokeStyle = '#242c44'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          const rr = k % 2 ? 12 : 9.5;
+          if (k === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+          else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#6bf59a'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(-4, -3); ctx.lineTo(0, 4); ctx.lineTo(4, -3); ctx.stroke();
+        ctx.restore();
+      }
+    } else if (animKey === 'radici_pietra') {
+      // LV.2 Radici di Pietra: erupting emerald crystal spires & stone roots from the ground!
+      const erupt = clamp(t / 0.42, 0, 1);
+      const fade = t > 0.72 ? clamp((1 - t) / 0.28, 0, 1) : 1;
+      ctx.globalAlpha *= fade;
+      const spires = [
+        { ox: -34, h: 66, w: 14 }, { ox: -14, h: 92, w: 17 },
+        { ox: 12,  h: 102, w: 18 }, { ox: 34,  h: 72, w: 15 }
+      ];
+      const baseY = to.y + 42;
+      for (let si = 0; si < spires.length; si++) {
+        const sp = spires[si];
+        const sf = clamp((erupt - si * 0.08) / 0.65, 0, 1);
+        if (sf <= 0) continue;
+        const sh = sp.h * sf;
+        ctx.fillStyle = si % 2 === 0 ? '#4cd878' : '#2ea85d';
+        ctx.strokeStyle = '#1f2b38'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(to.x + sp.ox - sp.w * 0.5, baseY);
+        ctx.lineTo(to.x + sp.ox, baseY - sh);
+        ctx.lineTo(to.x + sp.ox + sp.w * 0.5, baseY);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(218, 255, 224, 0.62)';
+        ctx.beginPath();
+        ctx.moveTo(to.x + sp.ox - sp.w * 0.18, baseY - sh * 0.15);
+        ctx.lineTo(to.x + sp.ox, baseY - sh);
+        ctx.lineTo(to.x + sp.ox + sp.w * 0.12, baseY - sh * 0.45);
+        ctx.closePath(); ctx.fill();
+      }
+    } else if (animKey === 'sisma_antico') {
+      // LV.3 Sisma Antico: glowing tectonic fracture tearing the arena + giant rising monolith!
+      const fracP = clamp(t / 0.45, 0, 1);
+      const fade = t > 0.74 ? clamp((1 - t) / 0.26, 0, 1) : 1;
+      ctx.globalAlpha *= fade;
+      // Glowing tectonic fault line from caster to target
+      ctx.strokeStyle = '#242c44'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(from.x, from.y + 42);
+      for (let s = 1; s <= 6; s++) {
+        const u = (s / 6) * fracP;
+        const j = (s % 2 ? 1 : -1) * 14;
+        ctx.lineTo(from.x + (to.x - from.x) * u + j, from.y + 42 + (to.y + 32 - (from.y + 42)) * u);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = '#7ef59b'; ctx.lineWidth = 3.5; ctx.stroke();
+      // Giant rising runic monolith under target!
+      if (t > 0.25) {
+        const mp = clamp((t - 0.25) / 0.3, 0, 1);
+        const mh = 118 * mp, mw = 48;
+        const my = to.y + 44;
+        ctx.fillStyle = '#5c6960'; ctx.strokeStyle = '#1f2836'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(to.x - mw * 0.55, my);
+        ctx.lineTo(to.x - mw * 0.42, my - mh * 0.85);
+        ctx.lineTo(to.x, my - mh);
+        ctx.lineTo(to.x + mw * 0.42, my - mh * 0.85);
+        ctx.lineTo(to.x + mw * 0.55, my);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#7ef5a6'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(to.x, my - mh * 0.82); ctx.lineTo(to.x, my - mh * 0.18); ctx.stroke();
+      }
+
+    // ==================== ARIA (brina) LV.1 / LV.2 / LV.3 ====================
+    } else if (animKey === 'lama_vento') {
+      // LV.1 Lama di Vento: 2 crossed cyan wind crescents slicing in an X!
+      const drawBlade = (bx, by, rot, sc) => {
+        ctx.save();
+        ctx.translate(bx, by); ctx.rotate(rot); ctx.scale(sc, sc);
+        ctx.fillStyle = 'rgba(132, 236, 255, 0.85)';
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 24, -1.1, 1.1);
+        ctx.quadraticCurveTo(6, 0, Math.cos(-1.1) * 24, Math.sin(-1.1) * 24);
+        ctx.fill(); ctx.stroke();
         ctx.restore();
       };
-      if (t < 0.5) {
-        drawSnowflake(fxX, fxY, 18, now / 120, '#d6f9ff');
-        drawSnowflake(fxX - 16, fxY + 8, 10, -now / 95, '#7de0ff');
+      if (t < 0.54) {
+        drawBlade(fxX - 8, fxY - 8, now / 45, 0.9);
+        drawBlade(fxX + 8, fxY + 8, -now / 45 + 1.5, 0.9);
       }
       if (imp > 0) {
-        // Jagged crystalline frost ring + flying ice shards
-        ctx.strokeStyle = `rgba(182, 246, 255, ${1 - imp})`;
-        ctx.lineWidth = 3.2 * (1 - imp);
+        // Crisp cyan X slash mark across target!
+        ctx.strokeStyle = `rgba(214, 252, 255, ${1 - imp * 0.7})`; ctx.lineWidth = 5.5 * (1 - imp * 0.5); ctx.lineCap = 'round';
+        const sr = 18 + imp * 34;
         ctx.beginPath();
-        for (let k = 0; k <= 12; k++) {
-          const a = (k / 12) * Math.PI * 2 + imp * 0.8;
-          const rr = (14 + imp * 58) * (k % 2 ? 1.16 : 0.84);
-          const px = to.x + Math.cos(a) * rr, py = to.y + Math.sin(a) * rr;
-          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.closePath(); ctx.stroke();
-        for (let si = 0; si < 5; si++) {
-          const a = (si / 5) * Math.PI * 2 + imp * 2.4;
-          drawSnowflake(to.x + Math.cos(a) * (16 + imp * 46), to.y + Math.sin(a) * (16 + imp * 46), 8 * (1 - imp * 0.4), now / 100 + si, '#c9f8ff');
-        }
+        ctx.moveTo(to.x - sr, to.y - sr); ctx.lineTo(to.x + sr, to.y + sr);
+        ctx.moveTo(to.x + sr, to.y - sr); ctx.lineTo(to.x - sr, to.y + sr);
+        ctx.stroke();
       }
-    } else if (el === 'onda') {
-      // Spiraling turquoise water stream with white foam crest + arcing splashes + concentric aqua ripples!
-      if (t < 0.52) {
-        ctx.strokeStyle = 'rgba(46, 188, 214, 0.65)'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+    } else if (animKey === 'raffica_gelida') {
+      // LV.2 Raffica Gelida: vertical tornado vortex + whirling crystal shards!
+      const fade = t > 0.7 ? clamp((1 - t) / 0.3, 0, 1) : 1;
+      const baseY = to.y + 46;
+      for (let ring = 0; ring < 7; ring++) {
+        const u = ring / 6;
+        const ry = baseY - u * 130;
+        const rx = 14 + u * 38 + Math.sin(now / 45 + ring) * 5;
+        ctx.strokeStyle = ring % 2 === 0 ? `rgba(142, 238, 255, ${0.82 * fade})` : `rgba(240, 252, 255, ${0.75 * fade})`;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.ellipse(to.x + Math.sin(now / 65 + ring) * 6, ry, rx, 7 + u * 5, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      for (let si = 0; si < 6; si++) {
+        const a = now / 95 + (si / 6) * Math.PI * 2;
+        const r = 22 + (si % 3) * 14;
+        const sx = to.x + Math.cos(a) * r, sy = to.y - 44 + si * 15 + Math.sin(a) * 8;
+        ctx.fillStyle = '#dcfaff'; ctx.strokeStyle = '#38a6d6'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(sx, sy - 7); ctx.lineTo(sx + 4, sy); ctx.lineTo(sx, sy + 7); ctx.lineTo(sx - 4, sy); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+    } else if (animKey === 'tempesta_celeste') {
+      // LV.3 Tempesta Celeste: full-arena swirling hurricane + wind lightning!
+      const fade = t > 0.72 ? clamp((1 - t) / 0.28, 0, 1) : 1;
+      ctx.save();
+      ctx.globalAlpha *= fade;
+      for (let band = 0; band < 6; band++) {
+        const by = 90 + band * 72 + Math.sin(now / 70 + band) * 14;
+        ctx.strokeStyle = band % 2 === 0 ? 'rgba(168, 242, 255, 0.72)' : 'rgba(255, 253, 244, 0.65)';
+        ctx.lineWidth = 4.2; ctx.lineCap = 'round';
         ctx.beginPath();
-        for (let s = 0; s <= 12; s++) {
-          const u = (s / 12) * f;
-          const wx = from.x + (to.x - from.x) * u;
-          const wy = from.y + (to.y - from.y) * u - Math.sin(u * Math.PI) * 32 + Math.sin(u * 14 - now / 60) * 7;
-          if (s === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
-        }
+        ctx.moveTo(-20, by);
+        ctx.bezierCurveTo(VIEW_W * 0.3, by - 28, VIEW_W * 0.7, by + 28, VIEW_W + 20, by - 12);
         ctx.stroke();
-        ctx.strokeStyle = 'rgba(235, 254, 255, 0.88)'; ctx.lineWidth = 3.2;
-        ctx.stroke();
+      }
+      if (t > 0.22 && t < 0.85) {
+        drawBolt(to.x - 40, 20, to.x, to.y, 18, 4.2, '#b8f4ff');
+        drawBolt(to.x + 38, 10, to.x, to.y, 16, 2.4, '#ffffff');
+      }
+      ctx.restore();
+
+    // ==================== ACQUA (onda) LV.1 / LV.2 / LV.3 ====================
+    } else if (animKey === 'getto_acqua') {
+      // LV.1 Getto d'Acqua: high-pressure sapphire water stream + white foam spray!
+      if (t < 0.62) {
+        const reach = clamp(t / 0.36, 0, 1);
+        const ex = from.x + (to.x - from.x) * reach;
+        const ey = from.y + (to.y - from.y) * reach;
+        ctx.strokeStyle = 'rgba(34, 152, 224, 0.78)'; ctx.lineWidth = 15; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = 'rgba(224, 252, 255, 0.92)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(ex, ey); ctx.stroke();
       }
       if (imp > 0) {
-        for (let ri = 0; ri < 2; ri++) {
-          const r2 = clamp(imp - ri * 0.16, 0, 1);
-          ctx.strokeStyle = ri === 0 ? `rgba(116, 238, 248, ${1 - r2})` : `rgba(235, 255, 255, ${(1 - r2) * 0.85})`;
-          ctx.lineWidth = (3.4 - ri) * (1 - r2);
-          ctx.beginPath(); ctx.ellipse(to.x, to.y + 8, 12 + r2 * 62, 6 + r2 * 26, 0, 0, Math.PI * 2); ctx.stroke();
+        for (let di = 0; di < 7; di++) {
+          const a = (di / 7) * Math.PI * 2 + imp * 1.4;
+          const r = 10 + imp * 46;
+          ctx.fillStyle = di % 2 ? '#e6feff' : '#32b8e8';
+          ctx.beginPath(); ctx.arc(to.x + Math.cos(a) * r, to.y + Math.sin(a) * r, 5.2 * (1 - imp * 0.55), 0, Math.PI * 2); ctx.fill();
         }
-        // Arcing splash droplets
-        for (let di = 0; di < 6; di++) {
-          const side = (di - 2.5) * 14;
-          const sx = to.x + side * (0.4 + imp * 1.1);
-          const sy = to.y - Math.sin(imp * Math.PI) * (32 + (di % 3) * 12) + imp * 18;
-          ctx.fillStyle = di % 2 ? '#e0fdff' : '#4ad2e6';
-          ctx.beginPath(); ctx.arc(sx, sy, 3.8 * (1 - imp * 0.5), 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (animKey === 'marea') {
+      // LV.2 Marea: sweeping translucent ocean wave crossing the entire arena!
+      const wf = clamp(t / 0.72, 0, 1);
+      const wx = from.x - 40 + (to.x - from.x + 90) * wf;
+      const wy = from.y + (to.y - from.y) * wf + 18;
+      const wg = ctx.createLinearGradient(wx - 45, wy - 44, wx + 45, wy + 24);
+      wg.addColorStop(0, 'rgba(32, 168, 214, 0.20)');
+      wg.addColorStop(0.6, 'rgba(56, 206, 232, 0.75)');
+      wg.addColorStop(1, 'rgba(228, 254, 255, 0.92)');
+      ctx.fillStyle = wg;
+      ctx.beginPath();
+      ctx.moveTo(wx - 52, wy + 24);
+      ctx.quadraticCurveTo(wx - 10, wy - 56, wx + 42, wy - 14);
+      ctx.quadraticCurveTo(wx + 12, wy - 12, wx + 22, wy + 24);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#e8feff'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(wx + 14, wy - 18, 16, Math.PI * 1.1, Math.PI * 1.95); ctx.stroke();
+    } else {
+      // LV.3 Tidal Wave: colossal abyssal tsunami + explosive water geysers!
+      const tf = clamp(t / 0.65, 0, 1);
+      const fade = t > 0.72 ? clamp((1 - t) / 0.28, 0, 1) : 1;
+      ctx.globalAlpha *= fade;
+      const waveTop = VIEW_H * 0.68 - Math.sin(tf * Math.PI) * 210;
+      const tg = ctx.createLinearGradient(0, waveTop, 0, VIEW_H * 0.76);
+      tg.addColorStop(0, 'rgba(224, 254, 255, 0.90)');
+      tg.addColorStop(0.28, 'rgba(42, 184, 224, 0.78)');
+      tg.addColorStop(1, 'rgba(18, 76, 138, 0.65)');
+      ctx.fillStyle = tg;
+      ctx.beginPath();
+      ctx.moveTo(0, VIEW_H * 0.78);
+      for (let x0 = 0; x0 <= VIEW_W; x0 += 24) {
+        ctx.lineTo(x0, waveTop + Math.sin(x0 * 0.04 + now / 70) * 14);
+      }
+      ctx.lineTo(VIEW_W, VIEW_H * 0.78);
+      ctx.closePath(); ctx.fill();
+      // 3 explosive water geysers erupting around target!
+      if (t > 0.28) {
+        const gp = clamp((t - 0.28) / 0.45, 0, 1);
+        for (const gox of [-34, 0, 34]) {
+          const gh = 135 * Math.sin(gp * Math.PI);
+          ctx.fillStyle = 'rgba(196, 252, 255, 0.85)';
+          ctx.fillRect(to.x + gox - 8, to.y + 38 - gh, 16, Math.max(0, gh));
         }
       }
     }
@@ -8996,7 +9590,7 @@
     SFX.resumeAll?.();
     SFX.setMusic('none');
     resetInput();
-    ['#pauseOverlay', '#settingsOverlay', '#bagOverlay', '#codexOverlay', '#masterOverlay', '#endOverlay', '#dropOverlay', '#lumaDialog', '#battlePanel', '#killFeed', '#obeliskSummonBtn'].forEach((s) => { if ($(s)) $(s).hidden = true; });
+    ['#pauseOverlay', '#settingsOverlay', '#bagOverlay', '#codexOverlay', '#masterOverlay', '#endOverlay', '#dropOverlay', '#lumaDialog', '#battlePanel', '#killFeed', '#obeliskSummonBtn', '#districtBanner'].forEach((s) => { if ($(s)) $(s).hidden = true; });
     $('#encounterWipe').classList.remove('flash');
     game.state = 'setup';
     game.mode = 'setup';
@@ -9210,7 +9804,8 @@
     if (learnOrUpgradeMove(game.player, elem, false)) {
       SFX.pickup(true);
       progressMission('learn', 1);
-      showNotice(`📖 Hai imparato ${powerById(elem).moves[0].name} (${powerById(elem).name} LV.1) per 2♦!`, 2400);
+      const st = game.player.stats;
+      showNotice(`📖 Imparato ${powerById(elem).moves[0].name} (−2♦) · +12 Stat (⚔${st.atk} 🛡${st.def} ✨${st.mag})!`, 2600);
       renderMasterModal();
       updateHUD();
     }
@@ -9236,7 +9831,8 @@
     if (learnOrUpgradeMove(game.player, elem, true)) {
       const mv = game.player.moves.find((m) => m.elem === elem);
       SFX.pickup(true);
-      showNotice(`✨ ${powerById(elem).name} evoluto a LV.${mv.level} ${MOVE_TIER_LABEL[mv.level - 1]} (3♦)!`, 2400);
+      const st = game.player.stats;
+      showNotice(`✨ ${powerById(elem).name} LV.${mv.level} ${MOVE_TIER_LABEL[mv.level - 1]} (−3♦) · +16 Stat (⚔${st.atk} 🛡${st.def} ✨${st.mag})!`, 2600);
       renderMasterModal();
       updateHUD();
     }

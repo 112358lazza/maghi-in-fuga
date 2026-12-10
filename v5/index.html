@@ -12,17 +12,20 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/ui/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="assets/ui/apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=5.0" />
-    <title>Maghi in Fuga v5.0 — Alchimia &amp; Draghi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=5.1" />
+    <title>Maghi in Fuga v5.1 — Alchimia &amp; Draghi</title>
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <div class="brand">
-          <img class="brand-badge" src="assets/ui/badge_lampo.png" alt="" />
+          <img class="brand-badge" src="assets/ui/gem_lampo.png" alt="" />
           <div>
             <span class="brand-title">MAGHI <b>IN FUGA</b></span>
-            <small class="brand-sub">魔法ロワイヤル · ALCHIMIA v5.0</small>
+            <small class="brand-sub">ALCHIMIA · v5.1</small>
           </div>
         </div>
         <div class="topbar-actions">
@@ -33,65 +36,79 @@
       </header>
 
       <main>
-        <!-- ============ BRAWL STARS FULL-SCREEN LOBBY (v5.0) ============ -->
+        <!-- ============ 2026 AAA FULL-SCREEN LOBBY (v5.1) ============ -->
         <section class="setup" id="setup">
-          <div class="hero-stage brawl-stage" id="heroStage" data-elem="lampo" data-planet="emerald">
+          <div class="hero-stage brawl-stage" id="heroStage" data-elem="lampo" data-planet="aether">
             <div class="stage-bg-art" aria-hidden="true"></div>
             <div class="stage-planet-glow" aria-hidden="true"></div>
             <div class="stage-speedlines" aria-hidden="true"></div>
             <div class="stage-kanji" id="stageKanji" aria-hidden="true">空</div>
 
+            <!-- 5 Floating Sims-Plumbob Elemental Gems Aura -->
+            <div class="stage-gem-orbit" aria-hidden="true">
+              <img class="orbit-gem og-1" src="assets/ui/gem_lampo.png" alt="" />
+              <img class="orbit-gem og-2" src="assets/ui/gem_braci.png" alt="" />
+              <img class="orbit-gem og-3" src="assets/ui/gem_rovo.png" alt="" />
+              <img class="orbit-gem og-4" src="assets/ui/gem_brina.png" alt="" />
+              <img class="orbit-gem og-5" src="assets/ui/gem_onda.png" alt="" />
+            </div>
+
             <div class="stage-top-badges">
               <div class="profile-pill" id="profilePill" aria-live="polite">APPRENDISTA · 0 XP</div>
               <div class="stage-top-right">
                 <span class="stage-mode-pill">100 MAGHI</span>
-                <span class="manga-stamp">魔法大戦 · v5.0</span>
+                <span class="manga-stamp">v5.1</span>
               </div>
             </div>
 
-            <!-- Giant Full-Body Hero Centerpiece + Left/Right Character Arrows -->
+            <!-- Giant Animated Full-Body Hero Centerpiece (Zero Dragon on Home!) -->
             <div class="stage-showcase">
               <div class="stage-aura-ring" aria-hidden="true"></div>
-              <img class="stage-hero-back" id="stageHeroBack" src="assets/characters/hero_back_maschile.png" alt="" />
 
               <button class="hero-nav-btn hero-nav-prev" id="heroPrevBtn" type="button" aria-label="Mago precedente">‹</button>
 
               <div class="stage-pedestal">
                 <div class="stage-floor-pad" aria-hidden="true"></div>
-                <img class="stage-ow-hero" id="heroPreviewImg" src="assets/characters/hero_ow_down.png" alt="Anteprima Mago" />
+                <img class="stage-ow-hero" id="heroPreviewImg" src="assets/characters/hero_lobby_laguna.png" alt="Anteprima Mago" />
               </div>
 
               <button class="hero-nav-btn hero-nav-next" id="heroNextBtn" type="button" aria-label="Mago successivo">›</button>
 
-              <img class="stage-elem-orb" id="heroPreviewBadge" src="assets/ui/badge_lampo.png" alt="" />
-              <img class="stage-dragon-img" id="stageDragonImg" src="assets/characters/dragon_emerald.png" alt="" />
+              <img class="stage-elem-orb" id="heroPreviewBadge" src="assets/ui/gem_lampo.png" alt="" />
             </div>
 
-            <!-- Clean Characteristics Directly Under the Hero's Feet -->
+            <!-- Ultra-Clean 3-Stat Glass Bar + Direct 5-Gem Affinity Strip -->
             <div class="stage-specs-bar">
               <div class="stage-specs-head">
                 <h1 class="stage-hero-name" id="stageRoleTitle">Sora · Affinità Etere +15%</h1>
                 <span class="stage-class-kicker" id="stageRoleKicker">ASSALTO ARCANO · 空</span>
               </div>
-              <p class="stage-hero-desc" id="stageHeroDesc">Colpi eterei rapidi e letali · +15% danno con il tuo elemento</p>
               <div class="stage-stats" id="stageStats"></div>
+              <p class="stage-hero-desc" id="stageHeroDesc">Crescono in partita sbloccando le 3 mosse</p>
+              <div class="lobby-gem-strip" id="lobbyGemPicker" role="group" aria-label="Affinità Gemma">
+                <button type="button" class="lobby-gem-btn" data-lobby-power="lampo" aria-pressed="true" title="Affinità Etere (+15%)"><img src="assets/ui/gem_lampo.png" alt="Etere" /><span>Etere</span></button>
+                <button type="button" class="lobby-gem-btn" data-lobby-power="braci" aria-pressed="false" title="Affinità Fuoco (+15%)"><img src="assets/ui/gem_braci.png" alt="Fuoco" /><span>Fuoco</span></button>
+                <button type="button" class="lobby-gem-btn" data-lobby-power="rovo" aria-pressed="false" title="Affinità Terra (+15%)"><img src="assets/ui/gem_rovo.png" alt="Terra" /><span>Terra</span></button>
+                <button type="button" class="lobby-gem-btn" data-lobby-power="brina" aria-pressed="false" title="Affinità Aria (+15%)"><img src="assets/ui/gem_brina.png" alt="Aria" /><span>Aria</span></button>
+                <button type="button" class="lobby-gem-btn" data-lobby-power="onda" aria-pressed="false" title="Affinità Acqua (+15%)"><img src="assets/ui/gem_onda.png" alt="Acqua" /><span>Acqua</span></button>
+              </div>
             </div>
 
-            <!-- Floating Brawl Stars Bottom Action Dock (Zero Scroll on 390x844) -->
+            <!-- 2026 Floating Frosted-Glass Bottom Action Dock (Zero Scroll on 390x844) -->
             <div class="brawl-dock">
               <div class="brawl-dock-row">
+                <button class="brawl-tile-btn brawl-planet-btn" id="planetQuickBtn" type="button">
+                  <span class="planet-card-ico" id="planetCardIcon">🎲</span>
+                  <span class="brawl-tile-text">
+                    <strong id="planetCardName">Casuale · 5 Pianeti</strong>
+                    <small id="planetCardDur">ANELLO 3 MIN · CAMBIA</small>
+                  </span>
+                </button>
                 <button class="brawl-tile-btn brawl-custom-btn" id="customizeBtn" type="button">
                   <img class="ui-ico ui-ico-lg" src="assets/ui/hero_portrait.png" alt="" />
                   <span class="brawl-tile-text">
                     <strong>PERSONALIZZA</strong>
                     <small id="customizeSub">Etere +15% · Medio</small>
-                  </span>
-                </button>
-                <button class="brawl-tile-btn brawl-planet-btn" id="planetQuickBtn" type="button">
-                  <span class="planet-card-ico" id="planetCardIcon">🎲</span>
-                  <span class="brawl-tile-text">
-                    <strong id="planetCardName">Casuale · 5 Pianeti</strong>
-                    <small id="planetCardDur">ANELLO 3 MIN · TOCca</small>
                   </span>
                 </button>
               </div>
@@ -115,7 +132,7 @@
 
               <div class="locker-tabs" id="lockerTabs" role="tablist">
                 <button type="button" class="locker-tab" data-tab="hero" aria-selected="true"><img class="ui-ico" src="assets/ui/hero_portrait.png" alt="" /> <span>MAGO</span></button>
-                <button type="button" class="locker-tab" data-tab="element" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_bolt.png" alt="" /> <span>AFFINITÀ</span></button>
+                <button type="button" class="locker-tab" data-tab="element" aria-selected="false"><img class="ui-ico" src="assets/ui/gem_lampo.png" alt="" /> <span>AFFINITÀ</span></button>
                 <button type="button" class="locker-tab" data-tab="match" aria-selected="false"><img class="ui-ico" src="assets/ui/ui_compass.png" alt="" /> <span>PIANETA</span></button>
               </div>
 
@@ -187,7 +204,7 @@
 
             <div class="status-strip">
               <div class="power-readout" id="activePowerBtn" title="Tocca per cambiare elemento attivo">
-                <img class="hud-badge-img" id="powerBadgeImg" src="assets/ui/badge_lampo.png" alt="" />
+                <img class="hud-badge-img" id="powerBadgeImg" src="assets/ui/gem_lampo.png" alt="" />
                 <div class="power-meta">
                   <small id="powerSubLabel">ATTIVO</small>
                   <strong id="powerName">Etere LV.1</strong>
@@ -234,6 +251,12 @@
               <strong id="truceClock">00:35</strong>
             </div>
 
+            <!-- GTA / Vice City District Entry Banner -->
+            <div class="district-banner" id="districtBanner" aria-live="polite" hidden>
+              <strong class="district-name" id="districtName"></strong>
+              <small class="district-master" id="districtMaster"></small>
+            </div>
+
             <!-- Dedicated Obelisk Dragon Summon Contextual Button -->
             <button class="ctx-action obelisk-action" id="obeliskSummonBtn" type="button" hidden>
               <span class="ctx-icon"><img src="assets/ui/ui_wing.png" alt="" /></span>
@@ -276,7 +299,7 @@
               <div class="battle-top-row">
                 <!-- Top-Left Rival Plate -->
                 <div class="status-plate rival-plate" id="rivalPlate">
-                  <img class="plate-badge" id="enemyBadgeImg" src="assets/ui/badge_braci.png" alt="" />
+                  <img class="plate-badge" id="enemyBadgeImg" src="assets/ui/gem_braci.png" alt="" />
                   <div class="plate-body">
                     <div class="plate-top">
                       <strong id="enemyName">KAEL</strong>
@@ -302,7 +325,7 @@
 
               <!-- Mid-Right Player Plate -->
               <div class="status-plate player-plate" id="playerPlate">
-                <img class="plate-badge" id="playerBadgeImg" src="assets/ui/badge_lampo.png" alt="" />
+                <img class="plate-badge" id="playerBadgeImg" src="assets/ui/gem_lampo.png" alt="" />
                 <div class="plate-body">
                   <div class="plate-top">
                     <strong>TU</strong>
@@ -542,9 +565,9 @@
         <!-- ============ CARICAMENTO ============ -->
         <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
           <div class="loading-card">
-            <img class="loading-badge" src="assets/ui/badge_lampo.png" alt="" />
+            <img class="loading-badge" src="assets/ui/gem_lampo.png" alt="" />
             <strong class="loading-title">MAGHI <b>IN FUGA</b></strong>
-            <small class="loading-sub">魔法ロワイヤル · ALCHIMIA v5.0</small>
+            <small class="loading-sub">ALCHIMIA &amp; DRAGHI · v5.1</small>
             <div class="loading-track"><span id="loadingBarFill"></span></div>
             <p class="loading-text" id="loadingText">Preparo l'Arcipelago… 0%</p>
           </div>
@@ -561,7 +584,7 @@
     <!-- Desktop Side Panel (visible only on wide viewports >= 960px, never crowds mobile!) -->
     <aside class="desktop-side-guide" aria-label="Guida rapida PC">
       <div class="side-card">
-        <span class="side-kicker">ALCHIMIA &amp; DRAGHI · v5.0</span>
+        <span class="side-kicker">ALCHIMIA &amp; DRAGHI · v5.1</span>
         <h4>Comandi Rapidi PC</h4>
         <ul class="side-keys">
           <li><kbd>W A S D</kbd><span>Muovi il Mago</span></li>
@@ -576,12 +599,12 @@
       </div>
       <div class="side-card side-rules">
         <span class="side-kicker">REGOLE CHIAVE</span>
-        <p><strong>105 Gemme Finite:</strong> raccoglile, impara mosse dai Maestri nelle Case (<code>2♦</code>) ed evolvile (<code>3♦</code>).</p>
+        <p><strong>260 Gemme Finite:</strong> raccoglile, impara mosse dai Maestri nei 4 quartieri (<code>2♦</code>) ed evolvile (<code>3♦</code>).</p>
         <p><strong>5 Draghi Unici:</strong> porta un Uovo all'Obelisco (<code>3/5/8♦</code>) o cattura un Drago Libero!</p>
       </div>
     </aside>
 
-    <script src="audio.js?v=5.0" defer></script>
-    <script src="game.js?v=5.0" defer></script>
+    <script src="audio.js?v=5.1" defer></script>
+    <script src="game.js?v=5.1" defer></script>
   </body>
 </html>

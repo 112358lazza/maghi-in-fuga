@@ -27,7 +27,7 @@
     refuge:    { stepMs: 420, notes: [523, 659, 784, 1046, 880, 784, 659, 0, 440, 523, 659, 880, 784, 659, 523, 0], bass: [220, 0, 174, 0, 196, 0, 130, 0], wave: 'sine', vol: 0.10 }
   };
 
-  const VOICE_KEYS = ['jump', 'cast_lampo', 'cast_braci', 'cast_rovo', 'cast_brina', 'cast_onda', 'cast_cura', 'ult', 'dragon', 'hit', 'victory', 'ambush', 'start'];
+  const VOICE_KEYS = ['jump', 'cast_lampo', 'cast_braci', 'cast_rovo', 'cast_brina', 'cast_onda', 'cast_cura', 'ult', 'dragon', 'hit', 'victory', 'ambush', 'start', 'hero_laguna', 'hero_papavero', 'hero_salvia', 'hero_miele', 'hero_lilla'];
   const SPELL_SFX_KEYS = ['lampo', 'braci', 'rovo', 'brina', 'onda', 'cura'];
 
   const AudioEngine = {
@@ -152,12 +152,42 @@
       if (this.spellLoading || !this.ctx) return;
       this.spellLoading = true;
       SPELL_SFX_KEYS.forEach((k) => {
-        fetch(`assets/audio/sfx/spell_${k}.m4a?v=4.0`)
+        fetch(`assets/audio/sfx/spell_${k}.m4a?v=5.1`)
           .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
           .then((buf) => (this.ctx ? this.ctx.decodeAudioData(buf) : null))
           .then((decoded) => { if (decoded) this.spellBuffers[k] = decoded; })
           .catch(() => {});
       });
+      fetch('assets/audio/sfx/chest_open.m4a?v=5.1')
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then((buf) => (this.ctx ? this.ctx.decodeAudioData(buf) : null))
+        .then((decoded) => { if (decoded) this.spellBuffers.chest_open = decoded; })
+        .catch(() => {});
+    },
+
+    heroVoice(skinId = 'laguna', vol = 0.96) {
+      const k = `hero_${skinId}`;
+      if (this.voiceBuffers[k]) {
+        this.voice(k, 1.0, vol);
+      } else {
+        this.voice('start', 1.0, vol);
+      }
+    },
+
+    chestOpen(vol = 0.95) {
+      if (this.muted || this.paused) return;
+      this.init();
+      const buf = this.spellBuffers.chest_open;
+      if (buf && this.ctx && this.sfxBus) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const g = this.ctx.createGain();
+        g.gain.value = vol;
+        src.connect(g);
+        g.connect(this.sfxBus);
+        try { src.start(0); return; } catch (e) { /* fallback */ }
+      }
+      this.legendary();
     },
 
     voice(key, pitch = 1.0, vol = 0.92) {

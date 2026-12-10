@@ -1,8 +1,8 @@
-/* Maghi in Fuga v5.0 — Alchimia & Draghi Service Worker
+/* Maghi in Fuga v5.1 — Alchimia & Draghi Service Worker
    - App shell (HTML/JS/CSS/manifest): NETWORK-FIRST, cache fallback (ignoreSearch) → updates arrive immediately, works offline.
    - /assets/: CACHE-FIRST with runtime fill → instant reloads, full offline play after the first session.
    Isolated cache namespace ('maghi-v5-*') so v4.0 on the same origin is never touched! */
-const CACHE = 'maghi-v5-2';
+const CACHE = 'maghi-v5-3';
 const SHELL = [
   './',
   './index.html',
@@ -17,7 +17,6 @@ const OPTIONAL = [
   './assets/ui/icon-512.png',
   './assets/ui/icon-maskable-512.png',
   './assets/ui/apple-touch-icon.png',
-  './assets/ui/badge_lampo.png',
   './assets/ui/emblem_victory.png',
   './assets/ui/hero_portrait.png',
   './assets/ui/ui_book.png',
