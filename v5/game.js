@@ -1435,23 +1435,49 @@
           }
         }
 
-        // Lay a guaranteed 2-tile-wide bridge or stepping-stone causeway from coast to islet!
-        const bDist = Math.hypot(ix - lastLand.tx, iy - lastLand.ty);
-        const steps = Math.ceil(bDist * 2.4);
+        // Lay a strictly STRAIGHT orthogonal 2-tile-wide bridge (NEVER a diagonal staircase!) anchored cleanly onto both shores
         const isHoriz = Math.abs(ix - lastLand.tx) >= Math.abs(iy - lastLand.ty);
         const bKey = style.bridgeTile === 'tile_stepping_stones'
           ? 'tile_stepping_stones'
           : (isHoriz ? 'tile_bridge_h' : 'tile_bridge_v');
-        const pxOff = isHoriz ? 0 : 1;
-        const pyOff = isHoriz ? 1 : 0;
-        for (let s = 0; s <= steps; s++) {
-          const t = s / steps;
-          const bx = Math.round(lastLand.tx + (ix - lastLand.tx) * t);
-          const by = Math.round(lastLand.ty + (iy - lastLand.ty) * t);
-          for (const [ox, oy] of [[0, 0], [pxOff, pyOff]]) {
-            const tx = bx + ox, ty = by + oy;
-            if (tx < 3 || tx >= COLS - 3 || ty < 3 || ty >= ROWS - 3) continue;
-            if (!landMask[ty][tx]) bridgeMask[ty][tx] = bKey;
+        if (isHoriz) {
+          const yAnchor = Math.round((lastLand.ty + iy) * 0.5);
+          const xStart = Math.min(lastLand.tx, ix);
+          const xEnd = Math.max(lastLand.tx, ix);
+          // Find exact water span along yAnchor and extend 1 tile onto each shore as a clean abutment
+          let wMin = xEnd, wMax = xStart;
+          for (let tx = xStart; tx <= xEnd; tx++) {
+            if (!landMask[yAnchor]?.[tx] || !landMask[yAnchor + 1]?.[tx]) {
+              if (tx < wMin) wMin = tx;
+              if (tx > wMax) wMax = tx;
+            }
+          }
+          if (wMin <= wMax) {
+            for (let tx = Math.max(3, wMin - 1); tx <= Math.min(COLS - 4, wMax + 1); tx++) {
+              for (const ty of [yAnchor, yAnchor + 1]) {
+                if (ty < 3 || ty >= ROWS - 3) continue;
+                bridgeMask[ty][tx] = bKey;
+              }
+            }
+          }
+        } else {
+          const xAnchor = Math.round((lastLand.tx + ix) * 0.5);
+          const yStart = Math.min(lastLand.ty, iy);
+          const yEnd = Math.max(lastLand.ty, iy);
+          let wMin = yEnd, wMax = yStart;
+          for (let ty = yStart; ty <= yEnd; ty++) {
+            if (!landMask[ty]?.[xAnchor] || !landMask[ty]?.[xAnchor + 1]) {
+              if (ty < wMin) wMin = ty;
+              if (ty > wMax) wMax = ty;
+            }
+          }
+          if (wMin <= wMax) {
+            for (let ty = Math.max(3, wMin - 1); ty <= Math.min(ROWS - 4, wMax + 1); ty++) {
+              for (const tx of [xAnchor, xAnchor + 1]) {
+                if (tx < 3 || tx >= COLS - 3) continue;
+                bridgeMask[ty][tx] = bKey;
+              }
+            }
           }
         }
 
@@ -1525,13 +1551,17 @@
         const ty = obTy + dir.dy * step + (dir.horiz ? lat : 0);
         if (tx < marginX || tx >= COLS - marginX || ty < marginY || ty >= ROWS - marginY) break;
 
-        // Bridge smoothly if this cardinal road crosses an interior river!
+        // Bridge straight across an interior river (lock lateral wobble + uniform 2-tile width + shore abutments)
         if (!landMask[ty][tx] && riverMask[ty][tx]) {
           const bKey = dir.horiz ? 'tile_bridge_h' : 'tile_bridge_v';
-          bridgeMask[ty][tx] = bKey;
-          const nx = tx + (dir.horiz ? 0 : 1), ny = ty + (dir.horiz ? 1 : 0);
-          if (nx < COLS - 2 && ny < ROWS - 2 && !landMask[ny][nx]) bridgeMask[ny][nx] = bKey;
-          pathPts.push({ tx, ty, bridge: true });
+          const fixedTx = dir.horiz ? tx : (obTx + prevLat);
+          const fixedTy = dir.horiz ? (obTy + prevLat) : ty;
+          if (fixedTx >= 3 && fixedTx < COLS - 3 && fixedTy >= 3 && fixedTy < ROWS - 3) {
+            bridgeMask[fixedTy][fixedTx] = bKey;
+            const nx = fixedTx + (dir.horiz ? 0 : 1), ny = fixedTy + (dir.horiz ? 1 : 0);
+            if (nx < COLS - 3 && ny < ROWS - 3) bridgeMask[ny][nx] = bKey;
+          }
+          pathPts.push({ tx: fixedTx, ty: fixedTy, bridge: true });
           continue;
         }
         // Stop naturally 2 tiles before the open sea or fjord beach!
@@ -1588,15 +1618,24 @@
           if (hasNearBridge) continue;
           const horizRiver = riverMask[s.y]?.[s.x - 1] || riverMask[s.y]?.[s.x + 1];
           const bKey = horizRiver ? 'tile_bridge_v' : 'tile_bridge_h';
-          for (let k = -2; k <= 2; k++) {
+          // Find exact river span perpendicular to river flow and anchor 1 tile onto both banks cleanly
+          let kMin = 0, kMax = 0;
+          for (let k = -4; k <= 4; k++) {
             const tx = horizRiver ? s.x : s.x + k;
             const ty = horizRiver ? s.y + k : s.y;
             if (riverMask[ty]?.[tx]) {
-              bridgeMask[ty][tx] = bKey;
-              const tx2 = horizRiver ? tx + 1 : tx;
-              const ty2 = horizRiver ? ty : ty + 1;
-              if (riverMask[ty2]?.[tx2]) bridgeMask[ty2][tx2] = bKey;
+              if (k < kMin) kMin = k;
+              if (k > kMax) kMax = k;
             }
+          }
+          for (let k = kMin - 1; k <= kMax + 1; k++) {
+            const tx = horizRiver ? s.x : s.x + k;
+            const ty = horizRiver ? s.y + k : s.y;
+            if (tx < 3 || tx >= COLS - 4 || ty < 3 || ty >= ROWS - 4) continue;
+            bridgeMask[ty][tx] = bKey;
+            const tx2 = horizRiver ? tx + 1 : tx;
+            const ty2 = horizRiver ? ty : ty + 1;
+            bridgeMask[ty2][tx2] = bKey;
           }
         }
       }
@@ -6952,18 +6991,18 @@
           continue;
         }
 
-        // Unified cel-shaded Oak Wooden Bridge (spans seamlessly across 2-tile-wide bridges without middle seam!)
-        const horizSpan = (bL && bR) || ((bL || bR) && !(bU && bD) && (game.map[ty - 1]?.[tx]?.kind === 'water' || game.map[ty + 1]?.[tx]?.kind === 'water'));
+        // Unified cel-shaded Oak Wooden Bridge (strictly aligned with tile_bridge_h / tile_bridge_v + anchored stone piers!)
+        const horizSpan = cell.tileKey === 'tile_bridge_h';
         tctx.save();
         // Soft water shadow beneath bridge deck
         tctx.fillStyle = 'rgba(14, 52, 72, 0.34)';
         tctx.fillRect(px + (bL ? 0 : 2), py + (bU ? 0 : 2) + 4, TILE - (bL ? 0 : 2) - (bR ? 0 : 2), TILE - (bU ? 0 : 2) - (bD ? 0 : 2));
 
-        // Warm oak deck base
-        const x0 = bL ? px : px + 1.5;
-        const w0 = TILE - (bL ? 0 : 1.5) - (bR ? 0 : 1.5);
-        const y0 = bU ? py : py + 1.5;
-        const h0 = TILE - (bU ? 0 : 1.5) - (bD ? 0 : 1.5);
+        // Warm oak deck base (cleanly spans full width across 2-3 tile wide straight bridges)
+        const x0 = bL ? px : px + (horizSpan ? 0 : 1.5);
+        const w0 = TILE - (bL ? 0 : (horizSpan ? 0 : 1.5)) - (bR ? 0 : (horizSpan ? 0 : 1.5));
+        const y0 = bU ? py : py + (horizSpan ? 1.5 : 0);
+        const h0 = TILE - (bU ? 0 : (horizSpan ? 1.5 : 0)) - (bD ? 0 : (horizSpan ? 1.5 : 0));
         const dg = horizSpan
           ? tctx.createLinearGradient(px, py, px, py + TILE)
           : tctx.createLinearGradient(px, py, px + TILE, py);
