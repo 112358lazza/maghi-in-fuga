@@ -1,0 +1,36 @@
+{
+  "id": "./?app=maghi-in-fuga-v5",
+  "name": "Maghi in Fuga v5 — Alchimia & Draghi",
+  "short_name": "Maghi v5",
+  "description": "Battle Royale alchemico in stile manga: 100 maghi, 5 pianeti elementali, 105 gemme finite, Maestri nei rifugi, Obelisco e 5 Draghi unici.",
+  "lang": "it",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#0d1a2c",
+  "theme_color": "#132236",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/ui/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/ui/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/ui/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
