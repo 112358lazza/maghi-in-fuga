@@ -613,7 +613,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 .dragon-pill.riding { background: linear-gradient(180deg, #ffe594 0%, #ff9b47 100%); animation: pulse 1.1s infinite; }
 
 .biome-tag, .zone-tag {
-  position: absolute; z-index: 4; top: calc(132px + var(--safe-top));
+  position: absolute; z-index: 4; top: calc(160px + var(--safe-top));
   padding: 4px 8.5px; border-radius: 9px;
   background: var(--glass-dark); border: 1.5px solid rgba(255, 253, 244, 0.28);
   color: var(--cream); font-size: 9px; font-weight: 900; letter-spacing: 0.06em;
@@ -627,7 +627,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 
 /* 35s Truce Countdown — compact micro-pill under #biomeTag (left column only, never reaches the minimap on the right) */
 .truce-banner {
-  position: absolute; z-index: 6; left: 10px; top: calc(158px + var(--safe-top));
+  position: absolute; z-index: 6; left: 10px; top: calc(186px + var(--safe-top));
   max-width: 170px;
   display: inline-flex; align-items: center; gap: 6px;
   padding: 3px 4px 3px 9px; border-radius: 999px;
