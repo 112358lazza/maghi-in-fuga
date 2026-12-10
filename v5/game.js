@@ -345,11 +345,11 @@
   ];
 
   const SKINS = [
-    { id: 'laguna',   name: 'Sora',  title: 'Mago Blu Tempesta', color: '#4d98d4', owDown: 'hero_ow_down' },
-    { id: 'papavero', name: 'Kael',  title: 'Mago Rosso Fiamma', color: '#e66c5c', owDown: 'hero_ow_papavero_down' },
-    { id: 'salvia',   name: 'Riku',  title: 'Mago Verde Giada',  color: '#6fb368', owDown: 'hero_ow_salvia_down' },
-    { id: 'miele',    name: 'Yuki',  title: 'Mago Oro Solare',   color: '#ebb646', owDown: 'hero_ow_miele_down' },
-    { id: 'lilla',    name: 'Akira', title: 'Mago Viola Etere',  color: '#a87ad4', owDown: 'hero_ow_lilla_down' }
+    { id: 'laguna',   name: 'Sora',  title: 'Mago dell\'Acqua', color: '#4d98d4', owDown: 'hero_ow_down',          nativeElem: 'onda',  compatible: ['brina', 'lampo'], baseStats: { atk: 27, def: 28, mag: 31 } },
+    { id: 'papavero', name: 'Kael',  title: 'Mago del Fuoco',   color: '#e66c5c', owDown: 'hero_ow_papavero_down', nativeElem: 'braci', compatible: ['lampo', 'rovo'],  baseStats: { atk: 32, def: 24, mag: 30 } },
+    { id: 'salvia',   name: 'Riku',  title: 'Mago della Terra', color: '#6fb368', owDown: 'hero_ow_salvia_down',   nativeElem: 'rovo',  compatible: ['onda', 'braci'],  baseStats: { atk: 27, def: 32, mag: 27 } },
+    { id: 'miele',    name: 'Yuki',  title: 'Maga dell\'Aria',  color: '#ebb646', owDown: 'hero_ow_miele_down',    nativeElem: 'brina', compatible: ['onda', 'lampo'],  baseStats: { atk: 28, def: 27, mag: 31 } },
+    { id: 'lilla',    name: 'Akira', title: 'Mago dell\'Etere', color: '#a87ad4', owDown: 'hero_ow_lilla_down',    nativeElem: 'lampo', compatible: ['braci', 'brina'], baseStats: { atk: 30, def: 23, mag: 33 } }
   ];
   const PRESENTATIONS = [
     { id: 'maschile', name: 'Maschile' },
@@ -741,7 +741,7 @@
         ${pw.moves.map((m, mi) => `<div class="elem-move-mini"><b>${m.name}</b><small>${MOVE_TIER_POWER[mi]} PT · ${MOVE_TIER_COST[mi]}♦${m.desc ? ` · ${m.desc}` : ''}</small></div>`).join('')}
       </div>
       <div class="synergy-tip-bar">
-        ✦ <b>Affinità +15%:</b> parti a zero, raccogli <b>Gemme (♦)</b> finite e impara/evolvi fino a <b>4 mosse</b> dai Maestri nelle Case (<b>2♦ / 3♦</b>)!
+        ✦ <b>${getMageElementResonance(game.selectedSkin, powerId).label} (${getMageElementResonance(game.selectedSkin, powerId).bonusPct}):</b> parti a zero, raccogli <b>Gemme (♦)</b> finite e impara/evolvi fino a <b>4 mosse</b> dai Maestri nei 4 Quartieri (<b>2♦ / 3♦</b>)!
       </div>
     `;
   }
@@ -754,14 +754,18 @@
     const dr = inMatch ? pl.dragon : null;
     const drDmg = (dr && dr.state === 'hatched') ? Math.round((12 + dr.level * 4) * (dr.resonant ? 1.15 : 1)) : 0;
 
-    const st = inMatch ? (pl.stats || computeBaseHeroStats(affId, game.selectedHeight)) : computeBaseHeroStats(affId, game.selectedHeight);
+    const skinId = inMatch ? (pl.skin || game.selectedSkin) : game.selectedSkin;
+    const baseEval = computeBaseHeroStats(affId, game.selectedHeight, skinId);
+    const st = inMatch ? (pl.stats || baseEval) : baseEval;
+    const score = (st.atk || 0) + (st.def || 0) + (st.mag || 0);
+    const res = getMageElementResonance(skinId, affId);
     $('#codexSummary').innerHTML = inMatch ? `
-      <div class="codex-stat highlight"><small>AFFINITÀ (${powerById(affId).name.toUpperCase()})</small><strong>+15% danno · ${totalGems(pl.gems)}♦ totali</strong></div>
-      <div class="codex-stat"><small>STATISTICHE LIVE</small><strong>⚔${st.atk} · 🛡${st.def} · ✨${st.mag}</strong></div>
+      <div class="codex-stat highlight"><small>${res.label} (${powerById(affId).name.toUpperCase()})</small><strong>${res.bonusPct} danno · ${totalGems(pl.gems)}♦ totali</strong></div>
+      <div class="codex-stat"><small>PUNTEGGIO ${score} PT</small><strong>⚔${st.atk} · 🛡${st.def} · ✨${st.mag}</strong></div>
       <div class="codex-stat"><small>MOSSE IMPARATE</small><strong>${(pl.moves || []).length} / 4 (Case: 2♦/3♦)</strong></div>
       <div class="codex-stat"><small>ARMA &amp; DRAGHI (${countLivingDragons()}/5)</small><strong>${wep ? `${wep.icon}+${wep.atk}` : '—'} · ${drDmg ? `🐉+${drDmg}${dr.resonant ? '✨' : ''}` : (dr ? `🥚${getObeliskSummonCost()}♦` : '5 Uova')}</strong></div>
     ` : `
-      <div class="codex-stat highlight"><small>AFFINITÀ MAGO</small><strong>+15% sulle tue mosse</strong></div>
+      <div class="codex-stat highlight"><small>${res.label}</small><strong>${res.bonusPct} · PUNTEGGIO ${score} PT</strong></div>
       <div class="codex-stat"><small>CRESCITA IN PARTITA</small><strong>+12 Mossa · +16 Evoluzione</strong></div>
       <div class="codex-stat"><small>COSTO IN DUELLO</small><strong>1♦ Base · 2♦ Av. · 3♦ Sup.</strong></div>
       <div class="codex-stat"><small>5 DRAGHI ALL'OBELISCO</small><strong>3♦ → 5♦ → 8♦ (+15% Ris.)</strong></div>
@@ -774,7 +778,7 @@
       const beats = (SUPER_EFFECTIVE[pw.id] || []).map((id) => powerById(id).name).join(', ');
       const tag = inMatch
         ? (learned ? `LV.${learned.level} · ${gemsN}♦` : `${gemsN}♦ · IN CASA`)
-        : (isAff ? '★ +15% AFFINITÀ' : 'IMPARA 2♦');
+        : (isAff ? `★ ${res.bonusPct} AFFINITÀ` : 'IMPARA 2♦');
       return `
         <button type="button" class="codex-row ${learned ? 'owned' : ''} ${isAff ? 'active-el' : ''}" data-codex-power="${pw.id}" disabled>
           <img src="${pw.badge}" alt="${pw.name}" />
@@ -806,27 +810,39 @@
     $('#codexOverlay').hidden = true;
   }
 
-  // 3 Core Characteristics ONLY (ATTACCO, DIFESA, MAGIA — realistic low starting values that grow +12/+16 in match!)
+  // 3 Core Characteristics ONLY (ATTACCO, DIFESA, MAGIA) + Mage × Element Resonance System (v5.2)
   const ELEMENT_STAGE_META = Object.freeze({
-    lampo: { title: 'Mago dell\'Etere', dragonDefault: 'aether',    stats: { atk: 30, def: 22, mag: 32 } },
+    lampo: { title: 'Mago dell\'Etere', dragonDefault: 'aether',    stats: { atk: 30, def: 23, mag: 33 } },
     braci: { title: 'Mago del Fuoco',   dragonDefault: 'amber',     stats: { atk: 32, def: 24, mag: 30 } },
-    rovo:  { title: 'Mago della Terra', dragonDefault: 'emerald',   stats: { atk: 26, def: 30, mag: 26 } },
-    brina: { title: 'Mago dell\'Aria',  dragonDefault: 'moonfjord', stats: { atk: 27, def: 28, mag: 29 } },
-    onda:  { title: 'Mago dell\'Acqua', dragonDefault: 'sakura',    stats: { atk: 25, def: 29, mag: 30 } }
+    rovo:  { title: 'Mago della Terra', dragonDefault: 'emerald',   stats: { atk: 27, def: 32, mag: 27 } },
+    brina: { title: 'Mago dell\'Aria',  dragonDefault: 'moonfjord', stats: { atk: 28, def: 27, mag: 31 } },
+    onda:  { title: 'Mago dell\'Acqua', dragonDefault: 'sakura',    stats: { atk: 27, def: 28, mag: 31 } }
   });
 
-  function computeBaseHeroStats(powerId, heightId = 'medio') {
-    const meta = ELEMENT_STAGE_META[powerId] || ELEMENT_STAGE_META.lampo;
+  function getMageElementResonance(skinId, powerId) {
+    const sk = skinById(skinId);
+    if (sk.nativeElem === powerId) {
+      return { tier: 'pure', label: '★ ASSONANZA PURA', statDelta: 6, affMult: 1.22, bonusPct: '+22%' };
+    }
+    if ((sk.compatible || []).includes(powerId)) {
+      return { tier: 'harmonic', label: '◎ ASSONANZA MEDIA', statDelta: 0, affMult: 1.10, bonusPct: '+10%' };
+    }
+    return { tier: 'dissonant', label: '▽ DISSONANZA', statDelta: -5, affMult: 1.00, bonusPct: '+0%' };
+  }
+
+  function computeBaseHeroStats(powerId, heightId = 'medio', skinId = game.selectedSkin) {
+    const sk = skinById(skinId);
+    const res = getMageElementResonance(sk.id, powerId);
+    const base = sk.baseStats || { atk: 28, def: 28, mag: 30 };
     const hMod = heightId === 'basso'
       ? { atk: -2, def: -2, mag: 4 }
       : heightId === 'alto'
-        ? { atk: 2, def: 2, mag: -2 }
+        ? { atk: 2, def: 2, mag: -4 }
         : { atk: 0, def: 0, mag: 0 };
-    return {
-      atk: clamp(meta.stats.atk + hMod.atk, 20, 40),
-      def: clamp(meta.stats.def + hMod.def, 20, 40),
-      mag: clamp(meta.stats.mag + hMod.mag, 20, 40)
-    };
+    const atk = clamp(base.atk + res.statDelta + hMod.atk, 14, 48);
+    const def = clamp(base.def + res.statDelta + hMod.def, 14, 48);
+    const mag = clamp(base.mag + res.statDelta + hMod.mag, 14, 48);
+    return { atk, def, mag, score: atk + def + mag, resonance: res };
   }
 
   const PLANET_UI_META = Object.freeze({
@@ -843,7 +859,8 @@
     const sk = skinById(game.selectedSkin);
     const meta = ELEMENT_STAGE_META[pw.id] || ELEMENT_STAGE_META.lampo;
     const hObj = HEIGHTS.find((h) => h.id === game.selectedHeight) || HEIGHTS[1];
-    const baseSt = computeBaseHeroStats(pw.id, game.selectedHeight);
+    const baseSt = computeBaseHeroStats(pw.id, game.selectedHeight, sk.id);
+    const res = baseSt.resonance;
     const hScale = game.selectedHeight === 'basso' ? 0.94 : (game.selectedHeight === 'alto' ? 1.07 : 1.0);
 
     const dragonStyle = game.selectedIslandStyle && game.selectedIslandStyle !== 'random'
@@ -858,11 +875,14 @@
     const kanji = $('#stageKanji');
     if (kanji) kanji.textContent = pw.jp || '空';
     const kicker = $('#stageRoleKicker');
-    if (kicker) kicker.textContent = `${pw.roleLabel} · ${pw.jp}`;
+    if (kicker) {
+      kicker.textContent = `${res.label} · PUNTEGGIO ${baseSt.score}`;
+      kicker.dataset.tier = res.tier;
+    }
     const title = $('#stageRoleTitle');
-    if (title) title.textContent = `${sk.name} · Affinità ${pw.name} +15%`;
+    if (title) title.textContent = `${sk.name} · ${pw.name} (${res.bonusPct})`;
     const desc = $('#stageHeroDesc');
-    if (desc) desc.textContent = `Crescono in partita sbloccando le 3 mosse · ${pw.trait}`;
+    if (desc) desc.textContent = `Elemento nativo di ${sk.name}: ${powerById(sk.nativeElem).name} · Le 3 stats crescono dai Maestri`;
 
     const backImg = $('#stageHeroBack');
     if (backImg) {
@@ -906,19 +926,23 @@
       statsEl.innerHTML = rows.map((r) => `
         <div class="stat-bar-row">
           <div class="stat-bar-head"><span>${r.label}</span><b>${r.val}</b></div>
-          <div class="stat-bar-track"><span class="stat-bar-fill" style="width:${clamp(Math.round((r.val / 60) * 100), 22, 100)}%"></span></div>
+          <div class="stat-bar-track"><span class="stat-bar-fill" style="width:${clamp(Math.round((r.val / 50) * 100), 22, 100)}%"></span></div>
         </div>`).join('');
     }
     const lobbyGems = $('#lobbyGemPicker');
     if (lobbyGems) {
       lobbyGems.querySelectorAll('[data-lobby-power]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.lobbyPower === pw.id));
+        const lp = b.dataset.lobbyPower;
+        const bRes = getMageElementResonance(sk.id, lp);
+        b.setAttribute('aria-pressed', String(lp === pw.id));
+        b.classList.toggle('is-native', lp === sk.nativeElem);
+        b.title = `${powerById(lp).name} · ${bRes.label} (${bRes.bonusPct})`;
       });
     }
 
     // Sync Brawl Stars bottom dock cards
     const customSub = $('#customizeSub');
-    if (customSub) customSub.textContent = `${pw.name} +15% · ${hObj.name}`;
+    if (customSub) customSub.textContent = `${pw.name} ${res.bonusPct} · ${baseSt.score} PT · ${hObj.name}`;
     const pMeta = PLANET_UI_META[game.selectedIslandStyle] || PLANET_UI_META.random;
     const pIco = $('#planetCardIcon');
     if (pIco) pIco.textContent = pMeta.icon;
@@ -2965,9 +2989,10 @@
       : elem === 'rovo'  ? { atk: 0, def: 2, mag: 0 }
       : elem === 'onda'  ? { atk: -1, def: 2, mag: 1 }
       : { atk: 0, def: 1, mag: 1 };
-    entity.stats.atk = clamp(entity.stats.atk + amount + bias.atk, 20, 99);
-    entity.stats.def = clamp(entity.stats.def + amount + bias.def, 20, 99);
-    entity.stats.mag = clamp(entity.stats.mag + amount + bias.mag, 20, 99);
+    entity.stats.atk = clamp(entity.stats.atk + amount + bias.atk, 14, 99);
+    entity.stats.def = clamp(entity.stats.def + amount + bias.def, 14, 99);
+    entity.stats.mag = clamp(entity.stats.mag + amount + bias.mag, 14, 99);
+    entity.stats.score = entity.stats.atk + entity.stats.def + entity.stats.mag;
   }
 
   function learnOrUpgradeMove(entity, elem, isUpgrade = false, replaceIdx = -1) {
@@ -3025,15 +3050,17 @@
   function renderMasterModal() {
     const pl = game.player;
     if (!pl) return;
+    const res = getMageElementResonance(pl.skin || game.selectedSkin, pl.affinity || game.selectedPower);
     const gemsEl = $('#masterGems');
     if (gemsEl) {
-      const st = pl.stats || { atk: 28, def: 26, mag: 28 };
+      const st = pl.stats || computeBaseHeroStats(pl.affinity || game.selectedPower, game.selectedHeight, pl.skin || game.selectedSkin);
+      const score = (st.atk || 0) + (st.def || 0) + (st.mag || 0);
       gemsEl.innerHTML = ELEM_IDS.map((k) => {
         const pw = powerById(k);
         const n = pl.gems?.[k] || 0;
         const aff = pl.affinity === k ? ' ★' : '';
         return `<span class="master-gem-chip ${n > 0 ? '' : 'is-empty'} ${pl.affinity === k ? 'is-aff' : ''}" style="--gem-bg:${pw.cardBg}"><img class="gem-ico" src="assets/ui/gem_${k}.png" alt="" /><span>${pw.name}${aff}</span><b>${n}</b></span>`;
-      }).join('') + `<span class="master-gem-chip is-aff" style="--gem-bg:#fff3c4"><span>⚔${st.atk} 🛡${st.def} ✨${st.mag}</span></span>`;
+      }).join('') + `<span class="master-gem-chip is-aff" style="--gem-bg:#fff3c4"><span>PT ${score} · ⚔${st.atk} 🛡${st.def} ✨${st.mag}</span></span>`;
     }
     const slotsTitle = $('#masterSlotsTitle');
     if (slotsTitle) {
@@ -3065,7 +3092,7 @@
                 <img class="weapon-thumb" src="${pw.badge}" alt="" />
                 <div>
                   <strong>${mv.name} · LV.${m.level} ${MOVE_TIER_LABEL[m.level - 1]}</strong>
-                  <small>${pw.name}${pl.affinity === m.elem ? ' (+15% Aff.)' : ''} · ${MOVE_TIER_POWER[m.level - 1]} PT · Costa ${moveGemCost(m.level)}♦${!isMax ? ` → LV.${m.level + 1} (${nextCost}♦)` : ''}</small>
+                  <small>${pw.name}${pl.affinity === m.elem ? ` (${res.bonusPct} Aff.)` : ''} · ${MOVE_TIER_POWER[m.level - 1]} PT · Costa ${moveGemCost(m.level)}♦${!isMax ? ` → LV.${m.level + 1} (${nextCost}♦)` : ''}</small>
                 </div>
               </div>
               ${btnHtml}
@@ -3085,7 +3112,7 @@
           const have = pl.gems?.[k] || 0;
           const canLearn = have >= 2;
           const needReplace = pl.moves.length >= 4;
-          const affTag = pl.affinity === k ? ' · ★+15% AFFINITÀ' : '';
+          const affTag = pl.affinity === k ? ` · ★${res.bonusPct} AFFINITÀ` : '';
           return `
             <div class="weapon-item" style="cursor:default;">
               <div class="weapon-lead">
@@ -3608,11 +3635,13 @@
     setSeed((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
     buildWorld();
     game.terrainCanvas = buildTerrainCanvas();
-    const startStats = computeBaseHeroStats(game.selectedPower, game.selectedHeight);
+    const startStats = computeBaseHeroStats(game.selectedPower, game.selectedHeight, game.selectedSkin);
     game.player = {
       x: CENTER.x, y: CENTER.y + 42, hp: 100, maxHp: 100,
       affinity: game.selectedPower, power: game.selectedPower, skin: game.selectedSkin,
-      stats: { ...startStats }, baseStats: { ...startStats },
+      stats: { atk: startStats.atk, def: startStats.def, mag: startStats.mag, score: startStats.score },
+      baseStats: { atk: startStats.atk, def: startStats.def, mag: startStats.mag, score: startStats.score },
+      resonance: startStats.resonance,
       moves: [], powers: [], moveLevels: {}, gems: emptyGems(),
       gender: game.selectedGender,
       heightFactor: HEIGHTS.find((h) => h.id === game.selectedHeight)?.factor || 1,
@@ -4126,11 +4155,12 @@
       const gKey = ELEM_IDS.map((k) => g[k] || 0).join(',') + ':' + (game.player.affinity || '');
       if (gemBar.dataset.key !== gKey) {
         gemBar.dataset.key = gKey;
+        const plRes = getMageElementResonance(game.player.skin || game.selectedSkin, game.player.affinity || game.selectedPower);
         gemBar.innerHTML = ELEM_IDS.map((k) => {
           const pw = powerById(k);
           const n = g[k] || 0;
           const isAff = game.player.affinity === k;
-          return `<span class="gem-chip ${n > 0 ? 'has-gems' : 'no-gems'} ${isAff ? 'is-aff' : ''}" style="--gem-bg:${pw.cardBg}" title="${pw.name}${isAff ? ' (+15% Affinità)' : ''}"><img class="gem-ico" src="assets/ui/gem_${k}.png" alt="" /><b>${n}</b><small>${pw.name.slice(0, 2).toUpperCase()}${isAff ? '★' : ''}</small></span>`;
+          return `<span class="gem-chip ${n > 0 ? 'has-gems' : 'no-gems'} ${isAff ? 'is-aff' : ''}" style="--gem-bg:${pw.cardBg}" title="${pw.name}${isAff ? ` (${plRes.bonusPct} ${plRes.label})` : ''}"><img class="gem-ico" src="assets/ui/gem_${k}.png" alt="" /><b>${n}</b><small>${pw.name.slice(0, 2).toUpperCase()}${isAff ? '★' : ''}</small></span>`;
         }).join('');
       }
     }
@@ -5376,18 +5406,18 @@
   }
 
   function calcExpectedMoveDamage(move, enemy, isUltOverride = null) {
-    if (!move || move.heal || move.empty) return { base: 0, dragon: 0, total: 0, mod: { factor: 1, badge: '', cls: '', text: '' }, affinity: false };
+    if (!move || move.heal || move.empty) return { base: 0, dragon: 0, total: 0, mod: { factor: 1, badge: '', cls: '', text: '' }, affinity: false, resonance: getMageElementResonance(game.player?.skin || game.selectedSkin, game.player?.affinity || game.selectedPower) };
     const pl = game.player;
     const eqWep = weaponById(pl?.equippedWeapon);
     const wepAtk = eqWep ? eqWep.atk : 0;
-    const st = pl?.stats || { atk: 28, def: 26, mag: 28 };
-    const baseSt = pl?.baseStats || { atk: 28, def: 26, mag: 28 };
-    // Progressive stat bonus from ATTACCO & MAGIA learned/evolved from Masters!
-    const statOffBonus = Math.max(0, Math.round((st.atk - baseSt.atk) * 0.14 + (st.mag - baseSt.mag) * 0.16));
+    const st = pl?.stats || { atk: 26, def: 26, mag: 26 };
+    // Real combat impact from ATTACCO & MAGIA relative to fixed baseline 26 (rewards Pure Resonance & Master training!)
+    const statOffBonus = Math.round((st.atk - 26) * 0.22 + (st.mag - 26) * 0.24);
     const mod = typeModifier(move.type, enemy?.power || 'lampo');
     const isUlt = isUltOverride !== null ? isUltOverride : Boolean(move.isUltimate);
+    const res = getMageElementResonance(pl?.skin || game.selectedSkin, pl?.affinity || game.selectedPower);
     const affinity = move.type === pl?.affinity;
-    const affMult = affinity ? 1.15 : 1.0;
+    const affMult = affinity ? res.affMult : 1.0;
     const shieldMult = game.battle?.enemyShield ? 0.7 : 1.0;
     const ultMult = isUlt ? 1.5 : 1.0;
     const baseP = move.power + wepAtk + statOffBonus;
@@ -5398,7 +5428,7 @@
       dragon += Math.round((12 + (dr.level || 1) * 4) * (dr.resonant ? 1.15 : 1.0));
     }
     if (eqWep?.summonDragons) dragon += 18;
-    return { base, dragon, total: base + dragon, mod, affinity };
+    return { base, dragon, total: base + dragon, mod, affinity, resonance: res };
   }
 
   function startBattle(bot, ambush = false, enemyAmbush = false) {
@@ -5665,7 +5695,7 @@
       if (!m.canAfford) pill = `<span class="eff-pill eff-weak">0♦</span>`;
       else if (m.isUltimate) pill = `<span class="eff-pill eff-ult">MAX ×1.5</span>`;
       else if (preview.mod.badge) pill = `<span class="eff-pill ${preview.mod.cls}">${preview.mod.badge}</span>`;
-      else if (preview.affinity) pill = `<span class="eff-pill eff-super">+15%</span>`;
+      else if (preview.affinity && (preview.resonance?.affMult || 1) > 1) pill = `<span class="eff-pill eff-super">${preview.resonance.bonusPct}</span>`;
 
       return `
         <button class="move-button ${m.isUltimate ? 'ultimate-ready' : ''} ${!m.canAfford ? 'move-unaffordable' : ''}" data-move="${idx}" style="--move-bg:${m.cardBg}" ${disabled ? 'disabled' : ''}>
@@ -5867,7 +5897,7 @@
 
       const tags = [
         mod.text,
-        preview.affinity ? ' (Aff.+15%!)' : '',
+        (preview.affinity && (preview.resonance?.affMult || 1) > 1) ? ` (Aff.${preview.resonance.bonusPct}!)` : '',
         blockedByEnemyShield ? ' (Scudo!)' : '',
         isUlt ? ' MAX ×1.5!' : (crit ? ' Critico!' : ''),
         mythicSummon ? ` 🌟+${dragonBonus}!` : (dragonBonus ? ` +🐉${dragonBonus}!` : ''),
@@ -5951,7 +5981,7 @@
         const raw = (em.power + wepBonus + burnBonus) * randBetween(0.54, 0.74) * lvMult * mod.factor * superMult;
         const shieldOn = Boolean(b.playerShield);
         const pDef = game.player.stats?.def || 26;
-        const defMult = 1 - clamp((pDef - 24) * 0.0045, 0, 0.28);
+        const defMult = 1 - clamp((pDef - 26) * 0.005, -0.06, 0.30);
         const dmg = Math.max(4, Math.round(raw * defMult * (shieldOn ? 0.45 : 1)));
 
         // Fair Rival Dragon bonus strike (+15% if resonant with current planet!)

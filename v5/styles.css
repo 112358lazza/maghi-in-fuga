@@ -358,21 +358,38 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   box-shadow: var(--shadow-md);
 }
 .stage-specs-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-bottom: 8px; flex-wrap: nowrap;
 }
 .stage-hero-name {
   margin: 0; font-family: var(--font-display);
-  font-size: 16.5px; line-height: 1.1; font-weight: 800;
+  font-size: 14.5px; line-height: 1.1; font-weight: 800;
   color: var(--text-main); letter-spacing: -0.01em;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; flex: 1 1 auto; min-width: 0;
 }
 .stage-class-kicker {
-  flex: 0 0 auto; padding: 3px 8px; border-radius: 999px;
+  flex: 0 0 auto; padding: 3px 7px; border-radius: 999px;
   background: color-mix(in srgb, var(--stage-c1) 16%, rgba(12, 17, 29, 0.7));
   border: 1px solid color-mix(in srgb, var(--stage-c1) 46%, transparent);
-  font-family: var(--font-display); font-size: 8.5px; font-weight: 800;
-  letter-spacing: 0.08em; color: var(--stage-c1);
+  font-family: var(--font-display); font-size: 8px; font-weight: 800;
+  letter-spacing: 0.04em; color: var(--stage-c1);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.stage-class-kicker[data-tier="pure"] {
+  background: linear-gradient(135deg, rgba(255, 214, 92, 0.24), rgba(82, 232, 145, 0.24));
+  border-color: rgba(255, 224, 118, 0.78);
+  color: #ffe88a;
+  box-shadow: 0 0 14px rgba(255, 218, 94, 0.28);
+}
+.stage-class-kicker[data-tier="harmonic"] {
+  background: rgba(82, 212, 245, 0.16);
+  border-color: rgba(124, 232, 255, 0.56);
+  color: #9bf0ff;
+}
+.stage-class-kicker[data-tier="dissonant"] {
+  background: rgba(242, 118, 86, 0.18);
+  border-color: rgba(255, 148, 108, 0.62);
+  color: #ffb08e;
 }
 
 /* ONLY 3 Characteristics in 1 Clean 3-Column Row (ATTACCO · DIFESA · MAGIA) */
@@ -415,11 +432,23 @@ main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
 }
 .lobby-gem-btn {
+  position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   padding: 5px 2px; border-radius: 11px;
   border: 1px solid rgba(255, 255, 255, 0.10);
   background: rgba(255, 255, 255, 0.04);
   cursor: pointer; transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.lobby-gem-btn.is-native {
+  border-color: rgba(255, 222, 108, 0.68);
+  box-shadow: 0 0 12px rgba(255, 216, 92, 0.24), inset 0 0 8px rgba(255, 226, 122, 0.12);
+}
+.lobby-gem-btn.is-native::after {
+  content: '★';
+  position: absolute; top: 2px; right: 4px;
+  font-size: 8px; line-height: 1; font-weight: 900;
+  color: #ffe27a;
+  text-shadow: 0 1px 4px rgba(10, 14, 28, 0.9);
 }
 .lobby-gem-btn img {
   width: 21px; height: 21px; object-fit: contain;
